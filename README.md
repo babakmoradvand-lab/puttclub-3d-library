@@ -31,7 +31,7 @@ https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/da
 
 | id | دستگاه | فایل منبع |
 |---|---|---|
-| `panatta-1fo086` | پرس پا ۴۵° پاناتا 1FO086 (مرجع نیرو/مکانیزم) | `PUTT_CLUB_PANATTA_1FO086.blend` |
+| `leg-press-45` | پرس پا ۴۵ درجه PuttClub (PC-LEG45-001) — مکانیزم مرجع 1FO086، طراحی و متریال PuttClub | `PUTT_CLUB_LEG_PRESS_45_v1.blend` |
 | `press-incline-2x25kg` | پرس سینه شیب‌دار نهایی ۲×۲۵kg (**نسخه نهایی مجاز**) | `PUTT_CLUB_PRESS_INCLINE_2x25kg.blend` |
 | `press-flat` | پرس سینه فلت | `PUTT_CLUB_PRESS_FLAT_v1.blend` |
 | `press-seated-flat` / `press-seated-incline` / `press-seated-decline` | پرس نشسته فلت/شیب‌دار/دکلاین | `PUTT_CLUB_PRESS_MACHINES_v2.blend` (صحنه‌های 01–03) |
@@ -54,7 +54,7 @@ https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/da
 5. **قابلیت تنظیم واقعی** (نه نمایشی): حرکت با Pivot دقیق و محدودیت مکانیکی؛ مثال: سیم‌کش با Weight Stack واقعی ۵–۱۰۰kg.
 6. **ساختار فایل:** کالکشن‌های `GEOMETRY / HARDWARE / MECHANISM / MOVING_PARTS / CONTROLS / BRANDING` برای هر Asset؛ Game-Ready و آمادهٔ Append در Blender.
 7. **QA سه‌مرحله‌ای:** Visual Accuracy ← Mechanical Accuracy ← Game Functionality.
-> استثنا: فایل `panatta-1fo086` مرجع دقتِ ساختِ خودِ دستگاه Panatta است و متریال‌های `PC_MAT__PANATTA_*` دارد.
+> پرس پای ۴۵ درجه با مرجع مکانیکی Panatta 1FO086 اما با طراحی کامل PuttClub ساخته شده است (مدل Panatta از کتابخانه حذف شد).
 
 ---
 

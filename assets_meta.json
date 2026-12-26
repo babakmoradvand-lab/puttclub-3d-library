@@ -1,20 +1,16 @@
 [
   {
-    "id": "panatta-1fo086",
-    "blend_file": "PUTT_CLUB_PANATTA_1FO086.blend",
-    "scene": "Panatta 1FO086 | Leg Press 45°",
+    "id": "leg-press-45",
+    "blend_file": "PUTT_CLUB_LEG_PRESS_45_v1.blend",
+    "scene": "PuttClub | Leg Press 45°",
     "bbox_size_m": [
-      2.4,
-      2.575,
-      1.8844
+      1.94,
+      2.65,
+      1.88
     ],
-    "bbox_center_m": [
-      0.02,
-      0.1975,
-      0.6272
-    ],
-    "glb_bytes": 930072,
-    "preview_bytes": 437520
+    "bbox_center_m": null,
+    "glb_bytes": 3585216,
+    "preview_bytes": 608612
   },
   {
     "id": "press-incline-2x25kg",

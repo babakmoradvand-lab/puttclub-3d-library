@@ -75,42 +75,42 @@
   ],
   "equipment": [
     {
-      "id": "panatta-1fo086",
-      "name_fa": "پرس پا ۴۵ درجه پاناتا 1FO086",
-      "name_en": "Panatta 1FO086 Leg Press 45°",
+      "id": "leg-press-45",
+      "name_fa": "پرس پا ۴۵ درجه PuttClub",
+      "name_en": "PuttClub Leg Press 45° (PC-LEG45-001)",
       "category": "پرس پا",
-      "status": "مرجع مهندسی تأییدشده",
-      "description_fa": "مدل مهندسی دقیق دستگاه پرس پای ۴۵ درجه Panatta 1FO086 به‌عنوان مرجع نیرو و مکانیزم کتابخانه PuttClub. رابط خطی ۴۵° با کورس ۰٫۶۵ متر؛ نیروی هر کیلوگرم بار 3.46717 N/kg محاسبه شده و در تمامینه‌های نیرو (0/25/100/820 kg) آزمون شده است.",
+      "status": "ساخته‌شده — طراحی PuttClub",
+      "description_fa": "دستگاه جدید پرس پای ۴۵ درجه با طراحی کامل و یکپارچه PuttClub. مکانیزم، کورس و مدل نیرو از مرجع مهندسی Panatta 1FO086 گرفته شده (زاویه ۴۵°، کورس ۰٫۶۵ متر، ضریب نیرو 3.46717 N/kg، بار شروع ۸۰ کیلو)، اما بدنه، متریال و هویت دقیقاً سیستم واحد PuttClub است: فریم سبز جنگلی، چرم لاکچری با حک برجسته لوگوی PuttClub روی پشتی، پایپینگ و دوخت طلایی، یراق طلایی، ریل‌های راهنما و صفحات استاندارد رنگی سیستم (قرمز ۲۵ کیلو / آبی ۲۰ کیلو). فایل Panatta از کتابخانه کاملاً حذف شد.",
       "specs": {
-        "ابعاد سازنده (m)": "1.65 × 2.6 × 1.85",
-        "وزن دستگاه (kg)": 310,
-        "بار شروع (kg)": 80,
-        "حداکثر بار (kg)": 900,
+        "زاویه sled": "45°",
         "کورس حرکت (m)": 0.65,
         "ضریب نیرو (N/kg)": 3.46717,
-        "نیرو در 820kg صفحه (N)": 3120.46
+        "بار شروع (kg)": 80,
+        "حداکثر بار صفحه (kg)": 820,
+        "ابعاد مرجع مکانیزم (m)": "1.65 × 2.6 × 1.85",
+        "وزن مرجع (kg)": 310
       },
       "measured_size_m": {
-        "x": 2.4,
-        "y": 2.575,
-        "z": 1.8844
+        "x": 1.94,
+        "y": 2.65,
+        "z": 1.88
       },
-      "measured_note_fa": "ابعاد اندازه‌گیری‌شده از خود مدل سه‌بعدی (طول × عرض × ارتفاع، متر).",
+      "measured_note_fa": "ابعاد اندازه‌گیری‌شده از مدل PuttClub شامل هورن‌ها و صفحات ذخیره؛ مرجع مکانیزم 1.65×2.6×1.85 متر است.",
       "components": [
-        "ریل خطی ۴۵ درجه",
-        "سکوی پا",
-        "صندلی و تکیه‌گاه",
-        "گاری متحرک صفحات",
-        "دو توقف ایمنی",
-        "نگهدارنده صفحه",
-        "نمایش بردارهای نیرو"
+        "ریل خطی ۴۵ درجه با نوار سایش طلایی",
+        "sled متحرک مجزا روی ریل",
+        "سکوی پای آجدار لاستیکی با لبه طلایی",
+        "صندلی چرمی کانتور",
+        "پشتی چرمی با حک برجسته لوگوی PuttClub (Deboss)",
+        "هدریست چرمی",
+        "پایپینگ و دوخت طلایی پدها",
+        "دو توقف ایمنی لاستیکی روی ریل",
+        "هورن‌های وزنه طلایی + صفحات 25kg قرمز سیستم",
+        "پایه ذخیره صفحه 20kg آبی",
+        "دستگیره‌های کناری طلایی",
+        "پیچ‌ها و بست‌های واقعی مجزا"
       ],
       "materials": [
-        "PC_MAT__PANATTA_STEEL",
-        "PC_MAT__PANATTA_GRAPHITE",
-        "PC_MAT__PANATTA_UPHOLSTERY",
-        "PC_MAT__PANATTA_SAFETY_RED",
-        "PC_MAT__PANATTA_LABEL",
         "PC_MAT__LEATHER",
         "PC_MAT__LEATHER_DEBOSS",
         "PC_MAT__GOLD_WORDMARK",
@@ -121,19 +121,21 @@
         "PC_MAT__RUBBER",
         "PC_MAT__STITCH",
         "PC_MAT__LINING",
-        "PC_MAT__FASTENERS"
+        "PC_MAT__FASTENERS",
+        "PC_MAT__PLATE_2500_METAL",
+        "PC_MAT__PLATE_2000_METAL"
       ],
-      "qa": "22 PASS / 0 FAIL — TEST_RESULTS_FA و QA_RESULTS_1FO086",
+      "qa": "ساخته‌شده داخل قالب فایل تأییدشده PRESS_INCLINE با همان متریال‌های اصلی PuttClub؛ مدل نیرو و مکانیزم از مرجع 1FO086 (22 PASS تاریخی). رندر نهایی توسط کاربر تأیید شد.",
       "files": {
-        "glb": "public/models/panatta-1fo086.glb",
-        "preview": "public/previews/panatta-1fo086.png",
-        "blend_source": "assets/source/PUTT_CLUB_PANATTA_1FO086.blend",
-        "blend_scene": "Panatta 1FO086 | Leg Press 45°"
+        "glb": "public/models/leg-press-45.glb",
+        "preview": "public/previews/leg-press-45.png",
+        "blend_source": "assets/source/PUTT_CLUB_LEG_PRESS_45_v1.blend",
+        "blend_scene": "PuttClub | Leg Press 45°"
       },
       "downloads": {
-        "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/panatta-1fo086.glb",
-        "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_PANATTA_1FO086.blend",
-        "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/panatta-1fo086.png"
+        "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/leg-press-45.glb",
+        "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_LEG_PRESS_45_v1.blend",
+        "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/leg-press-45.png"
       }
     },
     {
