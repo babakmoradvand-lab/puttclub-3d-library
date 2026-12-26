@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PuttClub | کتابخانه سه‌بعدی تجهیزات</title>
+<meta name="description" content="کتابخانه قابل‌انتقال تجهیزات سه‌بعدی PuttClub — مدل GLB، سورس Blender، مشخصات مهندسی و دانلود مستقیم برای ایجنت‌ها. یک سیستم واحد ساخت، متریال و لوگو.">
+<link rel="icon" href="public/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#04120c; --bg2:#07201a; --green:#0b5c3f; --green2:#0e7a52;
+  --gold:#d4af37; --gold2:#f1d77e; --ink:#eef7f1; --muted:#9db8ab;
+  --glass:rgba(255,255,255,.055); --glass2:rgba(255,255,255,.09);
+  --line:rgba(212,175,55,.28); --line2:rgba(255,255,255,.10);
+  --radius:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Vazirmatn',Inter,Tahoma,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;line-height:1.8}
+body::before{content:'';position:fixed;inset:0;z-index:-2;
+  background:
+   radial-gradient(900px 600px at 85% -10%, rgba(14,122,82,.55), transparent 60%),
+   radial-gradient(800px 550px at 5% 30%, rgba(212,175,55,.14), transparent 55%),
+   radial-gradient(1000px 700px at 60% 110%, rgba(11,92,63,.5), transparent 60%),
+   linear-gradient(180deg,#04120c,#061a13 45%,#04120c);}
+body::after{content:'';position:fixed;inset:0;z-index:-1;opacity:.05;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);
+  background-size:72px 72px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{width:min(1240px,92%);margin:0 auto}
+.gold{background:linear-gradient(120deg,#a8842a,#f1d77e 40%,#c9a227 65%,#f7e7a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:var(--glass);border:1px solid var(--line2);border-radius:var(--radius);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;transition:.25s;font-family:inherit}
+.btn-gold{background:linear-gradient(120deg,#a8842a,#e8c95a,#c9a227);color:#1a1405;box-shadow:0 10px 30px rgba(212,175,55,.35)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(212,175,55,.5)}
+.btn-ghost{background:rgba(255,255,255,.06);border-color:var(--line);color:var(--ink);backdrop-filter:blur(10px)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.chip{display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(212,175,55,.12);border:1px solid var(--line);font-size:12.5px;color:var(--gold2)}
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50}
+.nav{margin-top:14px;display:flex;align-items:center;justify-content:space-between;padding:10px 22px;border-radius:999px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:52px;width:auto;filter:drop-shadow(0 4px 14px rgba(0,0,0,.5))}
+.brand .bt{line-height:1.25}
+.brand .bt b{font-size:20px;letter-spacing:2px;font-family:Inter,sans-serif}
+.brand .bt span{display:block;font-size:11px;color:var(--muted)}
+.nav .links{display:flex;gap:26px;font-size:14.5px;font-weight:500}
+.nav .links a{opacity:.85;transition:.2s}
+.nav .links a:hover{opacity:1;color:var(--gold2)}
+@media(max-width:760px){.nav .links{display:none}}
+/* ---------- hero ---------- */
+.hero{padding:64px 0 30px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:940px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(36px,5.2vw,62px);font-weight:900;line-height:1.35}
+.hero p{color:var(--muted);font-size:17px;margin:18px 0 28px;max-width:560px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-viewer{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);background:radial-gradient(600px 400px at 50% 20%,rgba(14,122,82,.35),transparent),#050f0a;aspect-ratio:4/3}
+.hero-viewer canvas{width:100%;height:100%;display:block}
+.hero-tag{position:absolute;top:16px;inset-inline-start:16px;z-index:3}
+.viewer-hint{position:absolute;bottom:14px;inset-inline-start:16px;z-index:3;font-size:12px;color:var(--muted);background:rgba(0,0,0,.35);padding:6px 14px;border-radius:999px;backdrop-filter:blur(8px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:34px 0 10px}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{padding:22px;text-align:center}
+.stat b{display:block;font-size:30px;color:var(--gold2);font-family:Inter,sans-serif}
+.stat span{color:var(--muted);font-size:13.5px}
+/* ---------- sections ---------- */
+section{padding:56px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+.sec-head p{color:var(--muted);max-width:560px;font-size:15px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.filter-btn{padding:8px 20px;border-radius:999px;background:var(--glass);border:1px solid var(--line2);color:var(--ink);cursor:pointer;font-family:inherit;font-size:14px;transition:.2s}
+.filter-btn.active{background:linear-gradient(120deg,#a8842a,#e8c95a);color:#1a1405;border-color:transparent;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(278px,1fr));gap:22px}
+.card{overflow:hidden;cursor:pointer;transition:.3s;position:relative}
+.card:hover{transform:translateY(-6px);border-color:var(--line);box-shadow:0 26px 60px rgba(0,0,0,.5)}
+.card .ph{aspect-ratio:16/10;overflow:hidden;background:#0a1a12}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.card:hover .ph img{transform:scale(1.06)}
+.card .bd{padding:18px 20px 20px}
+.card h3{font-size:17px;font-weight:700;margin:8px 0 4px}
+.card .en{font-family:Inter,sans-serif;font-size:12px;color:var(--muted);letter-spacing:.4px}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.card .go{color:var(--gold2);font-size:13.5px;font-weight:700}
+.badge{display:inline-block;font-size:11px;padding:3px 10px;border-radius:999px;background:rgba(14,122,82,.25);border:1px solid rgba(46,204,143,.4);color:#7fe3b6}
+/* ---------- product view ---------- */
+#productView{display:none;padding:34px 0 70px}
+.back-btn{background:none;border:none;color:var(--gold2);font-family:inherit;font-size:15px;cursor:pointer;margin-bottom:20px;font-weight:700}
+.pv-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:start}
+@media(max-width:980px){.pv-grid{grid-template-columns:1fr}}
+.viewer{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(700px 450px at 50% 15%,rgba(14,122,82,.35),transparent),#050f0a;aspect-ratio:16/10.4;min-height:340px}
+.viewer canvas{width:100%;height:100%;display:block}
+.viewer .fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.viewer-bar{position:absolute;bottom:12px;inset-inline:12px;z-index:4;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+.vbtn{padding:8px 16px;border-radius:999px;background:rgba(0,0,0,.5);border:1px solid var(--line2);color:var(--ink);font-family:inherit;font-size:12.5px;cursor:pointer;backdrop-filter:blur(10px);transition:.2s}
+.vbtn:hover,.vbtn.on{background:linear-gradient(120deg,#a8842a,#e8c95a);color:#1a1405;border-color:transparent;font-weight:700}
+.vbtn input{vertical-align:middle;accent-color:#c9a227}
+.loader{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:rgba(4,14,10,.72);z-index:5;backdrop-filter:blur(4px);font-size:14px;color:var(--muted)}
+.spin{width:46px;height:46px;border-radius:50%;border:3px solid rgba(212,175,55,.25);border-top-color:var(--gold);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.info{padding:28px}
+.info h2{font-size:26px;font-weight:800;line-height:1.5}
+.info .en{font-family:Inter,sans-serif;color:var(--muted);font-size:13px;margin-bottom:12px}
+.info p{color:#cfe3d7;font-size:15px;margin:12px 0 20px}
+.info h4{margin:22px 0 10px;font-size:15px;color:var(--gold2)}
+.spec-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.spec-table td{padding:8px 4px;border-bottom:1px solid var(--line2);vertical-align:top}
+.spec-table td:first-child{color:var(--muted);white-space:nowrap;width:42%}
+.comp-chips{display:flex;flex-wrap:wrap;gap:8px}
+.dl-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.dl-row .btn{flex:1;justify-content:center;padding:12px 10px;font-size:13.5px}
+.codebox{direction:ltr;text-align:left;background:#02080a;border:1px solid var(--line2);border-radius:14px;padding:14px 16px;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:#9fe8c0;overflow-x:auto;white-space:pre;margin-top:10px}
+/* ---------- engineering ---------- */
+.eng-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.eng{padding:26px}
+.eng .ic{font-size:26px;margin-bottom:10px}
+.eng h3{font-size:16.5px;margin-bottom:8px}
+.eng p{color:var(--muted);font-size:13.5px}
+/* ---------- agent ---------- */
+.agent{padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+@media(max-width:900px){.agent{grid-template-columns:1fr}}
+.agent h3{font-size:22px;margin-bottom:12px}
+.agent p{color:var(--muted);font-size:14.5px;margin-bottom:14px}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding:10px 0 10px 0;border-bottom:1px solid var(--line2);font-size:14px;color:#cfe3d7}
+.steps li::before{content:counter(s);display:inline-flex;width:26px;height:26px;border-radius:50%;background:linear-gradient(120deg,#a8842a,#e8c95a);color:#1a1405;font-weight:800;align-items:center;justify-content:center;margin-inline-end:10px;font-size:13px;font-family:Inter,sans-serif}
+footer{padding:44px 0 34px;border-top:1px solid var(--line2);margin-top:20px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.foot img{height:64px}
+.foot p{color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+.fade{animation:fd .5s ease both}
+@keyframes fd{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav class="nav glass">
+      <a class="brand" href="#top">
+        <img src="public/logo.png" alt="PuttClub logo">
+        <span class="bt"><b>Putt<span class="gold">Club</span></b><span>تجهیزات حرفه‌ای گلف و بدنسازی</span></span>
+      </a>
+      <div class="links">
+        <a href="#equipment">تجهیزات</a>
+        <a href="#engineering">مهندسی و ساخت</a>
+        <a href="#agent">کتابخانه ایجنت</a>
+        <a href="https://github.com/babakmoradvand-lab/puttclub-3d-library" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <a class="btn btn-gold" href="#equipment" style="padding:9px 20px;font-size:13.5px">مشاهده تجهیزات</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="wrap">
+    <div class="hero">
+      <div class="fade">
+        <span class="chip">سیستم واحد ساخت PuttClub</span>
+        <h1 style="margin-top:16px">تجهیزاتی که با <span class="gold">یک هویت</span><br>ساخته شده‌اند</h1>
+        <p>هر دستگاه PuttClub با یک روش ساخت واحد تولید می‌شود: چرم لاکچری سبز جنگلی، لوگوی طلایی حک‌شده روی چرم، یراق طلایی و مهندسی واقعی قطعه‌به‌قطعه. اینجا مدل سه‌بعدی واقعی هر تجهیز را بچرخانید، مشخصاتش را ببینید و برای ایجنت خود دانلود کنید.</p>
+        <div class="cta">
+          <a class="btn btn-gold" href="#equipment">ورود به نمایشگاه سه‌بعدی</a>
+          <a class="btn btn-ghost" href="#agent">اتصال ایجنت به کتابخانه</a>
+        </div>
+      </div>
+      <div class="hero-viewer fade" id="heroViewer">
+        <span class="chip hero-tag">اسمیت PC-SMITH-001 + نیمکت PC-BENCH-001</span>
+        <div class="loader" data-loader><div class="spin"></div><span>در حال بارگذاری مدل سه‌بعدی…</span></div>
+        <div class="viewer-hint">بچرخانید • زوم کنید • لمس کنید</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat glass"><b id="stCount">۱۲</b><span>مدل سه‌بعدی ساخته‌شده</span></div>
+      <div class="stat glass"><b>۷</b><span>فایل سورس Blender قابل ویرایش</span></div>
+      <div class="stat glass"><b>۱</b><span>سیستم متریال و لوگوی واحد در همه دستگاه‌ها</span></div>
+      <div class="stat glass"><b>GLB</b><span>دانلود مستقیم برای اپ و ایجنت</span></div>
+    </div>
+  </div>
+
+  <!-- HOME SECTIONS -->
+  <div id="homeSections">
+    <section id="equipment" class="wrap">
+      <div class="sec-head">
+        <div><h2>تجهیزات ساخته‌شده</h2><p>فقط دستگاه‌هایی که واقعاً ساخته شده‌اند مدل سه‌بعدی دارند. روی هر محصول کلیک کنید تا نمایشگر تعاملی، مشخصات مهندسی و لینک دانلود را ببینید.</p></div>
+      </div>
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="engineering" class="wrap">
+      <div class="sec-head"><div><h2>مهندسی و ساخت یکپارچه</h2><p>هیچ دستگاهی جدا از سیستم ساخته نمی‌شود؛ متریال، لوگو، رنگ و روش ساخت در کل کاتالوگ یکی است.</p></div></div>
+      <div class="eng-grid">
+        <div class="eng glass"><div class="ic">🐊</div><h3>چرم لاکچری واحد</h3><p>یک Master Material ثابت (PC_MAT__LEATHER) با بافت، زبری، ضخامت، دوخت، انعطاف و بازتاب واقعی روی همه پدها و صندلی‌ها.</p></div>
+        <div class="eng glass"><div class="ic">🏆</div><h3>لوگوی طلایی حک‌شده</h3><p>لوگوی PuttClub با متریال PC_MAT__LEATHER_DEBOSS دقیقاً روی چرم حک/برجسته می‌شود و تایپ‌فیس بدنه طلایی لاکچری است.</p></div>
+        <div class="eng glass"><div class="ic">⚙️</div><h3>قطعات واقعی مجزا</h3><p>فریم، پیچ‌ومهره، محور، بلبرینگ، مفصل، ریل، قفل ایمنی و سیستم وزنه — هر قطعه جدا با ابعاد و جنس سازگار.</p></div>
+        <div class="eng glass"><div class="ic">🎛️</div><h3>حرکت واقعی، نه نمایشی</h3><p>تنظیم‌ها مکانیکی واقعی دارند؛ Pivot دقیق، مسیر حرکت و محدودیت ابعادی در مدل رعایت شده است.</p></div>
+        <div class="eng glass"><div class="ic">🧪</div><h3>کنترل کیفیت سه‌مرحله‌ای</h3><p>Visual Accuracy، Mechanical Accuracy و Game Functionality روی هر دستگاه پیش از تحویل اجرا می‌شود.</p></div>
+        <div class="eng glass"><div class="ic">📚</div><h3>ساختار Game-Ready</h3><p>سلسله‌مراتب تمیز (GEOMETRY / MECHANISM / MOVING_PARTS / BRANDING)، آماده اتصال به منطق بازی و انیمیشن کاربر.</p></div>
+      </div>
+    </section>
+
+    <section id="agent" class="wrap">
+      <div class="agent glass">
+        <div>
+          <h3>کتابخانه قابل‌انتقال برای ایجنت‌ها</h3>
+          <p>این سایت روی یک مخزن عمومی GitHub زندگی می‌کند. هر ایجنت یا اپ می‌تواند فهرست تجهیزات را از یک فایل JSON واحد بخواند و مدل هر دستگاه را مستقیم دانلود کند؛ بدون نیاز به این سایت.</p>
+          <ol class="steps">
+            <li>فایل <b>data/equipment.json</b> را از مخزن بگیرید؛ فهرست، مشخصات و لینک همه مدل‌ها اینجاست.</li>
+            <li>برای هر دستگاه، فایل GLB بهینه‌شده وب یا سورس Blender قابل‌ویرایش را دانلود کنید.</li>
+            <li>دستگاه جدید را دقیقاً با Master Materialها و قوانین هویت PuttClub بسازید و به کتابخانه اضافه کنید.</li>
+          </ol>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+            <a class="btn btn-gold" href="data/equipment.json" download>⬇ دانلود equipment.json</a>
+            <a class="btn btn-ghost" href="https://github.com/babakmoradvand-lab/puttclub-3d-library" target="_blank" rel="noopener">مخزن GitHub ↗</a>
+          </div>
+        </div>
+        <div>
+          <div class="codebox"># Agent fetch — one manifest, every machine
+curl -O https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/data/equipment.json
+
+# per-equipment downloads (from manifest)
+GLB   = downloads.glb_raw_url    # optimized web model
+BLEND = downloads.blend_raw_url  # editable Blender source
+PNG   = downloads.preview_raw_url
+
+# rules: leather / gold logo / deboss are
+# ONE master material system for ALL machines</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PRODUCT VIEW -->
+  <section id="productView" class="wrap">
+    <button class="back-btn" id="backBtn">→ بازگشت به تجهیزات</button>
+    <div class="pv-grid">
+      <div>
+        <div class="viewer" id="pvViewer">
+          <img class="fallback" id="pvFallback" alt="product preview">
+          <div class="loader" id="pvLoader"><div class="spin"></div><span id="pvLoaderTxt">در حال بارگذاری مدل سه‌بعدی…</span></div>
+          <div class="viewer-bar">
+            <button class="vbtn" id="btnRotate">⟳ چرخش خودکار</button>
+            <button class="vbtn" id="btnExplode">💥 نمای انفجاری <input type="range" id="explodeRange" min="0" max="100" value="0" style="width:80px"></button>
+            <button class="vbtn" data-view="front">جلو</button>
+            <button class="vbtn" data-view="back">عقب</button>
+            <button class="vbtn" data-view="left">چپ</button>
+            <button class="vbtn" data-view="right">راست</button>
+            <button class="vbtn" data-view="top">بالا</button>
+            <button class="vbtn" id="btnReset">⌂ ریست نما</button>
+            <button class="vbtn" id="btnFull">⛶ تمام‌صفحه</button>
+          </div>
+        </div>
+        <div class="glass" style="padding:18px 22px;margin-top:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+          <span class="chip">راهنما</span>
+          <span style="color:var(--muted);font-size:13.5px">با موس یا انگشت بچرخانید • اسکرول/پینچ برای زوم • دکمه‌های زاویه نما را عوض می‌کنند • در نمای انفجاری قطعات جدا از هم دیده می‌شوند</span>
+        </div>
+      </div>
+      <div class="info glass" id="pvInfo"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="public/logo.png" alt="PuttClub">
+    <p>PuttClub — Golf & Strength Equipment<br>یک کمپانی، یک سیستم ساخت، یک هویت.</p>
+    <p><a href="https://github.com/babakmoradvand-lab/puttclub-3d-library" target="_blank" rel="noopener" style="color:var(--gold2)">github.com/babakmoradvand-lab/puttclub-3d-library</a></p>
+  </div>
+</footer>
+
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshoptimizer.module.js';
+
+const $ = s => document.querySelector(s);
+const webglOK = !!window.WebGLRenderingContext;
+let LIB = null, current = null;
+
+async function loadLibrary(){
+  const r = await fetch('data/equipment.json');
+  LIB = await r.json();
+  $('#stCount').textContent = LIB.equipment.length;
+  buildFilters(); buildGrid();
+  route();
+  initHero();
+}
+
+/* ---------- 3D viewer factory ---------- */
+class Viewer{
+  constructor(container, opts={}){
+    this.container = container;
+    this.renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.05;
+    container.appendChild(this.renderer.domElement);
+    this.scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    this.scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+    this.camera = new THREE.PerspectiveCamera(42, 1, .05, 200);
+    this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+    this.controls.enableDamping = true; this.controls.autoRotateSpeed = 1.6;
+    this.loader = new GLTFLoader(); this.loader.setMeshoptDecoder(MeshoptDecoder);
+    this.model = null; this.parts = []; this.center = new THREE.Vector3(); this.maxDim = 2;
+    this.resize();
+    new ResizeObserver(()=>this.resize()).observe(container);
+    const loop = ()=>{ requestAnimationFrame(loop); this.controls.update(); this.renderer.render(this.scene,this.camera); };
+    loop();
+    this.onResize = ()=>this.resize();
+  }
+  resize(){
+    const w = this.container.clientWidth||800, h = this.container.clientHeight||500;
+    this.renderer.setSize(w,h,false);
+    this.camera.aspect = w/h; this.camera.updateProjectionMatrix();
+  }
+  async load(url){
+    this.clear();
+    const gltf = await this.loader.loadAsync(url);
+    this.model = gltf.scene;
+    const box = new THREE.Box3().setFromObject(this.model);
+    this.center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
+    this.maxDim = Math.max(size.x,size.y,size.z)||2;
+    this.scene.add(this.model);
+    // record parts for exploded view
+    this.parts = [];
+    this.model.traverse(o=>{
+      if(o.isMesh){
+        o.userData.origPos = o.position.clone();
+        const c = new THREE.Vector3(); o.getWorldPosition(c);
+        const dir = c.clone().sub(this.center);
+        if(dir.lengthSq()<1e-6) dir.set(0,1,0);
+        dir.normalize();
+        // convert world dir to parent space
+        const pq = new THREE.Quaternion();
+        if(o.parent) o.parent.getWorldQuaternion(pq);
+        dir.applyQuaternion(pq.invert());
+        o.userData.explodeDir = dir;
+        this.parts.push(o);
+      }
+    });
+    this.frame('iso');
+    return gltf;
+  }
+  frame(view='iso'){
+    const d = this.maxDim*1.85, c = this.center;
+    const P = {
+      iso:   [1,-1,.62], front:[0,-1,.18], back:[0,1,.18],
+      left:[-1,0,.35], right:[1,0,.35], top:[0,-.4,1]
+    }[view] || [1,-1,.62];
+    if(view==='top') P[1]=-0.35;
+    const v = new THREE.Vector3(...P).normalize().multiplyScalar(d).add(c);
+    if(view==='top') v.set(c.x, c.y+d*.9, c.z+.001);
+    this.camera.position.copy(v);
+    this.controls.target.copy(c);
+    this.controls.update();
+  }
+  setExplode(t){
+    const amt = t * this.maxDim * .22;
+    for(const o of this.parts){
+      o.position.copy(o.userData.origPos).addScaledVector(o.userData.explodeDir, amt);
+    }
+  }
+  clear(){
+    if(this.model){ this.scene.remove(this.model); this.model=null; this.parts=[]; }
+  }
+  dispose(){ this.renderer.dispose(); }
+}
+
+/* ---------- hero viewer ---------- */
+let heroViewer = null;
+async function initHero(){
+  const box = $('#heroViewer');
+  if(!webglOK){ box.querySelector('[data-loader]').innerHTML='<span>نمایش سه‌بعدی در این مرورگر فعال نیست</span>'; return; }
+  try{
+    heroViewer = new Viewer(box);
+    await heroViewer.load('public/models/smith-001-with-bench.glb');
+    heroViewer.controls.autoRotate = true;
+    box.querySelector('[data-loader]').remove();
+  }catch(e){ const l=box.querySelector('[data-loader]'); if(l) l.innerHTML='<span>مدل سه‌بعدی بارگذاری نشد</span>'; }
+}
+
+/* ---------- grid & filters ---------- */
+let activeCat = 'همه';
+function buildFilters(){
+  const cats = ['همه', ...new Set(LIB.equipment.map(e=>e.category))];
+  $('#filters').innerHTML = cats.map(c=>
+    `<button class="filter-btn ${c===activeCat?'active':''}" data-cat="${c}">${c}</button>`).join('');
+  document.querySelectorAll('.filter-btn').forEach(b=>b.onclick=()=>{ activeCat=b.dataset.cat; buildFilters(); buildGrid(); });
+}
+function buildGrid(){
+  const list = LIB.equipment.filter(e=>activeCat==='همه'||e.category===activeCat);
+  $('#grid').innerHTML = list.map(e=>`
+    <article class="card glass fade" onclick="location.hash='#/equipment/${e.id}'">
+      <div class="ph"><img loading="lazy" src="${e.files.preview}" alt="${e.name_en}"></div>
+      <div class="bd">
+        <span class="badge">${e.status}</span> <span class="chip">${e.category}</span>
+        <h3>${e.name_fa}</h3><div class="en">${e.name_en}</div>
+        <div class="row"><span class="go">مشاهده سه‌بعدی ←</span><span style="color:var(--muted);font-size:12px">${e.files.blend_scene||''}</span></div>
+      </div>
+    </article>`).join('');
+}
+
+/* ---------- product page ---------- */
+let pvViewer = null;
+function specsRows(e){
+  const rows = Object.entries(e.specs||{}).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+  const m = e.measured_size_m;
+  const sizeRow = m ? `<tr><td>ابعاد اندازه‌گیری‌شده مدل (m)</td><td dir="ltr" style="text-align:left">${m.x} × ${m.y} × ${m.z}</td></tr>` : '';
+  return sizeRow + rows;
+}
+async function openProduct(id){
+  const e = LIB.equipment.find(x=>x.id===id);
+  if(!e) return;
+  current = e;
+  $('#homeSections').classList.add('hidden');
+  $('#productView').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+  $('#pvInfo').innerHTML = `
+    <span class="badge">${e.status}</span> <span class="chip">${e.category}</span>
+    <h2 style="margin-top:12px">${e.name_fa}</h2><div class="en">${e.name_en}</div>
+    <p>${e.description_fa}</p>
+    <h4>مشخصات فنی</h4><table class="spec-table">${specsRows(e)}</table>
+    <h4>قطعات و ساختار</h4><div class="comp-chips">${e.components.map(c=>`<span class="chip">${c}</span>`).join('')}</div>
+    <h4>متریال و هویت</h4><div class="comp-chips">${e.materials.map(m=>`<span class="chip" dir="ltr">${m}</span>`).join('')}</div>
+    <h4>وضعیت کنترل کیفیت</h4><p style="margin-top:0;font-size:13.5px;color:var(--muted)">${e.qa}</p>
+    <h4>دانلود برای ایجنت / اپ</h4>
+    <div class="dl-row">
+      <a class="btn btn-gold" href="${e.downloads.glb_raw_url}" download>⬇ مدل GLB</a>
+      <a class="btn btn-ghost" href="${e.downloads.blend_raw_url}" download>⬇ سورس Blender</a>
+      <a class="btn btn-ghost" href="${e.downloads.preview_raw_url}" download>⬇ پیش‌نمایش</a>
+    </div>
+    <div class="codebox">// ${e.id}
+glb:   ${e.downloads.glb_raw_url}
+blend: ${e.downloads.blend_raw_url}</div>`;
+  // viewer
+  const fb = $('#pvFallback');
+  fb.src = e.files.preview;
+  const loader = $('#pvLoader'); loader.style.display='flex';
+  if(!webglOK){ fb.style.display='block'; loader.style.display='none'; return; }
+  try{
+    if(!pvViewer) pvViewer = new Viewer($('#pvViewer'));
+    pvViewer.controls.autoRotate = false; $('#btnRotate').classList.remove('on');
+    $('#explodeRange').value = 0;
+    await pvViewer.load(e.files.glb);
+    fb.style.display='none';
+  }catch(err){ fb.style.display='block'; }
+  loader.style.display='none';
+}
+function closeProduct(){
+  $('#productView').style.display='none';
+  $('#homeSections').classList.remove('hidden');
+  if(pvViewer){ pvViewer.clear(); }
+}
+$('#backBtn').onclick = ()=>{ location.hash='#top'; closeProduct(); };
+$('#btnRotate').onclick = ev=>{ if(!pvViewer) return; pvViewer.controls.autoRotate=!pvViewer.controls.autoRotate; ev.currentTarget.classList.toggle('on', pvViewer.controls.autoRotate); };
+$('#explodeRange').oninput = ev=>{ if(pvViewer) pvViewer.setExplode(ev.target.value/100); };
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>pvViewer&&pvViewer.frame(b.dataset.view));
+$('#btnReset').onclick = ()=>pvViewer&&pvViewer.frame('iso');
+$('#btnFull').onclick = ()=>{ const el=$('#pvViewer'); if(document.fullscreenElement) document.exitFullscreen(); else el.requestFullscreen?.(); };
+
+function route(){
+  const m = location.hash.match(/^#\/equipment\/(.+)$/);
+  if(m) openProduct(decodeURIComponent(m[1]));
+  else if(current){ closeProduct(); current=null; }
+}
+window.addEventListener('hashchange', route);
+
+loadLibrary().catch(err=>{
+  document.getElementById('grid').innerHTML = '<p style="color:var(--muted)">بارگذاری فهرست تجهیزات انجام نشد. اتصال اینترنت را بررسی کنید.</p>';
+  console.error(err);
+});
+</script>
+</body>
+</html>

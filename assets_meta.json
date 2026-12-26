@@ -1,0 +1,206 @@
+[
+  {
+    "id": "panatta-1fo086",
+    "blend_file": "PUTT_CLUB_PANATTA_1FO086.blend",
+    "scene": "Panatta 1FO086 | Leg Press 45°",
+    "bbox_size_m": [
+      2.4,
+      2.575,
+      1.8844
+    ],
+    "bbox_center_m": [
+      0.02,
+      0.1975,
+      0.6272
+    ],
+    "glb_bytes": 930072,
+    "preview_bytes": 437520
+  },
+  {
+    "id": "press-incline-2x25kg",
+    "blend_file": "PUTT_CLUB_PRESS_INCLINE_2x25kg.blend",
+    "scene": "PuttClub | Incline Press",
+    "bbox_size_m": [
+      2.3401,
+      3.912,
+      3.4231
+    ],
+    "bbox_center_m": [
+      -0.0,
+      0.0428,
+      0.7534
+    ],
+    "glb_bytes": 21779648,
+    "preview_bytes": 437320
+  },
+  {
+    "id": "press-flat",
+    "blend_file": "PUTT_CLUB_PRESS_FLAT_v1.blend",
+    "scene": "PuttClub | Flat Press",
+    "bbox_size_m": [
+      2.3401,
+      3.4534,
+      2.0782
+    ],
+    "bbox_center_m": [
+      -0.0,
+      0.0363,
+      0.4536
+    ],
+    "glb_bytes": 25443184,
+    "preview_bytes": 455058
+  },
+  {
+    "id": "press-seated-flat",
+    "blend_file": "PUTT_CLUB_PRESS_MACHINES_v2.blend",
+    "scene": "01 | Seated Chest Press",
+    "bbox_size_m": [
+      2.92,
+      2.9794,
+      3.3866
+    ],
+    "bbox_center_m": [
+      0.0,
+      0.0156,
+      1.0277
+    ],
+    "glb_bytes": 19622652,
+    "preview_bytes": 464741
+  },
+  {
+    "id": "press-seated-incline",
+    "blend_file": "PUTT_CLUB_PRESS_MACHINES_v2.blend",
+    "scene": "02 | Seated Incline Press",
+    "bbox_size_m": [
+      2.92,
+      3.2172,
+      3.5016
+    ],
+    "bbox_center_m": [
+      0.0,
+      0.1245,
+      1.0573
+    ],
+    "glb_bytes": 19622416,
+    "preview_bytes": 451414
+  },
+  {
+    "id": "press-seated-decline",
+    "blend_file": "PUTT_CLUB_PRESS_MACHINES_v2.blend",
+    "scene": "03 | Seated Decline Press",
+    "bbox_size_m": [
+      2.92,
+      2.9794,
+      3.3866
+    ],
+    "bbox_center_m": [
+      0.0,
+      0.0156,
+      1.0277
+    ],
+    "glb_bytes": 19674944,
+    "preview_bytes": 464679
+  },
+  {
+    "id": "press-lying-flat",
+    "blend_file": "PUTT_CLUB_PRESS_MACHINES_v2.blend",
+    "scene": "04 | Lying Chest Press",
+    "bbox_size_m": [
+      3.3165,
+      3.4534,
+      2.4505
+    ],
+    "bbox_center_m": [
+      0.0,
+      -0.0187,
+      0.6847
+    ],
+    "glb_bytes": 19653188,
+    "preview_bytes": 460290
+  },
+  {
+    "id": "press-lying-incline",
+    "blend_file": "PUTT_CLUB_PRESS_MACHINES_v2.blend",
+    "scene": "05 | Lying Incline Press",
+    "bbox_size_m": [
+      3.5324,
+      3.8479,
+      3.4231
+    ],
+    "bbox_center_m": [
+      0.0,
+      -0.1102,
+      0.7784
+    ],
+    "glb_bytes": 19875232,
+    "preview_bytes": 467914
+  },
+  {
+    "id": "press-decline-power-smith",
+    "blend_file": "PUTT_CLUB_PRESS_MACHINES_v2.blend",
+    "scene": "06 | Decline Power Smith Dual",
+    "bbox_size_m": [
+      2.3401,
+      3.9172,
+      3.0386
+    ],
+    "bbox_center_m": [
+      -0.0,
+      0.0795,
+      0.5662
+    ],
+    "glb_bytes": 19635008,
+    "preview_bytes": 456538
+  },
+  {
+    "id": "smith-001-with-bench",
+    "blend_file": "PUTT_CLUB_SMITH_v1.blend",
+    "scene": "PUTT CLUB • SMITH + REUSED BENCH",
+    "bbox_size_m": [
+      2.3401,
+      3.6043,
+      3.5908
+    ],
+    "bbox_center_m": [
+      -0.0,
+      -0.2532,
+      0.8247
+    ],
+    "glb_bytes": 29806092,
+    "preview_bytes": 544521
+  },
+  {
+    "id": "barbells-collection",
+    "blend_file": "PUTT_CLUB_BARBELLS_v1.blend",
+    "scene": "PuttClub | Independent Barbells",
+    "bbox_size_m": [
+      2.2,
+      0.0744,
+      0.0744
+    ],
+    "bbox_center_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "glb_bytes": 4955016,
+    "preview_bytes": 429066
+  },
+  {
+    "id": "plates-collection",
+    "blend_file": "PUTT_CLUB_PLATES_v2.blend",
+    "scene": "PUTT CLUB • PLATE COLLECTION",
+    "bbox_size_m": [
+      1.425,
+      0.6187,
+      0.68
+    ],
+    "bbox_center_m": [
+      0.0025,
+      -0.063,
+      0.34
+    ],
+    "glb_bytes": 11592272,
+    "preview_bytes": 586270
+  }
+]
