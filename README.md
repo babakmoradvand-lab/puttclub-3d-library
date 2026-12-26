@@ -93,3 +93,19 @@ python3 -m http.server 8000
 ---
 
 *PuttClub — یک کمپانی، یک سیستم ساخت، یک هویت.*
+
+## Master Library (one comprehensive Blender file)
+
+`assets/source/PUTT_CLUB_MASTER_LIBRARY_v1.blend` is the single working master:
+all equipment assets + ONE canonical material library (`PC_MAT__*`) + reusable
+component masters — canonical plates `PC-PLATE-0125..2500` and barbells
+`PC-BAR-014/015/025` (collection-instanced everywhere, exactly like the original
+files), bench seat/backrest copies and handle/grip copies in the LIB staging row.
+Build new machines by duplicating LIB instances/copies under a new
+`PC_ROOT__<ID>`; never rebuild a plate, barbell, pad or grip from primitives.
+The same master file is archived in Google Drive (project folder
+`1wigRPLYKn_XvPzRz8hBit9bg-fyPPJG5`).
+
+**LEG PRESS 45° (PC-LEG45-001) v3** was rebuilt from the reference photo inside
+this master (canonical plate instances, bench pads, bench wheels). The v2
+build was deleted completely.
