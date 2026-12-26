@@ -106,6 +106,8 @@ Build new machines by duplicating LIB instances/copies under a new
 The same master file is archived in Google Drive (project folder
 `1wigRPLYKn_XvPzRz8hBit9bg-fyPPJG5`).
 
-**LEG PRESS 45° (PC-LEG45-001) v3** was rebuilt from the reference photo inside
-this master (canonical plate instances, bench pads, bench wheels). The v2
-build was deleted completely.
+**LEG PRESS 45° (PC-LEG45-001) v4** was rebuilt from the reference photo inside
+this master: wedge columns, 45° sled with ribbed footplate facing the seat,
+bench pad copies and bench wheels — UNLOADED (empty horns) and character-ready
+(CHAR_HIP/FOOT/HAND points, sled pivot on the rail axis, 0.50 m usable stroke).
+Earlier v2/v3 builds were deleted completely.

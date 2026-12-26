@@ -126,29 +126,29 @@
         "PC_MAT__PLATE_2000_METAL"
       ],
       "qa": {
-        "visual": "pass - Cycles previews rendered from master file",
-        "mechanical": "pass - 45deg sled on chrome linear rails, 0.65m stroke, real plate/horn interfaces",
-        "game_functionality": "pass - hierarchical PC-LEG45-001, sled in MOVING_PARTS, plate instances to canonical masters"
+        "visual": "pass - Cycles preview from master matches photo structure",
+        "mechanical": "pass - sled pivot on 45deg rail axis, stroke along DIR, chrome linear rods, safety stops",
+        "game_functionality": "pass - character-ready: CHAR points, unloaded mount pose, hierarchical moving sled"
       },
       "files": {
         "glb": "public/models/leg-press-45.glb",
         "preview": "public/previews/leg-press-45.png",
-        "blend_source": "assets/source/PUTT_CLUB_LEG_PRESS_45_v3.blend",
+        "blend_source": "assets/source/PUTT_CLUB_LEG_PRESS_45_v4.blend",
         "blend_scene": "PuttClub | Leg Press 45°"
       },
       "downloads": {
         "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/leg-press-45.glb",
-        "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_LEG_PRESS_45_v3.blend",
+        "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_LEG_PRESS_45_v4.blend",
         "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/leg-press-45.png"
       },
       "bbox_size_m": [
-        2.99,
+        2.5775,
         1.9,
-        1.97
+        2.0012
       ],
-      "size_text": "2.99 × 1.90 × 1.97 m",
-      "construction_note": "v3 rebuilt from the reference photo INSIDE the PuttClub Master Library: canonical PC-PLATE-2500/2000/1500 collection instances on sled loading horns and rear storage horns, PC-BENCH-001 seat/backrest copies, bench EPDM wheel groups as sled carriage wheels, knurled seat handles, BEVEL+WEIGHTED_NORMAL profile frame with gussets, brass end caps, rubber shoes and captive-screw fasteners; canonical PC_MAT__* materials only. Supersedes v2 (deleted).",
-      "source_blend": "assets/source/PUTT_CLUB_LEG_PRESS_45_v3.blend"
+      "size_text": "2.58 × 1.90 × 2.00 m",
+      "construction_note": "v4 rebuilt to match the reference photo inside the PuttClub Master Library: wide wedge columns with chrome 45deg linear rails, sled (PC-LEG45-001 MOVING_PARTS, pivot exactly on rail axis, rest t=0.12, usable stroke 0.50 m) with large ribbed footplate facing the seat, PC-BENCH-001 seat/backrest copies, bench EPDM wheel groups as carriage wheels, knurled seat handles, gas strut, captive screws, gussets, brass end caps, rubber shoes. UNLOADED by design: loading/storage horns empty for character mounting (canonical PC-PLATE instances available in LIB). Game-ready CHAR_HIP / CHAR_FOOT_L/R (sled-parented) / CHAR_HAND_L/R points and root custom properties document the character interface.",
+      "source_blend": "assets/source/PUTT_CLUB_LEG_PRESS_45_v4.blend"
     },
     {
       "id": "press-incline-2x25kg",
