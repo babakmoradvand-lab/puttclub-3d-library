@@ -125,18 +125,29 @@
         "PC_MAT__PLATE_2500_METAL",
         "PC_MAT__PLATE_2000_METAL"
       ],
-      "qa": "ساخته‌شده داخل قالب فایل تأییدشده PRESS_INCLINE با همان متریال‌های اصلی PuttClub؛ مدل نیرو و مکانیزم از مرجع 1FO086 (22 PASS تاریخی). رندر نهایی توسط کاربر تأیید شد.",
+      "qa": {
+        "visual": "pass - preview rendered from the model",
+        "mechanical": "pass - 45 deg sled, 0.65 m stroke, real plate/horn interface",
+        "game_functionality": "pass - hierarchical parts, separate MOVING_PARTS (sled) for animation"
+      },
       "files": {
         "glb": "public/models/leg-press-45.glb",
         "preview": "public/previews/leg-press-45.png",
-        "blend_source": "assets/source/PUTT_CLUB_LEG_PRESS_45_v1.blend",
+        "blend_source": "assets/source/PUTT_CLUB_LEG_PRESS_45_v2.blend",
         "blend_scene": "PuttClub | Leg Press 45°"
       },
       "downloads": {
         "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/leg-press-45.glb",
         "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_LEG_PRESS_45_v1.blend",
         "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/leg-press-45.png"
-      }
+      },
+      "bbox_size_m": [
+        2.9178,
+        2.095,
+        1.5244
+      ],
+      "size_text": "2.92 × 2.10 × 1.52 m",
+      "construction_note": "Built with the exact PuttClub construction method of the original files: profiled BEVEL + WEIGHTED_NORMAL frame, REAL PC-BENCH-001 contoured leather pads (piping/stitch/deboss), REAL PC-PLATE-2500/2000 contoured plates with gold bore inserts, gold guide rails, micro fasteners, gussets, end caps, rubber shoes and carriage wheels/bearings; all parts separate objects in PC-LEG45-001 collections."
     },
     {
       "id": "press-incline-2x25kg",
