@@ -604,10 +604,46 @@
             1,
             0
           ],
-          "max": 0.45,
-          "label_fa": "حرکت وزنه روی ریل عمودی اسمیت",
+          "max": 1.4,
+          "label_fa": "حرکت هالتر روی ریل عمودی اسمیت",
           "pos_fa": "ارتفاع هالتر",
-          "note_fa": "کورس ۴۵ سانتی‌متر عمودی — همان حرکت واقعی کریج اسمیت روی ریل‌های راهنما."
+          "note_fa": "کورس کامل ۱۴۰ سانتی‌متر — از پایین‌ترین تا بالاترین نقطه ریل‌های راهنما. اگر پشتی نیمکت بالا باشد، هالتر روی سقف ایمنی می‌ایستد و وارد نیمکت نمی‌شود."
+        },
+        "bench": {
+          "label_fa": "نیمکت PC-BENCH-001 (همزمان با اسمیت)",
+          "slide": {
+            "node": "BENCH_SLIDE",
+            "dir": [
+              0,
+              0,
+              -1
+            ],
+            "max": 0.3,
+            "center": 0.5,
+            "pos_fa": "جلو و عقب نیمکت"
+          },
+          "back": {
+            "node": "BENCH_BACK_PIVOT",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "deliveredDeg": 44,
+            "minDeg": -15,
+            "maxDeg": 75,
+            "pos_fa": "شیب پشتی (خوابیده −۱۵° تا نشسته ۷۵°)"
+          },
+          "note_fa": "پشتی از خوابیده تا نشسته کامل تنظیم می‌شود و نیمکت جلو و عقب می‌رود؛ همه‌چیز همزمان با حرکت هالتر کار می‌کند. ارتفاع امن هالتر از روی موقعیت پشتی نسبت به میله حساب و خودکار محدود می‌شود."
+        },
+        "clamp": {
+          "hingeY": -0.291,
+          "hingeZ": 0.475,
+          "backLen": 0.85,
+          "padHalf": 0.04,
+          "clearance": 0.26,
+          "barMinZ0": 0.526,
+          "barY": -0.17
         },
         "plateKg": 20,
         "labels": {
@@ -714,6 +750,70 @@
         "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/plates-collection.glb",
         "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_PLATES_v2.blend",
         "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/plates-collection.png"
+      }
+    },
+    {
+      "id": "hip-thrust-001",
+      "name_fa": "هیپ‌تراست PC-HIP-001",
+      "name_en": "Hip Thrust PC-HIP-001 (Plate Loaded)",
+      "category": "باسن و همسترینگ",
+      "status": "ساخته‌شده",
+      "description_fa": "دستگاه هیپ‌تراست صفحه‌ای PuttClub بر اساس مکانیزم واقعی Glute Drive: اهرم متحرک با محور پایین، غلتک پددار روی لگن، دسته U بالای غلتک، پشتی ثابت شیب‌دار، نشیمن و فوت‌پلیت شیب‌دار ضدلغزش. بار روی هورن‌های دو طرف اهرم (۲ صفحه ۲۰kg در هر سمت).",
+      "specs": {
+        "مدل": "PC-HIP-001",
+        "مکانیزم": "اهرم محوری پایینی + غلتک لگن",
+        "بار": "۲×۲۰kg در هر سمت روی هورن",
+        "ابعاد مرجع": "Evolve EC-130"
+      },
+      "measured_size_m": {
+        "x": 1.7,
+        "y": 1.35,
+        "z": 1.02
+      },
+      "measured_note_fa": "ابعاد اندازه‌گیری‌شده از خود مدل سه‌بعدی (طول × عرض × ارتفاع، متر).",
+      "components": [
+        "فریم و ریل‌های پایه",
+        "فوت‌پلیت شیب‌دار ضدلغزش با قاب V و لولا",
+        "نشیمن پددار",
+        "پشتی ثابت شیب‌دار با شاسی مثلثی",
+        "اهرم متحرک با محور پایین و دیسک مدرج",
+        "غلتک پددار لگن با شفت کروم",
+        "دسته U بالای غلتک",
+        "اهرم آزادساز زرد",
+        "هورن‌های صفحه دو طرف با کالر طلایی"
+      ],
+      "materials": [
+        "PC_MAT__FRAME",
+        "PC_MAT__LEATHER",
+        "PC_MAT__LINING",
+        "PC_MAT__RUBBER",
+        "PC_MAT__BAR_CHROME",
+        "PC_MAT__GOLD_HARDWARE",
+        "PC_MAT__GOLD_WORDMARK",
+        "PC_MAT__PLATE_2000_METAL"
+      ],
+      "qa": "بازطراحی کامل بر اساس عکس واقعی دستگاه باشگاه (IMG_0583) و ابعاد Evolve EC-130؛ مکانیزم thrust با چرخش اهرم ۲۵° در TEST — تأیید رندر Master",
+      "files": {
+        "glb": "public/models/hip-thrust-001.glb"
+      },
+      "test": {
+        "rotateNode": {
+          "node": "HIP_LEVER_PIVOT",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "minDeg": 0,
+          "maxDeg": 25,
+          "label_fa": "حرکت thrust (بالا آوردن لگن)",
+          "pos_fa": "زاویه اهرم",
+          "note_fa": "اهرم حول محور پایین می‌چرخد؛ غلتک روی لگن قوس می‌زند و لگن را بالا می‌برد — همان حرکت واقعی دستگاه. صفر = وضعیت استراحت تحویل‌شده."
+        },
+        "plateKg": 20,
+        "labels": {
+          "lower": "صفحه روی هورن {side} ({kg}kg)"
+        }
       }
     }
   ]

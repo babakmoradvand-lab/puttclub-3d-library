@@ -177,6 +177,40 @@ const SLED_MAX = 0.5;
 let testSpec = null;
 let slideDir = SLED_DIR.clone();
 let slideMax = SLED_MAX;
+let benchSlideNode = null, benchSlideBase = new THREE.Vector3();
+let benchSlideDir = new THREE.Vector3(0,0,-1), benchSlideMax = 0.3, benchSlideCenter = 0;
+let benchBackNode = null, benchBackBaseQ = new THREE.Quaternion();
+let benchBackAxis = new THREE.Vector3(1,0,0), benchDeliveredDeg = 44;
+let benchBackDeg = 44, benchSlideT = 0.5, barSliderM = 0, clampWarnEl = null;
+function clampBar(){
+  if(!testSpec || !testSpec.clamp || !sledNode) return;
+  const C = testSpec.clamp;
+  const th = THREE.MathUtils.degToRad(benchBackDeg);
+  const slideY = (benchSlideT - benchSlideCenter) * benchSlideMax;
+  const hy = C.hingeY + slideY;
+  const denom = C.backLen * Math.cos(th);
+  const s = Math.abs(denom) < 1e-6 ? 9 : (C.barY - hy) / denom;
+  let minM = 0;
+  if(s >= 0 && s <= 1){
+    const zSurf = C.hingeZ + s * C.backLen * Math.sin(th) + C.padHalf;
+    minM = Math.max(0, (zSurf + C.clearance) - C.barMinZ0);
+  }
+  const eff = Math.max(barSliderM, minM);
+  sledNode.position.copy(sledBase).addScaledVector(slideDir, eff);
+  if(clampWarnEl) clampWarnEl.style.display = (eff > barSliderM + 0.0005) ? 'block' : 'none';
+}
+function applyBench(){
+  if(benchBackNode){
+    const dq = new THREE.Quaternion().setFromAxisAngle(benchBackAxis,
+      THREE.MathUtils.degToRad(-(benchBackDeg - benchDeliveredDeg)));
+    benchBackNode.quaternion.copy(dq).multiply(benchBackBaseQ);
+  }
+  if(benchSlideNode){
+    const sM = (benchSlideT - benchSlideCenter) * benchSlideMax;
+    benchSlideNode.position.copy(benchSlideBase).addScaledVector(benchSlideDir, sM);
+  }
+  clampBar();
+}
 function tplLabel(tpl, side, kg){
   if(!tpl) return null;
   return tpl.replaceAll('{side}', side==='L' ? 'چپ' : 'راست').replaceAll('{kg}', faNum(kg));
@@ -271,6 +305,27 @@ function buildPanel(entry){
     });
     plateGroups = detectPlateGroups(model);
   }
+  benchSlideNode = null; benchBackNode = null; clampWarnEl = null;
+  barSliderM = 0; benchSlideT = 0.5; benchSlideCenter = 0; benchSlideMax = 0.3;
+  benchSlideDir = new THREE.Vector3(0,0,-1); benchBackAxis = new THREE.Vector3(1,0,0);
+  if(model && testSpec && testSpec.bench){
+    const B = testSpec.bench;
+    if(B.slide){
+      benchSlideDir = new THREE.Vector3(B.slide.dir[0], B.slide.dir[1], B.slide.dir[2]).normalize();
+      benchSlideMax = +B.slide.max || 0.3;
+      benchSlideCenter = +(B.slide.center || 0);
+      benchSlideT = benchSlideCenter;
+      model.traverse(o=>{ if(o.name === B.slide.node) benchSlideNode = o; });
+      if(benchSlideNode) benchSlideBase.copy(benchSlideNode.position);
+    }
+    if(B.back){
+      benchBackAxis = new THREE.Vector3(B.back.axis[0], B.back.axis[1], B.back.axis[2]).normalize();
+      benchDeliveredDeg = +(B.back.deliveredDeg ?? 44);
+      benchBackDeg = benchDeliveredDeg;
+      model.traverse(o=>{ if(o.name === B.back.node) benchBackNode = o; });
+      if(benchBackNode) benchBackBaseQ.copy(benchBackNode.quaternion);
+    }
+  }
   if(sledNode){
     sledBase.copy(sledNode.position);
     const sd = (testSpec && testSpec.slide) || {};
@@ -283,29 +338,62 @@ function buildPanel(entry){
     const range = card.querySelector('#sledRange'), val = card.querySelector('#sledVal');
     range.addEventListener('input', ()=>{
       const t = (+range.value)/100;
-      sledNode.position.copy(sledBase).addScaledVector(slideDir, t*slideMax);
+      barSliderM = t*slideMax;
+      if(testSpec && testSpec.clamp) clampBar();
+      else sledNode.position.copy(sledBase).addScaledVector(slideDir, barSliderM);
       val.textContent = faNum(range.value) + ' cm';
     });
+    if(testSpec && testSpec.clamp){
+      clampWarnEl = el(`<div class="note" style="display:none;color:#e8b64c">سقف ایمنی: هالتر به پشتی نیمکت رسید و پایین‌تر نمی‌آید. نیمکت را صاف/خوابیده یا عقب ببرید تا مسیر باز شود.</div>`);
+      card.appendChild(clampWarnEl);
+    }
     cards.push({reset:()=>{ range.value = 0; range.dispatchEvent(new Event('input')); }});
   }
   if(backNode){
     backBaseQ.copy(backNode.quaternion);
     const rn2 = (testSpec && testSpec.rotateNode) || {};
+    const bMin = rn2.minDeg ?? -25, bMax = rn2.maxDeg ?? 25;
     const card = el(`<div class="card"><h3>${rn2.label_fa || 'زاویه پشتی'}</h3>
-      <div class="row"><label>تنظیم پشتی</label>
-      <input type="range" id="backRange" min="-25" max="25" step="0.5" value="0">
+      <div class="row"><label>${rn2.pos_fa || 'تنظیم پشتی'}</label>
+      <input type="range" id="backRange" min="${bMin}" max="${bMax}" step="0.5" value="0">
       <span class="val" id="backVal">۰°</span></div>
-      <div class="note">محور واقعی پیوت پشتی؛ صفر = زاویه تحویلی دستگاه (۴۵° از افق برای پرس پا).</div></div>`);
+      <div class="note">${rn2.note_fa || 'محور واقعی پیوت پشتی؛ صفر = زاویه تحویلی دستگاه.'}</div></div>`);
     host.appendChild(card);
     const range = card.querySelector('#backRange'), val = card.querySelector('#backVal');
+    const rotAxis = (rn2.axis ? new THREE.Vector3(rn2.axis[0], rn2.axis[1], rn2.axis[2]).normalize() : Z_AXIS);
     const qd = new THREE.Quaternion();
     range.addEventListener('input', ()=>{
       const deg = +range.value;
-      qd.setFromAxisAngle(Z_AXIS, -THREE.MathUtils.degToRad(deg));
+      qd.setFromAxisAngle(rotAxis, -THREE.MathUtils.degToRad(deg));
       backNode.quaternion.copy(qd).multiply(backBaseQ);
       val.textContent = faNum(deg) + '°';
     });
     cards.push({reset:()=>{ range.value = 0; range.dispatchEvent(new Event('input')); }});
+  }
+  if(benchSlideNode || benchBackNode){
+    const B = testSpec.bench;
+    const bCard = el(`<div class="card"><h3>${B.label_fa || 'نیمکت PC-BENCH-001'}</h3>
+      <div class="row"><label>${(B.back && B.back.pos_fa) || 'شیب پشتی (خوابیده − تا نشسته +)'}</label>
+      <input type="range" id="benchBackRange" min="${B.back ? B.back.minDeg : -15}" max="${B.back ? B.back.maxDeg : 75}" step="1" value="${benchDeliveredDeg}">
+      <span class="val" id="benchBackVal">${faNum(benchDeliveredDeg)}°</span></div>
+      <div class="row"><label>${(B.slide && B.slide.pos_fa) || 'جلو و عقب نیمکت'}</label>
+      <input type="range" id="benchSlideRange" min="0" max="100" step="0.5" value="${benchSlideCenter*100}">
+      <span class="val" id="benchSlideVal">۰ cm</span></div>
+      <div class="note">${B.note_fa || 'پشتی از خوابیده (منفی) تا نشسته کامل تنظیم می‌شود؛ نیمکت روی ریل جلو و عقب می‌رود. ارتفاع هالتر با شیب پشتی قفل ایمنی دارد و وارد نیمکت نمی‌شود.'}</div></div>`);
+    host.appendChild(bCard);
+    const bbR = bCard.querySelector('#benchBackRange'), bbV = bCard.querySelector('#benchBackVal');
+    bbR.addEventListener('input', ()=>{ benchBackDeg = +bbR.value; bbV.textContent = faNum(bbR.value) + '°'; applyBench(); });
+    const bsR = bCard.querySelector('#benchSlideRange'), bsV = bCard.querySelector('#benchSlideVal');
+    bsR.addEventListener('input', ()=>{
+      benchSlideT = (+bsR.value)/100;
+      const cm = Math.round((benchSlideT - benchSlideCenter) * benchSlideMax * 100);
+      bsV.textContent = faNum(cm) + ' cm'; applyBench();
+    });
+    cards.push({reset:()=>{
+      bbR.value = benchDeliveredDeg; bbR.dispatchEvent(new Event('input'));
+      bsR.value = benchSlideCenter*100; bsR.dispatchEvent(new Event('input'));
+    }});
+    applyBench();
   }
   if(plateGroups.length){
     const card = el(`<div class="card"><h3>وزنه‌ها — کم / زیاد کردن صفحات</h3></div>`);
@@ -339,6 +427,8 @@ function buildPanel(entry){
     if(r && v !== null && v !== ''){ r.value = v; r.dispatchEvent(new Event('input')); } };
   applyParam('sledRange', qp.get('sled') || qp.get('slide'));
   applyParam('backRange', qp.get('back'));
+  applyParam('benchBackRange', qp.get('backdeg'));
+  applyParam('benchSlideRange', qp.get('bench'));
   $('#resetDev').onclick = ()=> cards.forEach(c=>c.reset && c.reset());
   const specCard = $('#specCard'), specList = $('#specList');
   const specs = entry && entry.specs && typeof entry.specs === 'object' ? Object.entries(entry.specs) : [];
