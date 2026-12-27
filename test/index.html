@@ -174,6 +174,13 @@ let model = null;
 let sledNode = null, sledBase = new THREE.Vector3();
 const SLED_DIR = new THREE.Vector3(Math.SQRT1_2, Math.SQRT1_2, 0);
 const SLED_MAX = 0.5;
+let testSpec = null;
+let slideDir = SLED_DIR.clone();
+let slideMax = SLED_MAX;
+function tplLabel(tpl, side, kg){
+  if(!tpl) return null;
+  return tpl.replaceAll('{side}', side==='L' ? 'چپ' : 'راست').replaceAll('{kg}', faNum(kg));
+}
 let backNode = null, backBaseQ = new THREE.Quaternion();
 const Z_AXIS = new THREE.Vector3(0,0,1);
 let plateGroups = [];
@@ -189,6 +196,8 @@ addEventListener('resize', resize);
 
 /* ---------- plate group detection (naming convention) ---------- */
 function detectPlateGroups(root){
+  const kg = (testSpec && testSpec.plateKg) ? testSpec.plateKg : 25;
+  const L = (testSpec && testSpec.labels) || {};
   const groups = new Map();
   const push = (key, label, node, order) => {
     if(!groups.has(key)) groups.set(key, { key, label, items:[] });
@@ -200,20 +209,21 @@ function detectPlateGroups(root){
     if(m){
       const kind = m[1], suf = m[2];
       if(kind === 'LOAD'){
-        const mm = suf.match(/^(U?)([LR])(\d)$/);
+        const mm = suf.match(/^(U?)([LR])(\d)(?:\.\d+)?$/);
         if(mm){
           const upper = mm[1] === 'U', side = mm[2], idx = +mm[3];
           const key = (upper ? 'upper' : 'lower') + side;
-          const label = upper
-            ? `لود بالا روی اسلد ${side==='L'?'چپ':'راست'} (۲۵kg)`
-            : `لود پایین ${side==='L'?'چپ':'راست'} (۲۵kg)`;
+          const label = tplLabel(upper ? L.upper : L.lower, side, kg)
+            || (upper
+              ? `لود بالا روی اسلد ${side==='L'?'چپ':'راست'} (${faNum(kg)}kg)`
+              : `لود پایین ${side==='L'?'چپ':'راست'} (${faNum(kg)}kg)`);
           push(key, label, o, idx);
         }
       } else if(kind === 'STORE'){
         const mm = suf.match(/^([LR])([TB])(\d?)$/);
         if(mm){
           const order = (mm[1]==='L'?0:40) + (mm[2]==='T'?0:20) + (mm[3]==='2'?10:0);
-          push('store', 'استوریج (۲۰kg)', o, order);
+          push('store', tplLabel(L.store, 'L', kg) || `استوریج (${faNum(kg)}kg)`, o, order);
         }
       } else if(kind === 'FLOOR'){
         push('floor', 'صفحات روی زمین', o, -parseInt(suf.replace(/\D/g,'')||'0',10));
@@ -241,35 +251,47 @@ function el(html){ const d = document.createElement('div'); d.innerHTML = html; 
 
 function buildPanel(entry){
   const host = $('#controls'); host.innerHTML = '';
+  testSpec = (entry && entry.test) ? entry.test : null;
+  slideDir = SLED_DIR.clone(); slideMax = SLED_MAX;
+  if(testSpec && testSpec.slide){
+    const sd = testSpec.slide;
+    if(Array.isArray(sd.dir) && sd.dir.length === 3)
+      slideDir = new THREE.Vector3(sd.dir[0], sd.dir[1], sd.dir[2]).normalize();
+    if(sd.max) slideMax = +sd.max;
+  }
   plateGroups = []; sledNode = null; backNode = null;
   const cards = [];
   if(model){
     model.traverse(o=>{
       if(!o.name) return;
-      if(o.name.includes('SLED_PIVOT')) sledNode = o;
-      if(o.name.includes('BACKREST_PIVOT')) backNode = o;
+      const sn = testSpec && testSpec.slide && testSpec.slide.node;
+      if(sn ? o.name === sn : o.name.includes('SLED_PIVOT')) sledNode = o;
+      const rn = testSpec && testSpec.rotateNode && testSpec.rotateNode.node;
+      if(rn ? o.name === rn : o.name.includes('BACKREST_PIVOT')) backNode = o;
     });
     plateGroups = detectPlateGroups(model);
   }
   if(sledNode){
     sledBase.copy(sledNode.position);
-    const card = el(`<div class="card"><h3>حرکت اسلد روی ریل ۴۵°</h3>
-      <div class="row"><label>موقعیت اسلد</label>
-      <input type="range" id="sledRange" min="0" max="50" step="0.5" value="0">
+    const sd = (testSpec && testSpec.slide) || {};
+    const card = el(`<div class="card"><h3>${sd.label_fa || 'حرکت اسلد روی ریل ۴۵°'}</h3>
+      <div class="row"><label>${sd.pos_fa || 'موقعیت اسلد'}</label>
+      <input type="range" id="sledRange" min="0" max="${Math.round(slideMax*100)}" step="0.5" value="0">
       <span class="val" id="sledVal">۰ cm</span></div>
-      <div class="note">کورس کامل ۵۰ سانتی‌متر — همان حرکت واقعی دستگاه در باشگاه.</div></div>`);
+      <div class="note">${sd.note_fa || 'کورس کامل — همان حرکت واقعی دستگاه در باشگاه.'}</div></div>`);
     host.appendChild(card);
     const range = card.querySelector('#sledRange'), val = card.querySelector('#sledVal');
     range.addEventListener('input', ()=>{
       const t = (+range.value)/100;
-      sledNode.position.copy(sledBase).addScaledVector(SLED_DIR, t*SLED_MAX/0.5);
+      sledNode.position.copy(sledBase).addScaledVector(slideDir, t*slideMax);
       val.textContent = faNum(range.value) + ' cm';
     });
     cards.push({reset:()=>{ range.value = 0; range.dispatchEvent(new Event('input')); }});
   }
   if(backNode){
     backBaseQ.copy(backNode.quaternion);
-    const card = el(`<div class="card"><h3>زاویه پشتی</h3>
+    const rn2 = (testSpec && testSpec.rotateNode) || {};
+    const card = el(`<div class="card"><h3>${rn2.label_fa || 'زاویه پشتی'}</h3>
       <div class="row"><label>تنظیم پشتی</label>
       <input type="range" id="backRange" min="-25" max="25" step="0.5" value="0">
       <span class="val" id="backVal">۰°</span></div>
@@ -315,7 +337,7 @@ function buildPanel(entry){
   const qp = new URLSearchParams(location.search);
   const applyParam = (id, v)=>{ const r = document.getElementById(id);
     if(r && v !== null && v !== ''){ r.value = v; r.dispatchEvent(new Event('input')); } };
-  applyParam('sledRange', qp.get('sled'));
+  applyParam('sledRange', qp.get('sled') || qp.get('slide'));
   applyParam('backRange', qp.get('back'));
   $('#resetDev').onclick = ()=> cards.forEach(c=>c.reset && c.reset());
   const specCard = $('#specCard'), specList = $('#specList');
@@ -423,8 +445,9 @@ fetch('../data/equipment.json').then(r=>r.json()).then(data=>{
     nav.appendChild(b);
     if(entry.id === 'leg-press-45') b.dataset.default = '1';
   });
-  const def = list.find(e=>e.id==='leg-press-45') || list[0];
-  const defBtn = nav.querySelector(`[data-default="1"]`) || nav.firstElementChild;
+  const devQ = new URLSearchParams(location.search).get('dev');
+  const def = list.find(e=>e.id===devQ) || list.find(e=>e.id==='leg-press-45') || list[0];
+  const defBtn = nav.children[def ? list.indexOf(def) : 0] || nav.querySelector(`[data-default="1"]`) || nav.firstElementChild;
   if(def) loadDevice(def, defBtn);
 }).catch(err=>{
   showErr('خواندن data/equipment.json ناموفق بود. این صفحه باید با سرور محلی اجرا شود (python3 -m http.server). ' + err.message);
@@ -437,9 +460,9 @@ const clock = new THREE.Clock();
   const t = clock.getElapsedTime();
   if(autoSledOn && sledNode){
     const ph = (Math.sin(t*0.9)+1)/2;
-    sledNode.position.copy(sledBase).addScaledVector(SLED_DIR, ph*SLED_MAX);
+    sledNode.position.copy(sledBase).addScaledVector(slideDir, ph*slideMax);
     const r = document.querySelector('#sledRange'), v = document.querySelector('#sledVal');
-    if(r){ r.value = ph*50; } if(v){ v.textContent = faNum(Math.round(ph*50)) + ' cm'; }
+    if(r){ r.value = ph*slideMax*100; } if(v){ v.textContent = faNum(Math.round(ph*slideMax*100)) + ' cm'; }
   }
   controls.update();
   renderer.render(scene, camera);

@@ -584,7 +584,7 @@
         "PC_MAT__LINING",
         "PC_MAT__FASTENERS"
       ],
-      "qa": "ساخته‌شده در PUTT_CLUB_SMITH_v1.blend؛ نیمکت PC-BENCH-001 قابل استفاده مستقل در کتابخانه",
+      "qa": "بازسازی از Master یکپارچه (PC-SMITH-001): نیمکت PC-BENCH-001 زیر اسمیت، صفحات 20kg روی اسلیوها (2 در هر سمت)، هالتر متحرک SMITH_PIVOT با کورس 45cm عمودی — تأییدشده در TEST BENCH",
       "files": {
         "glb": "public/models/smith-001-with-bench.glb",
         "preview": "public/previews/smith-001-with-bench.png",
@@ -595,6 +595,24 @@
         "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/smith-001-with-bench.glb",
         "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_SMITH_v1.blend",
         "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/smith-001-with-bench.png"
+      },
+      "test": {
+        "slide": {
+          "node": "SMITH_PIVOT",
+          "dir": [
+            0,
+            1,
+            0
+          ],
+          "max": 0.45,
+          "label_fa": "حرکت وزنه روی ریل عمودی اسمیت",
+          "pos_fa": "ارتفاع هالتر",
+          "note_fa": "کورس ۴۵ سانتی‌متر عمودی — همان حرکت واقعی کریج اسمیت روی ریل‌های راهنما."
+        },
+        "plateKg": 20,
+        "labels": {
+          "lower": "صفحه روی هالتر اسمیت {side} ({kg}kg)"
+        }
       }
     },
     {
