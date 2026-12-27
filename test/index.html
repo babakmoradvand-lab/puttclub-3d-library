@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PuttClub TEST BENCH | تست کارکرد دستگاه‌ها</title>
+<style>
+  :root{
+    --bg:#101318; --panel:#171c23; --panel2:#1d232d; --line:#2a313d;
+    --gold:#c9a45c; --gold2:#e6c98a; --txt:#e9edf3; --mut:#9aa5b5; --bad:#e06c5a; --ok:#7bc47f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);
+    font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif}
+  #app{display:flex;flex-direction:column;height:100vh}
+  header{display:flex;align-items:center;gap:14px;padding:10px 16px;background:var(--panel);
+    border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .brand{font-weight:800;font-size:18px;letter-spacing:.3px}
+  .brand b{color:var(--gold)}
+  .sub{color:var(--mut);font-size:12px}
+  #devices{display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:auto}
+  .devbtn{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:20px;
+    padding:6px 12px;font-size:12.5px;cursor:pointer}
+  .devbtn.active{background:var(--gold);color:#14171c;border-color:var(--gold);font-weight:700}
+  .devbtn:hover{border-color:var(--gold)}
+  main{flex:1;display:flex;min-height:0}
+  #view{flex:1;position:relative;min-width:0}
+  #view canvas{display:block}
+  #loading{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+    background:rgba(10,12,16,.55);font-size:16px;color:var(--gold2);z-index:5}
+  #errbox{position:absolute;top:12px;inset-inline-start:12px;z-index:6;display:none;
+    background:#3a1f1a;border:1px solid var(--bad);color:#ffd9d2;border-radius:8px;
+    padding:8px 12px;font-size:13px;max-width:70%}
+  aside{width:330px;flex-shrink:0;background:var(--panel);border-inline-start:1px solid var(--line);
+    overflow-y:auto;padding:14px}
+  aside h2{font-size:15px;margin:2px 0 2px;color:var(--gold2)}
+  aside .en{color:var(--mut);font-size:12px;margin-bottom:8px;direction:ltr;text-align:right}
+  .card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+  .card h3{margin:0 0 10px;font-size:13.5px;color:var(--gold)}
+  .row{display:flex;align-items:center;gap:8px;margin:8px 0}
+  .row label{flex:1;font-size:13px}
+  .val{min-width:74px;text-align:left;font-size:12.5px;color:var(--gold2);font-variant-numeric:tabular-nums;direction:ltr}
+  input[type=range]{flex:1;accent-color:var(--gold);height:22px}
+  .stepper{display:flex;align-items:center;gap:8px;margin:8px 0}
+  .stepper .lab{flex:1;font-size:13px}
+  .sbtn{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:#232a35;
+    color:var(--txt);font-size:17px;cursor:pointer;line-height:1}
+  .sbtn:hover{border-color:var(--gold);color:var(--gold2)}
+  .sbtn:disabled{opacity:.35;cursor:default}
+  .cnt{min-width:58px;text-align:center;font-size:12.5px;color:var(--gold2);font-variant-numeric:tabular-nums}
+  .chk{display:flex;align-items:center;gap:8px;font-size:13px;margin:8px 0;cursor:pointer}
+  .chk input{accent-color:var(--gold);width:17px;height:17px}
+  .spec{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:4px 0;border-bottom:1px dashed #262e3a}
+  .spec span:first-child{color:var(--mut)} .spec span:last-child{text-align:left}
+  .btn{background:#232a35;border:1px solid var(--line);color:var(--txt);border-radius:8px;
+    padding:7px 12px;font-size:12.5px;cursor:pointer}
+  .btn:hover{border-color:var(--gold);color:var(--gold2)}
+  .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .note{font-size:11.5px;color:var(--mut);line-height:1.8}
+  .note code{direction:ltr;color:var(--gold2);font-size:11px}
+  footer{padding:7px 16px;background:var(--panel);border-top:1px solid var(--line);
+    color:var(--mut);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap}
+  @media (max-width:880px){ main{flex-direction:column} aside{width:auto;border-inline-start:none;
+    border-top:1px solid var(--line);max-height:46%} }
+</style>
+<script type="importmap">
+{"imports":{"three":"../vendor/three.module.min.js","three/addons/":"../vendor/addons/"}}
+</script>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div>
+      <div class="brand">PuttClub <b>TEST BENCH</b></div>
+      <div class="sub">میز تست کارکرد دقیق دستگاه‌ها — حرکت اسلد، زاویه پشتی، کم/زیاد کردن وزنه</div>
+    </div>
+    <nav id="devices"></nav>
+  </header>
+  <main>
+    <section id="view">
+      <div id="loading">در حال بارگذاری مدل…</div>
+      <div id="errbox"></div>
+    </section>
+    <aside id="panel">
+      <h2 id="devTitle">—</h2>
+      <div class="en" id="devTitleEn"></div>
+      <div id="controls"></div>
+      <div class="card" id="specCard" style="display:none">
+        <h3>مشخصات</h3>
+        <div id="specList"></div>
+      </div>
+      <div class="card">
+        <h3>نمایش</h3>
+        <div class="btnrow">
+          <button class="btn" id="vHero">سه‌ربع</button>
+          <button class="btn" id="vFront">روبه‌رو</button>
+          <button class="btn" id="vSide">جانبی</button>
+          <button class="btn" id="vResetCam">ریست دوربین</button>
+        </div>
+        <label class="chk"><input type="checkbox" id="autoRotate"> چرخش خودکار دوربین</label>
+        <label class="chk"><input type="checkbox" id="autoSled"> حرکت خودکار اسلد (رفت‌وبرگشت)</label>
+        <div class="btnrow"><button class="btn" id="resetDev">بازنشانی همه کنترل‌ها</button></div>
+      </div>
+      <div class="card">
+        <h3>راهنمای اتصال کنترل‌ها</h3>
+        <p class="note">کنترل‌ها از روی نام نودهای مدل ساخته می‌شوند؛ دستگاه تازه‌ای که با قرارداد نام <
+          code&gt;PC_PLATE_LOAD_*&lt;/code&gt;، <code&gt;PC_PLATE_STORE_*&lt;/code&gt;،
+          <code&gt;SLED_PIVOT&lt;/code&gt;، <code&gt;PC_BACKREST_PIVOT&lt;/code&gt; خروجی گرفته شود
+          خودکار اینجا تست‌پذیر است.</p>
+        <p class="note">این صفحه باید از طریق سرور محلی اجرا شود (مثلاً
+          <code&gt;python3 -m http.server&lt;/code&gt;)، نه با باز کردن مستقیم فایل.</p>
+      </div>
+    </aside>
+  </main>
+  <footer>
+    <span>PuttClub TEST BENCH — محلی روی مک‌بوک</span>
+    <span id="footDev">دستگاهی انتخاب نشده</span>
+    <span id="footNodes" style="margin-inline-start:auto"></span>
+  </footer>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshoptimizer.module.js';
+
+const $ = s => document.querySelector(s);
+const faNum = n => Number(n).toLocaleString('fa-IR').replace(/٬/g,'٬');
+const viewEl = $('#view'), loadingEl = $('#loading'), errEl = $('#errbox');
+
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+viewEl.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x14181f);
+scene.fog = new THREE.Fog(0x14181f, 18, 42);
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 200);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+
+const key = new THREE.DirectionalLight(0xffffff, 2.2);
+key.position.set(-4, 6, -3); scene.add(key);
+const rim = new THREE.DirectionalLight(0xbfd4ff, 1.0);
+rim.position.set(5, 3, 4); scene.add(rim);
+scene.add(new THREE.AmbientLight(0xffffff, 0.25));
+
+const ground = new THREE.Mesh(
+  new THREE.CircleGeometry(9, 48),
+  new THREE.MeshStandardMaterial({ color:0x191f28, roughness:0.95, metalness:0 }));
+ground.rotation.x = -Math.PI/2; ground.position.y = -0.001; scene.add(ground);
+const grid = new THREE.GridHelper(12, 24, 0x2c3542, 0x222933);
+grid.position.y = 0.001; scene.add(grid);
+
+const loader = new GLTFLoader();
+loader.setMeshoptDecoder(MeshoptDecoder);
+
+let model = null;          // THREE.Group loaded
+let sledNode = null, sledBase = new THREE.Vector3();
+const SLED_DIR = new THREE.Vector3(Math.SQRT1_2, Math.SQRT1_2, 0); // glTF: 45° rail
+const SLED_MAX = 0.5;      // m
+let backNode = null, backBaseQ = new THREE.Quaternion();
+const Z_AXIS = new THREE.Vector3(0,0,1);
+let plateGroups = [];      // {key,label,nodes[],count}
+let autoSledOn = false;
+
+function showErr(msg){ errEl.textContent = msg; errEl.style.display = msg ? 'block' : 'none'; }
+function resize(){
+  const w = viewEl.clientWidth, h = viewEl.clientHeight;
+  if(!w || !h) return;
+  renderer.setSize(w, h); camera.aspect = w/h; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+
+/* ---------- plate group detection (naming convention) ---------- */
+function detectPlateGroups(root){
+  const groups = new Map();
+  const push = (key, label, node, order) => {
+    if(!groups.has(key)) groups.set(key, { key, label, items:[] });
+    groups.get(key).items.push({ node, order });
+  };
+  root.traverse(o => {
+    if(!o.name) return;
+    let m = o.name.match(/^PC_PLATE_(LOAD|STORE|FLOOR)_(.+)$/);
+    if(m){
+      const kind = m[1], suf = m[2];
+      if(kind === 'LOAD'){
+        const mm = suf.match(/^(U?)([LR])(\d)$/);
+        if(mm){
+          const upper = mm[1] === 'U', side = mm[2], idx = +mm[3];
+          const key = (upper ? 'upper' : 'lower') + side;
+          const label = upper
+            ? `لود بالا روی اسلد ${side==='L'?'چپ':'راست'} (۲۵kg)`
+            : `لود پایین ${side==='L'?'چپ':'راست'} (۲۵kg)`;
+          push(key, label, o, idx);
+        }
+      } else if(kind === 'STORE'){
+        const mm = suf.match(/^([LR])([TB])(\d?)$/);
+        if(mm){
+          const order = (mm[1]==='L'?0:40) + (mm[2]==='T'?0:20) + (mm[3]==='2'?10:0);
+          push('store', 'استوریج (۲۰kg)', o, order);
+        }
+      } else if(kind === 'FLOOR'){
+        push('floor', 'صفحات روی زمین', o, -parseInt(suf.replace(/\D/g,'')||'0',10));
+      }
+      return;
+    }
+    // generic fallback: WORD_LOAD_n / WORD_STORE_n style names
+    m = o.name.match(/^(.+?)_(LOAD|STORE)_(\d+)$/i);
+    if(m) push('gen_' + m[1] + '_' + m[2].toLowerCase(), `${m[1]} ${m[2]}`, o, +m[3]);
+  });
+  const out = [...groups.values()].map(g => {
+    g.items.sort((a,b)=>a.order-b.order);
+    return { key:g.key, label:g.label, nodes:g.items.map(i=>i.node), count:g.items.length };
+  });
+  // stable display order: lower L/R, upper L/R, store, floor, generic
+  const rank = k => k.startsWith('lower')?0 : k.startsWith('upper')?1 : k==='store'?2 : k==='floor'?3 : 4;
+  out.sort((a,b)=> rank(a.key)-rank(b.key) || a.key.localeCompare(b.key));
+  return out;
+}
+
+function applyGroup(g){
+  g.nodes.forEach((n,i)=>{ n.visible = i < g.count; });
+}
+
+/* ---------- panel building ---------- */
+function el(html){ const d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; }
+
+function buildPanel(entry){
+  const host = $('#controls'); host.innerHTML = '';
+  plateGroups = []; sledNode = null; backNode = null;
+
+  const cards = [];
+  if(model){
+    model.traverse(o=>{
+      if(!o.name) return;
+      if(o.name.includes('SLED_PIVOT')) sledNode = o;
+      if(o.name.includes('BACKREST_PIVOT')) backNode = o;
+    });
+    plateGroups = detectPlateGroups(model);
+  }
+
+  if(sledNode){
+    sledBase.copy(sledNode.position);
+    const card = el(`<div class="card"><h3>حرکت اسلد روی ریل ۴۵°</h3>
+      <div class="row"><label>موقعیت اسلد</label>
+      <input type="range" id="sledRange" min="0" max="50" step="0.5" value="0">
+      <span class="val" id="sledVal">۰ cm</span></div>
+      <div class="note">کورس کامل ۵۰ سانتی‌متر — همان حرکت واقعی دستگاه در باشگاه.</div></div>`);
+    host.appendChild(card);
+    const range = card.querySelector('#sledRange'), val = card.querySelector('#sledVal');
+    range.addEventListener('input', ()=>{
+      const t = (+range.value)/100;
+      sledNode.position.copy(sledBase).addScaledVector(SLED_DIR, t*SLED_MAX/0.5);
+      val.textContent = faNum(range.value) + ' cm';
+    });
+    cards.push({reset:()=>{ range.value = 0; range.dispatchEvent(new Event('input')); }});
+  }
+
+  if(backNode){
+    backBaseQ.copy(backNode.quaternion);
+    const card = el(`<div class="card"><h3>زاویه پشتی</h3>
+      <div class="row"><label>تنظیم پشتی</label>
+      <input type="range" id="backRange" min="-25" max="25" step="0.5" value="0">
+      <span class="val" id="backVal">۰°</span></div>
+      <div class="note">محور واقعی پیوت پشتی؛ صفر = زاویه تحویلی دستگاه (~۴۷° از افق برای پرس پا).</div></div>`);
+    host.appendChild(card);
+    const range = card.querySelector('#backRange'), val = card.querySelector('#backVal');
+    const qd = new THREE.Quaternion();
+    range.addEventListener('input', ()=>{
+      const deg = +range.value;
+      qd.setFromAxisAngle(Z_AXIS, -THREE.MathUtils.degToRad(deg));
+      backNode.quaternion.copy(qd).multiply(backBaseQ);
+      val.textContent = faNum(deg) + '°';
+    });
+    cards.push({reset:()=>{ range.value = 0; range.dispatchEvent(new Event('input')); }});
+  }
+
+  if(plateGroups.length){
+    const card = el(`<div class="card"><h3>وزنه‌ها — کم / زیاد کردن صفحات</h3></div>`);
+    host.appendChild(card);
+    plateGroups.forEach(g=>{
+      const row = el(`<div class="stepper"><span class="lab">${g.label}</span>
+        <button class="sbtn" data-d="-1">−</button>
+        <span class="cnt">${faNum(g.count)} از ${faNum(g.nodes.length)}</span>
+        <button class="sbtn" data-d="1">+</button></div>`);
+      const cnt = row.querySelector('.cnt'), minus = row.querySelector('[data-d="-1"]'), plus = row.querySelector('[data-d="1"]');
+      const sync = ()=>{
+        cnt.textContent = `${faNum(g.count)} از ${faNum(g.nodes.length)}`;
+        minus.disabled = g.count <= 0; plus.disabled = g.count >= g.nodes.length;
+        applyGroup(g);
+      };
+      minus.addEventListener('click', ()=>{ g.count = Math.max(0, g.count-1); sync(); });
+      plus.addEventListener('click', ()=>{ g.count = Math.min(g.nodes.length, g.count+1); sync(); });
+      g._sync = sync;
+      card.appendChild(row); sync();
+    });
+    cards.push({reset:()=>plateGroups.forEach(g=>{ g.count = g.nodes.length; g._sync && g._sync(); })});
+  }
+
+  if(!sledNode && !backNode && !plateGroups.length){
+    host.appendChild(el(`<div class="card"><h3>کنترل عملکردی</h3>
+      <p class="note">برای این مدل هنوز نودهای عملکردی با قرارداد نام TEST ثبت نشده است؛
+      نمایش سه‌بعدی و چرخش دوربین فعال است. مدل‌های جدید (مثل پرس پا v9) خودکار کنترل‌دار می‌شوند.</p></div>`));
+  }
+
+  $('#resetDev').onclick = ()=> cards.forEach(c=>c.reset && c.reset());
+
+  // specs
+  const specCard = $('#specCard'), specList = $('#specList');
+  const specs = entry && entry.specs && typeof entry.specs === 'object' ? Object.entries(entry.specs) : [];
+  if(specs.length){
+    specCard.style.display = 'block';
+    specList.innerHTML = specs.map(([k,v])=>`<div class="spec"><span>${k}</span><span>${v}</span></div>`).join('');
+  } else specCard.style.display = 'none';
+}
+
+/* ---------- camera framing ---------- */
+let fitCenter = new THREE.Vector3(), fitDist = 4;
+function frameModel(preset='hero'){
+  if(!model) return;
+  const box = new THREE.Box3().setFromObject(model);
+  const size = box.getSize(new THREE.Vector3());
+  fitCenter.copy(box.getCenter(new THREE.Vector3()));
+  const r = Math.max(size.x, size.y, size.z);
+  fitDist = Math.max(1.6, r * 2.1);
+  setView(preset);
+}
+function setView(p){
+  const d = fitDist, c = fitCenter;
+  let pos;
+  if(p==='front') pos = new THREE.Vector3(c.x - d*0.95, c.y + d*0.18, c.z);
+  else if(p==='side') pos = new THREE.Vector3(c.x, c.y + d*0.22, c.z + d*0.95);
+  else pos = new THREE.Vector3(c.x - d*0.62, c.y + d*0.42, c.z + d*0.72);
+  camera.position.copy(pos);
+  controls.target.copy(c);
+  controls.update();
+}
+$('#vHero').onclick = ()=>setView('hero');
+$('#vFront').onclick = ()=>setView('front');
+$('#vSide').onclick = ()=>setView('side');
+$('#vResetCam').onclick = ()=>frameModel('hero');
+$('#autoRotate').addEventListener('change', e=>{ controls.autoRotate = e.target.checked; controls.autoRotateSpeed = 1.2; });
+$('#autoSled').addEventListener('change', e=>{ autoSledOn = e.target.checked; });
+
+/* ---------- model loading ---------- */
+function disposeModel(){
+  if(!model) return;
+  model.traverse(o=>{
+    if(o.geometry) o.geometry.dispose();
+    if(o.material){ (Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{ for(const k in m) if(m[k] && m[k].isTexture) m[k].dispose(); m.dispose(); }); }
+  });
+  scene.remove(model); model = null;
+}
+function loadDevice(entry, btn){
+  document.querySelectorAll('.devbtn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  $('#devTitle').textContent = entry.name_fa || entry.id;
+  $('#devTitleEn').textContent = entry.name_en || '';
+  $('#footDev').textContent = 'دستگاه جاری: ' + (entry.name_fa || entry.id);
+  showErr(''); loadingEl.style.display = 'flex';
+  disposeModel();
+  const url = '../' + (entry.files && entry.files.glb ? entry.files.glb : '');
+  loader.load(url, gltf=>{
+    model = gltf.scene;
+    scene.add(model);
+    // recenter XZ around origin, keep ground y=0
+    const box = new THREE.Box3().setFromObject(model);
+    const c = box.getCenter(new THREE.Vector3());
+    model.position.x -= c.x; model.position.z -= c.z; model.position.y -= box.min.y;
+    loadingEl.style.display = 'none';
+    frameModel('hero');
+    buildPanel(entry);
+    let n=0; model.traverse(()=>n++);
+    $('#footNodes').textContent = `نودهای صحنه: ${faNum(n)}`;
+  }, undefined, err=>{
+    loadingEl.style.display = 'none';
+    showErr('خطا در بارگذاری مدل «' + (entry.name_fa||entry.id) + '» — ' + (err.message||err));
+  });
+}
+
+/* ---------- boot ---------- */
+fetch('../data/equipment.json').then(r=>r.json()).then(data=>{
+  const list = data.equipment || [];
+  const nav = $('#devices');
+  list.forEach(entry=>{
+    const b = document.createElement('button');
+    b.className = 'devbtn'; b.textContent = entry.name_fa || entry.id;
+    b.title = entry.name_en || entry.id;
+    b.onclick = ()=>loadDevice(entry, b);
+    nav.appendChild(b);
+    if(entry.id === 'leg-press-45') b.dataset.default = '1';
+  });
+  const def = list.find(e=>e.id==='leg-press-45') || list[0];
+  const defBtn = nav.querySelector(`[data-default="1"]`) || nav.firstElementChild;
+  if(def) loadDevice(def, defBtn);
+}).catch(err=>{
+  showErr('خواندن data/equipment.json ناموفق بود. این صفحه باید با سرور محلی اجرا شود (python3 -m http.server). ' + err.message);
+});
+
+resize();
+const clock = new THREE.Clock();
+(function animate(){
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  if(autoSledOn && sledNode){
+    const ph = (Math.sin(t*0.9)+1)/2;
+    sledNode.position.copy(sledBase).addScaledVector(SLED_DIR, ph*SLED_MAX);
+    const r = document.querySelector('#sledRange'), v = document.querySelector('#sledVal');
+    if(r){ r.value = ph*50; } if(v){ v.textContent = faNum(Math.round(ph*50)) + ' cm'; }
+  }
+  controls.update();
+  renderer.render(scene, camera);
+})();
+</script>
+</body>
+</html>

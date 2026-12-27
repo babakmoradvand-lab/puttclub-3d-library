@@ -79,7 +79,7 @@
    "name_fa": "پرس پا ۴۵ درجه PuttClub",
    "name_en": "PuttClub Leg Press 45° (PC-LEG45-001)",
    "category": "پرس پا",
-   "status": "ساخته‌شده — v7: بدنه FRAME کاننیکال + صفحات استاندارد سوار",
+   "status": "ساخته‌شده — v9: بدنه FRAME کاننیکال + دو هورن لود در هر سمت (پایینی + بالایی روی اسلد) + استوریج ۲ صفحه‌ای + صفحات کف + لوگوی پروفیلی بالا/پایین",
    "description_fa": "بازسازی مهندسی پرس پای ۴۵ درجه PuttClub (PC-LEG45-001، نسخه v6) بر اساس ابعاد کلاس تجاری واقعی و عکس مرجع: ریل خطی ۴۵ درجه با دو راد کروم در هر سمت و هوزینگ بلبرینگ خطی متحرک روی اسلد، اسلد با انیمیشن واقعی در بلندر (کورس مفید ۰٫۵۰ متر، فریم ۱ تا ۹۰)، فوت‌پلیت بزرگ آج‌دار رو به صندلی با گراب‌بار، و — مهم‌تر از همه — پدهای چرمی واقعی BENCH از کتابخانه‌ی Master (کانتور، دوخت، پایپینگ طلایی و حک برجسته‌ی لوگو، دقیقاً مثل بقیه‌ی دستگاه‌های شرکت) به‌صورت reuse با transform صحیح، چرخ‌های حمل BENCH، هورن‌های لود و استوریج خالی، پلاکارد طلایی PuttClub. دستگاه بدون صفحه و آمادهٔ اتصال کاراکتر تحویل داده شده است.",
    "specs": {
     "زاویه sled": "45°",
@@ -125,15 +125,15 @@
     "PC_MAT__FASTENERS"
    ],
    "qa": {
-    "visual": "pass - hero/side/rear Cycles renders vs reference photo (seat foreground, ribbed tread facing seat, rear upright + placard); BENCH pads visibly canonical (contour/stitch/piping/deboss)",
-    "mechanical": "pass - sled pivot on 45deg rail axis; keyframed travel verified 0.500 m; linear housings travel WITH sled (bug fixed); HIP->footplate rest 0.72 m (deep knee bend); safety stops",
-    "game_functionality": "pass - character-ready CHAR points, UNLOADED, hierarchical sled, meshopt GLB 4.9 MB with float positions/UVs"
+    "visual": "pass - v9 hero/side Cycles renders on Mac vs reference IMG_0566: two loading horns per side, closed rear columns, profile-mounted top wordmark (placard removed), backrest ~47deg, storage pairs, floor stack",
+    "mechanical": "pass - sled pivot translates 0.500 m along 45deg rail (frame1->90 verified); upper horns+plates parented to SLED_PIVOT travel together; backrest pivot adjustable; plate hosts PC_PLATE_LOAD_L1-L4/R1-R4/UL1-UL2/UR1-UR2, STORE x8, FLOOR x3 realized meshes",
+    "game_ready": "pass - GLB exported with Blender 5.2 on Mac (meshopt+quantize via gltf-transform, 6.6MB, 936 nodes); pivot/host node names preserved for TEST BENCH controls"
    },
    "files": {
     "glb": "public/models/leg-press-45.glb",
     "preview": "public/previews/leg-press-45.png",
     "blend_source": "assets/source/PUTT_CLUB_LEG_PRESS_45_v7.blend",
-    "blend_scene": "PuttClub | Leg Press 45°"
+    "blend_scene": "PuttClub | Master Library"
    },
    "downloads": {
     "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/leg-press-45.glb",

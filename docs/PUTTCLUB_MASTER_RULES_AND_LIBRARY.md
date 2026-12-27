@@ -200,3 +200,68 @@ fonts only (known issue); site GLBs are unaffected (export realizes them).
 - Minor cosmetic: pivot fastener heads `.002/.004` (near base bar,
   y=-0.85, z=0.19) can look slightly detached in side view — verify seating.
 - Sync realized Mac Master to Drive when convenient.
+
+
+---
+## 2026-12-27 — v9 structural corrections (per IMG_0566) + TEST BENCH on Mac
+
+### What changed on the Mac Master (Blender 5.2, saved)
+- **Top placard REMOVED**: `placard plate`, `placard post ±1`, `placard text` deleted.
+  The gold wordmark now sits directly on the rear top crossbar profile (front face,
+  same style/extrude as the lower front logo). No separate plate anywhere.
+- **Rear column gap closed**: added `rear column connector L/R` boxes bridging the
+  inclined column top and the rear uprights (the ~0.20 m gap at the top is gone).
+- **SECOND loading horn per side (user confirmed `sled2`)**: the lower loading horn
+  set (base plate + horn + collar) was copied with delta (+0.65, 0, +0.60) along the
+  sled travel direction and parented to `SLED_PIVOT` (originals were already sled
+  children). New plate hosts `PC_PLATE_LOAD_UL1/UL2` and `UR1/UR2` (2x 25 kg per side)
+  realized with the work28/29 method (fresh objects + shared canonical data +
+  copied modifiers). **Each side now has exactly 2 loading-horn plate zones** like the
+  reference photo: lower (static offset on sled) + upper (on the sled itself).
+  VERIFIED frame 90: both horn sets + plates travel together up the 45deg rail.
+- **Storage doubled**: second 20 kg plate on every storage horn
+  (`PC_PLATE_STORE_LT2/LB2/RT2/RB2`). Floor stack added: `PC_PLATE_FLOOR_2500/2000/1500`
+  lying flat behind the machine.
+- **Backrest angle corrected**: `PC_BACKREST_PIVOT` rotated +10deg about world Y at the
+  pivot (pad plane ~57deg -> ~47deg from horizontal, matching the reference).
+  The seat is NOT a pivot child, so the seat stayed level (verified: all 24 pivot
+  children are `BACK | ...` parts only).
+- **Floating fasteners cleaned**: `PIVOT | main fastener` parts whose bbox was >0.04 m
+  from every other leg-45 mesh were deleted (auto bbox-distance rule); the rest were
+  shifted onto the frame side surface (y=+-0.455). Saved to Master.
+
+### Key mechanical fact (re-confirmed by probe)
+- **Sled motion = TRANSLATION, not rotation**: `SLED_PIVOT` location keyframes move it
+  (+0.353, 0, +0.353) = 0.500 m along the 45deg rail, frame 1 -> 90. Any web-side sled
+  control must translate the node along (0.707, 0.707, 0) in glTF space, NOT rotate it.
+- Backrest pivot local rotation (Blender Euler XYZ): (-1.571, 0.175, 0) after the +10deg fix.
+
+### GLB export (now on the Mac, Blender 5.2 — do NOT export from sandbox 4.5)
+- Script pattern (work33/34): fastener cleanup + save; zero root location IN MEMORY only
+  (root is already at origin; the +43.6 Mac offset lives in collection instance_offset,
+  not in object locals — exported GLB sits near origin, which is correct for web);
+  FONT/CURVE -> evaluated mesh in memory; cap SUBSURF to 1 in memory;
+  `export_scene.gltf(use_selection, export_apply, no animations, meshopt EXT)`.
+- Raw meshopt GLB was 26.5 MB; then on Mac:
+  `npx @gltf-transform/cli@4.5.1 quantize` + `meshopt` -> **6.6 MB, 936 nodes**,
+  node names preserved (`SLED_PIVOT`, `PC_BACKREST_PIVOT`, all `PC_PLATE_*` hosts).
+- (Mac npm gotcha: default ~/.npm cache is root-owned -> use `npm_config_cache=/tmp/pc-npm-cache`.)
+
+### TEST BENCH (new, user request)
+- `test/index.html` in the repo: local functional test page, three.js viewer (same vendor
+  + MeshoptDecoder as the main site), device list from `data/equipment.json`, and
+  **auto-detected functional controls** per model:
+  plate steppers from `PC_PLATE_LOAD_*` / `PC_PLATE_STORE_*` / `PC_PLATE_FLOOR_*` node
+  names (visibility count), sled slider translating `SLED_PIVOT` 0..0.50 m along the
+  45deg rail, backrest slider rotating `PC_BACKREST_PIVOT` +-25deg about the hinge.
+  **Rule: every new device must be exported with this naming convention so it appears
+  fully testable in TEST BENCH automatically.**
+- Run on the Mac: `cd puttclub-3d-library && python3 -m http.server 8811`
+  then open `http://127.0.0.1:8811/test/` (started 2026-12-27, nohup, log /tmp/pc-test-server.log).
+- Git push from the Mac works (credentials in keychain; `git ls-remote` verified) —
+  Mac can commit/push directly; sandbox then `git pull --ff-only`.
+
+### Files
+- Mac Master: `~/Desktop/Gym Equipment at PuttClub/PUTT_CLUB_MASTER_LIBRARY_v1.blend` (v9, saved)
+- Renders: `renders/leg45_v9_hero.png`, `leg45_v9_upper.png`, `leg45_v9_side_ext.png`
+- GLB: `public/models/leg-press-45.glb` (6.6 MB meshopt+quantized), preview `public/previews/leg-press-45.png`
