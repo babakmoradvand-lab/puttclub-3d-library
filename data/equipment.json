@@ -79,7 +79,7 @@
    "name_fa": "پرس پا ۴۵ درجه PuttClub",
    "name_en": "PuttClub Leg Press 45° (PC-LEG45-001)",
    "category": "پرس پا",
-   "status": "ساخته‌شده — بازسازی مهندسی v6 (پدهای BENCH واقعی کتابخانه)",
+   "status": "ساخته‌شده — v7: بدنه FRAME کاننیکال + صفحات استاندارد سوار",
    "description_fa": "بازسازی مهندسی پرس پای ۴۵ درجه PuttClub (PC-LEG45-001، نسخه v6) بر اساس ابعاد کلاس تجاری واقعی و عکس مرجع: ریل خطی ۴۵ درجه با دو راد کروم در هر سمت و هوزینگ بلبرینگ خطی متحرک روی اسلد، اسلد با انیمیشن واقعی در بلندر (کورس مفید ۰٫۵۰ متر، فریم ۱ تا ۹۰)، فوت‌پلیت بزرگ آج‌دار رو به صندلی با گراب‌بار، و — مهم‌تر از همه — پدهای چرمی واقعی BENCH از کتابخانه‌ی Master (کانتور، دوخت، پایپینگ طلایی و حک برجسته‌ی لوگو، دقیقاً مثل بقیه‌ی دستگاه‌های شرکت) به‌صورت reuse با transform صحیح، چرخ‌های حمل BENCH، هورن‌های لود و استوریج خالی، پلاکارد طلایی PuttClub. دستگاه بدون صفحه و آمادهٔ اتصال کاراکتر تحویل داده شده است.",
    "specs": {
     "زاویه sled": "45°",
@@ -93,7 +93,7 @@
     "هورن لود (m)": 0.36
    },
    "measured_size_m": {
-    "x": 2.5236,
+    "x": 2.5986,
     "y": 1.699,
     "z": 1.61
    },
@@ -132,22 +132,22 @@
    "files": {
     "glb": "public/models/leg-press-45.glb",
     "preview": "public/previews/leg-press-45.png",
-    "blend_source": "assets/source/PUTT_CLUB_LEG_PRESS_45_v6.blend",
+    "blend_source": "assets/source/PUTT_CLUB_LEG_PRESS_45_v7.blend",
     "blend_scene": "PuttClub | Leg Press 45°"
    },
    "downloads": {
     "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/leg-press-45.glb",
-    "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_LEG_PRESS_45_v6.blend",
+    "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_LEG_PRESS_45_v7.blend",
     "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/leg-press-45.png"
    },
    "bbox_size_m": [
-    2.5236,
+    2.5986,
     1.699,
     1.61
    ],
-   "size_text": "2.52 × 1.70 × 1.61 m",
-   "construction_note": "v6: v5 engineering layout corrected to canonical PuttClub construction — seat/backrest are REAL PC-BENCH-001 pad copies (shared mesh data, PC_MAT__LEATHER/GOLD_PIPING/STITCH/LEATHER_DEBOSS) axis-mapped (bench X->leg Y, bench Y->leg -X) with hinge constraint at (-1.08,0,0.50) and +12deg upright trim; transport wheels are real BENCH wheel groups; rod housings reparented to SLED_PIVOT so they travel (v5 bug: static); sled rest raised so footplate sits upper-rail like the reference while HIP->footplate rest = 0.72 m; chunky end caps replaced with thin dark caps. Twin chrome linear rods + housings kept as the PuttClub premium-rail interpretation (reference class also offers rod-guided sleds). UNLOADED + character-ready (root props: 45deg, rail 1.75 m, stroke 0.50 m, 3.1 N/kg, tare 35 kg, max plate 480 kg).",
-   "source_blend": "assets/source/PUTT_CLUB_LEG_PRESS_45_v6.blend"
+   "size_text": "2.60 × 1.70 × 1.61 m",
+   "construction_note": "v7 CHECKPOINT (before Mac migration): body material unified to canonical PC_MAT__FRAME (33 FOREST_METAL parts swapped; every other machine uses FRAME - charcoal body + green leather + gold, exactly like PRESS-FLAT/BENCH renders); logo fonts extrude 0.0004 canonical; PC_BACKREST_PIVOT created for backrest articulation; canonical PC-PLATE-2500 instances on loading horns (4/side, sled-parented, site-toggleable nodes PC_PLATE_LOAD_L/R1-4) + PC-PLATE-2000 on storage horns (PC_PLATE_STORE_*); BENCH pads/wheels reuse from v6. Site articulation controls + hero preview with plates: next step on Mac (Blender 5.2 GPU).",
+   "source_blend": "assets/source/PUTT_CLUB_LEG_PRESS_45_v7.blend"
   },
   {
    "id": "press-incline-2x25kg",
