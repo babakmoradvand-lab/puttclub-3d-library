@@ -106,12 +106,15 @@ Build new machines by duplicating LIB instances/copies under a new
 The same master file is archived in Google Drive (project folder
 `1wigRPLYKn_XvPzRz8hBit9bg-fyPPJG5`).
 
-**LEG PRESS 45° (PC-LEG45-001) v5** is an engineering reconstruction inside this
+**LEG PRESS 45° (PC-LEG45-001) v6** is an engineering reconstruction inside this
 master, dimensioned from commercial-class references (Signature Series / PL7318 /
-GC-5081) and built component-by-component: 45° twin chrome linear rails (1.75 m),
-sled with REAL keyframed travel in the blend (frames 1–90, 0.50 m usable stroke,
-verified 0.500 m), ribbed footplate facing the seat with grab bar, multi-position
-backrest (hole plate + gas strut) with debossed PuttClub logo on the leather,
-transport wheels, empty loading/storage horns, gold placard wordmark —
-UNLOADED and character-ready (CHAR_HIP/FOOT/HAND points; root props: 3.1 N/kg,
-35 kg sled tare, 480 kg max plate). Earlier v2/v3/v4 builds were deleted completely.
+GC-5081) and the reference photo, built component-by-component: 45° twin chrome
+linear rails (1.75 m) with housings travelling with the sled, REAL keyframed sled
+travel (frames 1–90, 0.50 m, verified 0.500 m; rest pose upper-rail with 0.72 m
+hip→footplate), ribbed footplate facing the seat with grab bar. Seat and backrest
+are REAL PC-BENCH-001 pad copies from this library (shared mesh data: contoured
+leather, stitching, gold piping, debossed logo, captive screws) — exactly like
+every other PuttClub machine; transport wheels are real BENCH wheel groups.
+Empty loading/storage horns, gold placard wordmark. UNLOADED and character-ready
+(CHAR points; root props: 3.1 N/kg, 35 kg tare, 480 kg max plate). Earlier
+v2–v5 builds were deleted completely.

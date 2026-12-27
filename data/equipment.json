@@ -79,8 +79,8 @@
    "name_fa": "پرس پا ۴۵ درجه PuttClub",
    "name_en": "PuttClub Leg Press 45° (PC-LEG45-001)",
    "category": "پرس پا",
-   "status": "ساخته‌شده — بازسازی مهندسی v5 (قطعه‌به‌قطعه)",
-   "description_fa": "بازسازی مهندسی پرس پای ۴۵ درجه PuttClub (PC-LEG45-001، نسخه v5) بر اساس ابعاد کلاس تجاری واقعی (Signature Series / PL7318 / GC-5081): ریل خطی ۴۵ درجه با دو راد کروم در هر سمت و کالکج/هوزینگ بلبرینگ خطی، اسلد متحرک با انیمیشن واقعی در بلندر (کورس مفید ۰٫۵۰ متر، فریم ۱ تا ۹۰)، فوت‌پلیت بزرگ آج‌دار رو به صندلی با گراب‌بار، صندلی و پشتی چرمی چندتنظیمه (صفحه سوراخ‌دار + گس‌استراوت)، هورن‌های لود و استوریج خالی، چرخ‌های حمل، پلاکارد طلایی PuttClub و لوگوی برجسته روی چرم پشتی. دستگاه بدون صفحه و آماده اتصال کاراکتر (CHAR نقاط لگن/پا/دست) تحویل داده شده است.",
+   "status": "ساخته‌شده — بازسازی مهندسی v6 (پدهای BENCH واقعی کتابخانه)",
+   "description_fa": "بازسازی مهندسی پرس پای ۴۵ درجه PuttClub (PC-LEG45-001، نسخه v6) بر اساس ابعاد کلاس تجاری واقعی و عکس مرجع: ریل خطی ۴۵ درجه با دو راد کروم در هر سمت و هوزینگ بلبرینگ خطی متحرک روی اسلد، اسلد با انیمیشن واقعی در بلندر (کورس مفید ۰٫۵۰ متر، فریم ۱ تا ۹۰)، فوت‌پلیت بزرگ آج‌دار رو به صندلی با گراب‌بار، و — مهم‌تر از همه — پدهای چرمی واقعی BENCH از کتابخانه‌ی Master (کانتور، دوخت، پایپینگ طلایی و حک برجسته‌ی لوگو، دقیقاً مثل بقیه‌ی دستگاه‌های شرکت) به‌صورت reuse با transform صحیح، چرخ‌های حمل BENCH، هورن‌های لود و استوریج خالی، پلاکارد طلایی PuttClub. دستگاه بدون صفحه و آمادهٔ اتصال کاراکتر تحویل داده شده است.",
    "specs": {
     "زاویه sled": "45°",
     "طول ریل (m)": 1.75,
@@ -93,22 +93,22 @@
     "هورن لود (m)": 0.36
    },
    "measured_size_m": {
-    "x": 2.6621,
+    "x": 2.5236,
     "y": 1.699,
     "z": 1.61
    },
    "measured_note_fa": "ابعاد اندازه‌گیری‌شده از مدل v5 (بدون صفحات سوار)؛ طول شامل چرخ‌های حمل و هورن‌های خالی است.",
    "components": [
-    "دو راد کروم خطی در هر سمت روی ریل ۴۵ درجه + هوزینگ بلبرینگ خطی",
-    "اسلد متحرک مجزا با انیمیشن واقعی بلندر (فریم ۱–۹۰، کورس ۰٫۵۰ متر)",
-    "فوت‌پلیت بزرگ آج‌دار رو به صندلی + گراب‌بار لاستیکی",
-    "صندلی چرمی با پایپینگ طلایی",
-    "پشتی چرمی چندتنظیمه: صفحه سوراخ‌دار، پین تنظیم، گس‌استراوت و پیچ محور",
-    "لوگوی برجسته PuttClub روی چرم پشتی + وردمارک طلایی روی پوسته پشت",
+    "دو راد کروم خطی در هر سمت روی ریل ۴۵ درجه + هوزینگ بلبرینگ خطی (همراه اسلد حرکت می‌کند)",
+    "اسلد متحرک مجزا با انیمیشن واقعی بلندر (فریم ۱–۹۰، کورس ۰٫۵۰ متر، rest با زانوهای خم)",
+    "فوت‌پلیت بزرگ آج‌دار رو به صندلی + گراب‌بار",
+    "پد صندلی و تکیه‌گاه واقعی BENCH (reuse از Master): چرم کانتور، دوخت، پایپینگ طلایی، پیچ‌های کپتیو",
+    "حک برجسته‌ی لوگوی PuttClub روی چرم تکیه‌گاه (Deboss کاننیکال BENCH)",
+    "مکانیزم hinge واقعی BENCH برای تکیه‌گاه",
     "هورن‌های لود خالی (0.36m) و استوریج خالی با کالر طلایی",
     "استاپ‌های ایمنی روی ریل + اهرم شروع حرکت",
-    "چرخ‌های حمل EPDM در انتهای صندلی",
-    "پلاکارد PuttClub طلایی روی آپ‌رایت عقب",
+    "چرخ‌های حمل واقعی BENCH (EPDM + هاب طلایی + بلبرینگ برنزی)",
+    "پلاکارد PuttClub طلایی روی آپ‌رایت عقب + وردمارک روی تیر جلو",
     "پیچ‌ها، واشرها و بست‌های واقعی مجزا (سه‌تکه)"
    ],
    "materials": [
@@ -125,29 +125,29 @@
     "PC_MAT__FASTENERS"
    ],
    "qa": {
-    "visual": "pass - hero/frontal/side/rear/three-quarter Cycles renders vs reference photo structure (seat foreground, ribbed tread facing seat, rear upright + placard)",
-    "mechanical": "pass - sled pivot on 45deg rail axis; keyframed travel verified numerically in Blender: frame1->90 delta = 0.500 m along DIR; dual chrome rods, linear housings, safety stops, multi-hole backrest plate + gas strut, empty horns",
-    "game_functionality": "pass - character-ready: CHAR_HIP/FOOT_L/R/HAND_L/R, UNLOADED state, hierarchical sled, optimized meshopt GLB (3.5 MB)"
+    "visual": "pass - hero/side/rear Cycles renders vs reference photo (seat foreground, ribbed tread facing seat, rear upright + placard); BENCH pads visibly canonical (contour/stitch/piping/deboss)",
+    "mechanical": "pass - sled pivot on 45deg rail axis; keyframed travel verified 0.500 m; linear housings travel WITH sled (bug fixed); HIP->footplate rest 0.72 m (deep knee bend); safety stops",
+    "game_functionality": "pass - character-ready CHAR points, UNLOADED, hierarchical sled, meshopt GLB 4.9 MB with float positions/UVs"
    },
    "files": {
     "glb": "public/models/leg-press-45.glb",
     "preview": "public/previews/leg-press-45.png",
-    "blend_source": "assets/source/PUTT_CLUB_LEG_PRESS_45_v5.blend",
+    "blend_source": "assets/source/PUTT_CLUB_LEG_PRESS_45_v6.blend",
     "blend_scene": "PuttClub | Leg Press 45°"
    },
    "downloads": {
     "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/leg-press-45.glb",
-    "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_LEG_PRESS_45_v5.blend",
+    "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_LEG_PRESS_45_v6.blend",
     "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/leg-press-45.png"
    },
    "bbox_size_m": [
-    2.6621,
+    2.5236,
     1.699,
     1.61
    ],
-   "size_text": "2.66 × 1.70 × 1.61 m",
-   "construction_note": "v5 engineering reconstruction (PuttClub Industrial Reconstruction prompt): researched commercial-class dimensions (Signature Series 45deg, PL7318, GC-5081), then built component-by-component inside PUTT_CLUB_MASTER_LIBRARY_v1.blend with Phase-7 collections (GEOMETRY/HARDWARE/MECHANISM/MOVING_PARTS/CONTROLS/BRANDING/UPHOLSTERY/WEIGHT_SYSTEM/SAFETY) and canonical PC_MAT materials only. 45deg twin-chrome-rod linear rails (1.75 m), sled with REAL keyframed travel (frames 1-90, 0.50 m, verified 0.500 m), ribbed footplate facing seat with grab bar, multi-position backrest (hole plate + gas strut) with debossed PuttClub logo on leather, transport wheels, empty loading/storage horns, gold placard wordmark. UNLOADED + character-ready (CHAR points, root props: force 3.1 N/kg, tare 35 kg, max plate 480 kg).",
-   "source_blend": "assets/source/PUTT_CLUB_LEG_PRESS_45_v5.blend"
+   "size_text": "2.52 × 1.70 × 1.61 m",
+   "construction_note": "v6: v5 engineering layout corrected to canonical PuttClub construction — seat/backrest are REAL PC-BENCH-001 pad copies (shared mesh data, PC_MAT__LEATHER/GOLD_PIPING/STITCH/LEATHER_DEBOSS) axis-mapped (bench X->leg Y, bench Y->leg -X) with hinge constraint at (-1.08,0,0.50) and +12deg upright trim; transport wheels are real BENCH wheel groups; rod housings reparented to SLED_PIVOT so they travel (v5 bug: static); sled rest raised so footplate sits upper-rail like the reference while HIP->footplate rest = 0.72 m; chunky end caps replaced with thin dark caps. Twin chrome linear rods + housings kept as the PuttClub premium-rail interpretation (reference class also offers rod-guided sleds). UNLOADED + character-ready (root props: 45deg, rail 1.75 m, stroke 0.50 m, 3.1 N/kg, tare 35 kg, max plate 480 kg).",
+   "source_blend": "assets/source/PUTT_CLUB_LEG_PRESS_45_v6.blend"
   },
   {
    "id": "press-incline-2x25kg",
