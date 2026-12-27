@@ -443,14 +443,29 @@ let fitCenter = new THREE.Vector3(0, 0.85, 0), fitDist = 5;
 function robustBox(){
   const box = new THREE.Box3();
   if(model){
-    const b = new THREE.Box3().setFromObject(model);
-    if(b && !b.isEmpty() && isFinite(b.min.x) && isFinite(b.max.x)){
-      box.copy(b);
-    } else {
-      // fallback: node world positions
-      model.updateWorldMatrix(true, true);
-      const v = new THREE.Vector3();
-      model.traverse(o=>{ if(o.isMesh){ o.getWorldPosition(v); box.expandByPoint(v); } });
+    model.updateWorldMatrix(true, true);
+    const items = [];
+    model.traverse(o=>{
+      if(!o.isMesh) return;
+      if(/ground|studio|seamless|plane/i.test(o.name || '')) return;
+      const b = new THREE.Box3().setFromObject(o);
+      if(b.isEmpty() || !isFinite(b.min.x)) return;
+      const s = b.getSize(new THREE.Vector3());
+      if(Math.max(s.x, s.y, s.z) > 8) return; // stray studio/ground geometry
+      items.push({ b, c: b.getCenter(new THREE.Vector3()) });
+    });
+    if(items.length){
+      const med = new THREE.Vector3();
+      ['x','y','z'].forEach(ax=>{
+        const arr = items.map(i=>i.c[ax]).sort((a,b)=>a-b);
+        med[ax] = arr[Math.floor(arr.length/2)];
+      });
+      let used = 0;
+      items.forEach(i=>{
+        if(i.c.distanceTo(med) > 6) return; // far stray node
+        box.union(i.b); used++;
+      });
+      if(!used) items.forEach(i=>box.union(i.b));
     }
   }
   if(box.isEmpty() || !isFinite(box.min.x)){
