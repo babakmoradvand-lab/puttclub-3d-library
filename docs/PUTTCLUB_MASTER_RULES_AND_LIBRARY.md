@@ -265,3 +265,55 @@ fonts only (known issue); site GLBs are unaffected (export realizes them).
 - Mac Master: `~/Desktop/Gym Equipment at PuttClub/PUTT_CLUB_MASTER_LIBRARY_v1.blend` (v9, saved)
 - Renders: `renders/leg45_v9_hero.png`, `leg45_v9_upper.png`, `leg45_v9_side_ext.png`
 - GLB: `public/models/leg-press-45.glb` (6.6 MB meshopt+quantized), preview `public/previews/leg-press-45.png`
+
+
+---
+## 2026-12-27 — v10 corrections (user photo review): horn mount, gussets, backrest, root-offset gotcha
+
+User reviewed Blender viewport photos and flagged: (1) new upper loading horn floats
+unconnected, (2) parts overlap each other, (3) backrest angle wrong, (4) the two
+under-sled triangles are wrong. Diag (work35/35b) measured in local root space:
+- Upper horn base plate was 45 mm from the sled rod-housing outer face and offset
+  ~107 mm perpendicular from the housing band — touching nothing (lower horn is
+  welded to `sled cheek`, the copied upper horn was not).
+- Collision scan at frame 90: upper loading plates overlapped storage 20 kg plates
+  (32 bbox pairs). Frame-1 upper plate XZ center dist to storage top plate = 0.357 m
+  (< 0.45 m needed).
+- Old gussets were big rectangular slabs; their vertical edge only touched the
+  diagonal column face at one point and reached into the sled sweep zone.
+- Backrest pad measured 47.5deg from horizontal (PCA on evaluated verts).
+
+Fixes (work36, saved):
+- Upper horn assembly (6 horn copies + UL/UR hosts) shifted -0.38 m along the sled
+  rail direction (-0.2687,-0.2687): frame-90 clearance to storage plates now
+  0.481 m center distance = 31 mm clear; still clear of lower plates (XZ 0.504 m).
+- New mount per side, parented to SLED_PIVOT, PC_MAT__FRAME: `upper horn cheek`
+  rotated plate (0.50 along rail x 0.36 perp, y center +-0.439 thickness 0.047,
+  embeds housing outer face 0.415 and horn base plate) + `upper horn shelf`
+  under the base plate. Horn now visually/mechanically welded housing<->base plate.
+- Gussets replaced: triangular prisms (bmesh recalc normals) at each column foot,
+  front and rear, both sides, y center +-0.422 (outside column face, clear of sled
+  cheek sweep y>=0.452 and housing y<=0.415). Front: (-0.30,top),(-0.62,0.08),
+  (-0.86,0.08); Rear: (-0.24,top),(-0.10,0.08),(0.16,0.08) in (x,z) local;
+  top_z auto-limited by sled cheek clearance (0.26). Edges embed into column band
+  and base rail (rail top z=0.17) -> real load path column -> gusset -> base rail.
+- Backrest: additional +7.5deg about world Y at PC_BACKREST_PIVOT ->
+  measured **40.0deg from horizontal** (matches reference ~40-45deg).
+
+### CRITICAL GOTCHA — root offset (caused one broken save)
+- The Mac machine offset is **`PC_ROOT__PC-LEG45-001.location = (43.733, 0, 0)`**,
+  NOT collection instance_offset (that is 0). Object locals are near origin;
+  root carries the +43.733 slot offset. Floor-plate hosts are loose (parent None)
+  at world x~45.05 and must NOT be shifted.
+- Export scripts zero root.location IN MEMORY ONLY. The Mac Blender GUI session is
+  PERSISTENT: work33 zeroed it, never reloaded, and work36's save then persisted
+  root=(0,0,0) -> machine vanished from renders (instances at origin). Fixed in
+  work39 by restoring (43.733,0,0) + save.
+- **RULE: every export script must `bpy.ops.wm.open_mainfile(MASTER)` after export
+  to reload clean state (work40 does this). Never save from a session where root
+  was zeroed for export.**
+
+### Export v10
+- GLB re-exported on Mac (Blender 5.2 meshopt) + gltf-transform quantize/meshopt:
+  6.9 MB, 940 nodes (`upper horn cheek/shelf`, new gussets present). Preview updated
+  to leg45_v10_hero.png. Renders: renders/leg45_v10_{hero,upper,side90,back,gusset}.png
