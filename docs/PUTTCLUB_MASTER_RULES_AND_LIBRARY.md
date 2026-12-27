@@ -392,3 +392,24 @@ SHA256 3297f9c0ee456e8290b66616a99036ffb27d4157591ee7e157d6856831235ef0):
    world bbox vs uprights.
 4. TEST page: added `?sled=` / `?back=` deep-link params (also handy for the user).
    Renders: renders/leg45_v13_{side_f1,side_f90,seat}.png on the Mac.
+
+## 2026-12-27 — v14: backrest face corrected (logo toward footplate) + stray screws + sandbox cleanup
+
+User photo (image-11) after v13: pad leaned back correctly but its BACK faced the footplate
+(straps visible, logo away) — "سمتی که لوگو داره باید اینطرف باشه". Root cause: the original
+BENCH-pad reuse was MIRRORED (pad axis × logo-normal handedness opposite to correct install),
+so v13's −90° Y rotation fixed lean direction but left the face flipped. FIX (work46, saved):
+rotated all 16 PC_BACKREST_PIVOT descendants 180° about the pad long axis (measured signed
+axis (−0.705,−0.062,0.706)) through the hinge — lean/angle unchanged (44.9°), logo face now
+toward footplate (Cycles seatfront render leg45_v14_seatfront.png: PUTT CLUB deboss readable).
+Also deleted 4 stray floating captive screws (.018/.020 at (43.13,±0.40,1.22), .024, .025 —
+up to 0.94 m off the pad axis; same family as the v12 below-ground strays). GLB 6,884,516 B,
+SHA256 bab14f068bb76731b8ad6158957b08929e2799df6721378cc7e2353dfd3d30f2, 985 nodes.
+RULE: verify BOTH signed lean direction AND logo-face direction after any pivot work;
+deboss-centroid test is useless (deboss material covers most of pad mesh) — use a render
+from the footplate side.
+Sandbox workspace cleaned per user request (2.6 GB → 0.70 GB): removed sandbox Blender 4.5
+(1.1 GB) + tarball, .npm cache, root tools/, google_drive/ downloaded blends, old sandbox
+Master .blend copies, duplicate GLBs and 101 fetched screenshot/render JPGs in workspace
+root. Standing rule now: ALL Blender work on the Mac (Master 5.2 is source of truth);
+sandbox keeps only the git repo, uploads, and bridge scripts (mac_bridge.py, mac_*.py).

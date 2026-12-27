@@ -79,7 +79,7 @@
       "name_fa": "پرس پا ۴۵ درجه PuttClub",
       "name_en": "PuttClub Leg Press 45° (PC-LEG45-001)",
       "category": "پرس پا",
-      "status": "ساخته‌شده — v13: پشتی ۴۵° به سمت عقب (اصلاح جهت برعکس)، پدهای لاستیکی چسبیده به ریل پایه، هوزینگ‌های اسلد کوتاه‌شده تا در انتهای کورس از فریم بیرون نزنند",
+      "status": "ساخته‌شده — v14: جهت پشتی کامل اصلاح شد (تکیه به عقب ۴۵° + رویهٔ لوگو رو به فوت‌پلیت)، پدهای پایه چسبیده به ریل، هوزینگ اسلد بدون بیرون‌زدگی در انتهای کورس",
       "description_fa": "بازسازی مهندسی پرس پای ۴۵ درجه PuttClub (PC-LEG45-001، نسخه v6) بر اساس ابعاد کلاس تجاری واقعی و عکس مرجع: ریل خطی ۴۵ درجه با دو راد کروم در هر سمت و هوزینگ بلبرینگ خطی متحرک روی اسلد، اسلد با انیمیشن واقعی در بلندر (کورس مفید ۰٫۵۰ متر، فریم ۱ تا ۹۰)، فوت‌پلیت بزرگ آج‌دار رو به صندلی با گراب‌بار، و — مهم‌تر از همه — پدهای چرمی واقعی BENCH از کتابخانه‌ی Master (کانتور، دوخت، پایپینگ طلایی و حک برجسته‌ی لوگو، دقیقاً مثل بقیه‌ی دستگاه‌های شرکت) به‌صورت reuse با transform صحیح، چرخ‌های حمل BENCH، هورن‌های لود و استوریج خالی، پلاکارد طلایی PuttClub. دستگاه بدون صفحه و آمادهٔ اتصال کاراکتر تحویل داده شده است.",
       "specs": {
         "زاویه sled": "45°",
@@ -125,9 +125,9 @@
         "PC_MAT__FASTENERS"
       ],
       "qa": {
-        "visual": "pass - v13 Mac Cycles renders (side f1/f90 + seat closeup) + headless TEST screenshots: backrest reclines backward 44.9deg from horizontal (signed axis -0.705,0,0.706), leather face toward footplate; feet contact rails; sled housings flush at full stroke",
-        "mechanical": "pass - rubber feet stretched z 0..0.04 -> 0..0.06 touching base-rail bottoms (was 20mm gap); rod housings (8-vert boxes) top verts clamped to rail-axis t=1.22 at rest -> t=1.73 at frame90 < rod end 1.772 (was protruding 0.56 m); backrest pivot rotated -90deg about world Y at hinge; TEST slider verified via ?back=+-20 screenshots (+20 = more upright/65deg, -20 = 25deg)",
-        "game_ready": "pass - GLB 6,871,540 B SHA256 3297f9c0...35ef0, materials patched (tools/patch_leg_glb.py); TEST deep-links ?sled=&back= supported"
+        "visual": "pass - v14 Mac Cycles seatfront render: PUTT CLUB deboss logo faces footplate, pad reclines backward 44.9deg; TEST headless screenshot verified",
+        "mechanical": "pass - pivot descendants rotated 180deg about pad long axis (v13 -90deg Y fixed lean but left logo facing rear; original install was mirrored so no Y-rotation alone could fix both). 4 stray floating captive screws deleted (.018/.020/.024/.025 at up to 0.94 m off pad axis)",
+        "game_ready": "pass - GLB 6,884,516 B SHA256 bab14f06...d30f2 (985 nodes), materials patched; sandbox workspace cleaned (2.6G -> 0.7G), Blender work on Mac only"
       },
       "files": {
         "glb": "public/models/leg-press-45.glb",
