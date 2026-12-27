@@ -1,702 +1,702 @@
 {
- "library": {
-  "name": "PuttClub 3D Equipment Library",
-  "version": "1.0.0",
-  "description_fa": "کتابخانه قابل‌انتقال تجهیزات PuttClub: مدل سه‌بعدی (GLB بهینه‌شده و سورس Blender)، تصویر پیش‌نمایش، مشخصات مهندسی و لینک دانلود مستقیم برای اپ و ایجنت‌ها. ساخت، دیزاین، متریال و لوگو در همه دستگاه‌ها یک سیستم واحد PuttClub است.",
-  "repo": "https://github.com/babakmoradvand-lab/puttclub-3d-library",
-  "site": "https://babakmoradvand-lab.github.io/puttclub-3d-library/",
-  "manifest": "data/equipment.json",
-  "equipment_count": 12
- },
- "brand_rules_fa": [
-  "هویت بصری PuttClub اولویت مطلق دارد؛ لوگو هرگز بازطراحی یا جایگزین نمی‌شود و دقیقاً روی چرم حک/برجسته (Deboss) می‌شود.",
-  "رنگ لوگو و تایپ‌فیس: طلایی لاکچری (PC_MAT__GOLD_WORDMARK). یراق و پایپینگ طلایی در همه دستگاه‌ها یکسان است.",
-  "چرم همه دستگاه‌ها از یک Master Material واحد (PC_MAT__LEATHER) با بافت/زبری/ضخامت/دوخت/بازتاب واقعی است.",
-  "هر دستگاه از قطعات مجزای واقعی ساخته می‌شود: فریم، پیچ‌ومهره، محور/بلبرینگ/مفصل، کابل/قرقره، دستگیره، وزنه، ریل و قفل ایمنی — با ابعاد و جنس سازگار.",
-  "قابلیت تنظیم باید واقعی باشد نه نمایشی؛ حرکت قطعات متحرک با Pivot دقیق و محدودیت مکانیکی واقعی.",
-  "ساختار فایل: کالکشن‌های GEOMETRY / HARDWARE / MECHANISM / MOVING_PARTS / CONTROLS / BRANDING برای هر Asset."
- ],
- "master_materials": [
-  {
-   "id": "PC_MAT__LEATHER",
-   "fa": "چرم لاکچری PuttClub",
-   "note": "بافت، زبری، ضخامت، دوخت، انعطاف و بازتاب واقعی"
+  "library": {
+    "name": "PuttClub 3D Equipment Library",
+    "version": "1.0.0",
+    "description_fa": "کتابخانه قابل‌انتقال تجهیزات PuttClub: مدل سه‌بعدی (GLB بهینه‌شده و سورس Blender)، تصویر پیش‌نمایش، مشخصات مهندسی و لینک دانلود مستقیم برای اپ و ایجنت‌ها. ساخت، دیزاین، متریال و لوگو در همه دستگاه‌ها یک سیستم واحد PuttClub است.",
+    "repo": "https://github.com/babakmoradvand-lab/puttclub-3d-library",
+    "site": "https://babakmoradvand-lab.github.io/puttclub-3d-library/",
+    "manifest": "data/equipment.json",
+    "equipment_count": 12
   },
-  {
-   "id": "PC_MAT__LEATHER_DEBOSS",
-   "fa": "حک برجسته لوگو روی چرم",
-   "note": "لوگو دقیقاً روی چرم حک/برجسته می‌شود؛ Master Material ثابت همه دستگاه‌ها"
-  },
-  {
-   "id": "PC_MAT__GOLD_WORDMARK",
-   "fa": "طلایی لاکچری لوگو",
-   "note": "رنگ طلایی رسمی لوگو و تایپ‌فیس بدنه"
-  },
-  {
-   "id": "PC_MAT__GOLD_PIPING",
-   "fa": "نوار طلایی دوخت و لبه",
-   "note": "پایپینگ طلایی دور پدها و صندلی"
-  },
-  {
-   "id": "PC_MAT__GOLD_HARDWARE",
-   "fa": "یراق طلایی",
-   "note": "دستگیره‌ها، بست‌ها و جزئیات فلزی طلایی"
-  },
-  {
-   "id": "PC_MAT__FOREST_METAL",
-   "fa": "فلز سبز جنگلی بدنه",
-   "note": "پوشش پودری سبز تیره برند"
-  },
-  {
-   "id": "PC_MAT__FRAME",
-   "fa": "فریم",
-   "note": "فولاد سازه‌ای"
-  },
-  {
-   "id": "PC_MAT__RUBBER",
-   "fa": "لاستیک",
-   "note": "پایه‌ها، دستگیره‌ها و کف‌پوش"
-  },
-  {
-   "id": "PC_MAT__STITCH",
-   "fa": "دوخت",
-   "note": "دوخت تزئینی روی چرم"
-  },
-  {
-   "id": "PC_MAT__LINING",
-   "fa": "آستر",
-   "note": ""
-  },
-  {
-   "id": "PC_MAT__FASTENERS",
-   "fa": "پیچ و مهره",
-   "note": "بست‌های واقعی مجزا"
-  }
- ],
- "equipment": [
-  {
-   "id": "leg-press-45",
-   "name_fa": "پرس پا ۴۵ درجه PuttClub",
-   "name_en": "PuttClub Leg Press 45° (PC-LEG45-001)",
-   "category": "پرس پا",
-   "status": "ساخته‌شده — v10: هورن بالایی با براکت گونه+طبقه به بدنه اسلد جوش‌خورده، مثلث‌های پای ستون (جلو/عقب) متصل به ریل پایه، پشتی ۴۰°، فاصله ایمن صفحات در انتهای کورس",
-   "description_fa": "بازسازی مهندسی پرس پای ۴۵ درجه PuttClub (PC-LEG45-001، نسخه v6) بر اساس ابعاد کلاس تجاری واقعی و عکس مرجع: ریل خطی ۴۵ درجه با دو راد کروم در هر سمت و هوزینگ بلبرینگ خطی متحرک روی اسلد، اسلد با انیمیشن واقعی در بلندر (کورس مفید ۰٫۵۰ متر، فریم ۱ تا ۹۰)، فوت‌پلیت بزرگ آج‌دار رو به صندلی با گراب‌بار، و — مهم‌تر از همه — پدهای چرمی واقعی BENCH از کتابخانه‌ی Master (کانتور، دوخت، پایپینگ طلایی و حک برجسته‌ی لوگو، دقیقاً مثل بقیه‌ی دستگاه‌های شرکت) به‌صورت reuse با transform صحیح، چرخ‌های حمل BENCH، هورن‌های لود و استوریج خالی، پلاکارد طلایی PuttClub. دستگاه بدون صفحه و آمادهٔ اتصال کاراکتر تحویل داده شده است.",
-   "specs": {
-    "زاویه sled": "45°",
-    "طول ریل (m)": 1.75,
-    "کورس حرکت مفید (m)": 0.5,
-    "ضریب نیرو (N/kg)": 3.1,
-    "بار شروع sled (kg)": 35,
-    "حداکثر بار صفحه (kg)": 480,
-    "ابعاد مرجع کلاس تجاری (m)": "~2.31–2.49 × 1.65–1.88 × 1.41–1.60",
-    "فوت‌پلیت (m)": "0.80 × 0.55",
-    "هورن لود (m)": 0.36
-   },
-   "measured_size_m": {
-    "x": 2.5986,
-    "y": 1.699,
-    "z": 1.61
-   },
-   "measured_note_fa": "ابعاد اندازه‌گیری‌شده از مدل v5 (بدون صفحات سوار)؛ طول شامل چرخ‌های حمل و هورن‌های خالی است.",
-   "components": [
-    "دو راد کروم خطی در هر سمت روی ریل ۴۵ درجه + هوزینگ بلبرینگ خطی (همراه اسلد حرکت می‌کند)",
-    "اسلد متحرک مجزا با انیمیشن واقعی بلندر (فریم ۱–۹۰، کورس ۰٫۵۰ متر، rest با زانوهای خم)",
-    "فوت‌پلیت بزرگ آج‌دار رو به صندلی + گراب‌بار",
-    "پد صندلی و تکیه‌گاه واقعی BENCH (reuse از Master): چرم کانتور، دوخت، پایپینگ طلایی، پیچ‌های کپتیو",
-    "حک برجسته‌ی لوگوی PuttClub روی چرم تکیه‌گاه (Deboss کاننیکال BENCH)",
-    "مکانیزم hinge واقعی BENCH برای تکیه‌گاه",
-    "هورن‌های لود خالی (0.36m) و استوریج خالی با کالر طلایی",
-    "استاپ‌های ایمنی روی ریل + اهرم شروع حرکت",
-    "چرخ‌های حمل واقعی BENCH (EPDM + هاب طلایی + بلبرینگ برنزی)",
-    "پلاکارد PuttClub طلایی روی آپ‌رایت عقب + وردمارک روی تیر جلو",
-    "پیچ‌ها، واشرها و بست‌های واقعی مجزا (سه‌تکه)"
-   ],
-   "materials": [
-    "PC_MAT__LEATHER",
-    "PC_MAT__LEATHER_DEBOSS",
-    "PC_MAT__GOLD_WORDMARK",
-    "PC_MAT__GOLD_PIPING",
-    "PC_MAT__GOLD_HARDWARE",
-    "PC_MAT__FOREST_METAL",
-    "PC_MAT__FRAME",
-    "PC_MAT__RUBBER",
-    "PC_MAT__STITCH",
-    "PC_MAT__LINING",
-    "PC_MAT__FASTENERS"
-   ],
-   "qa": {
-    "visual": "pass - v11 Cycles renders on Mac vs IMG_0566 + user photos: backrest measured exactly 45.0deg from horizontal; upper horn cheek+shelf bracket-welded to sled housing; triangular column-foot gussets; 31mm f90 plate clearance",
-    "mechanical": "pass - sled translates 0.500 m along 45deg rail; upper horns+plates parented to SLED_PIVOT with 31 mm clearance to storage plates at full extension (frame 90 collision scan); column gussets are triangular prisms touching column faces and base rails, clear of sled sweep (y-separated from cheeks/housings)",
-    "game_ready": "pass - GLB exported Blender 5.2 on Mac (meshopt+quantize, 6.9 MB, 940 nodes); pivot/host/gusset node names preserved for TEST BENCH"
-   },
-   "files": {
-    "glb": "public/models/leg-press-45.glb",
-    "preview": "public/previews/leg-press-45.png",
-    "blend_source": "assets/source/PUTT_CLUB_LEG_PRESS_45_v7.blend",
-    "blend_scene": "PuttClub | Master Library"
-   },
-   "downloads": {
-    "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/leg-press-45.glb",
-    "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_LEG_PRESS_45_v7.blend",
-    "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/leg-press-45.png"
-   },
-   "bbox_size_m": [
-    2.5986,
-    1.699,
-    1.61
-   ],
-   "size_text": "2.60 × 1.70 × 1.61 m",
-   "construction_note": "v7 CHECKPOINT (before Mac migration): body material unified to canonical PC_MAT__FRAME (33 FOREST_METAL parts swapped; every other machine uses FRAME - charcoal body + green leather + gold, exactly like PRESS-FLAT/BENCH renders); logo fonts extrude 0.0004 canonical; PC_BACKREST_PIVOT created for backrest articulation; canonical PC-PLATE-2500 instances on loading horns (4/side, sled-parented, site-toggleable nodes PC_PLATE_LOAD_L/R1-4) + PC-PLATE-2000 on storage horns (PC_PLATE_STORE_*); BENCH pads/wheels reuse from v6. Site articulation controls + hero preview with plates: next step on Mac (Blender 5.2 GPU).",
-   "source_blend": "assets/source/PUTT_CLUB_LEG_PRESS_45_v7.blend"
-  },
-  {
-   "id": "press-incline-2x25kg",
-   "name_fa": "پرس سینه شیب‌دار نهایی (۲×۲۵ کیلو)",
-   "name_en": "PuttClub Incline Press — Final 2×25kg",
-   "category": "پرس سینه",
-   "status": "نسخه نهایی مجاز",
-   "description_fa": "نسخه نهایی و مجاز پرس شیب‌دار PuttClub: دقیقاً دو اینستنس از صفحه PC-PLATE-2500 روی هالتر PC-BAR-025. نسخه v1 قدیمی در آرشیو Foundation است و استفاده از آن ممنوع است.",
-   "specs": {
-    "صفحه‌ها": "2 × PC-PLATE-2500 (25 kg)",
-    "هالتر": "PC-BAR-025"
-   },
-   "measured_size_m": {
-    "x": 2.3401,
-    "y": 3.912,
-    "z": 3.4231
-   },
-   "measured_note_fa": "ابعاد اندازه‌گیری‌شده از خود مدل سه‌بعدی (طول × عرض × ارتفاع، متر).",
-   "components": [
-    "فریم پرس شیب‌دار",
-    "نیمکت شیب‌دار چرمی",
-    "بازوهای متحرک",
-    "هالتر PC-BAR-025",
-    "دو صفحه ۲۵ کیلو با حک لوگو",
-    "دوخت و پایپینگ طلایی"
-   ],
-   "materials": [
-    "PC_MAT__LEATHER",
-    "PC_MAT__LEATHER_DEBOSS",
-    "PC_MAT__GOLD_WORDMARK",
-    "PC_MAT__GOLD_PIPING",
-    "PC_MAT__GOLD_HARDWARE",
-    "PC_MAT__FOREST_METAL",
-    "PC_MAT__FRAME",
-    "PC_MAT__RUBBER",
-    "PC_MAT__STITCH",
-    "PC_MAT__LINING",
-    "PC_MAT__FASTENERS"
-   ],
-   "qa": "QA تاریخی v4: ۱۱۵۲ پوز، خطای بستار ≤ 5.8e-7 m، ۷ اینستنس صفحه در هر دستگاه — PASS",
-   "files": {
-    "glb": "public/models/press-incline-2x25kg.glb",
-    "preview": "public/previews/press-incline-2x25kg.png",
-    "blend_source": "assets/source/PUTT_CLUB_PRESS_INCLINE_2x25kg.blend",
-    "blend_scene": "PuttClub | Incline Press"
-   },
-   "downloads": {
-    "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/press-incline-2x25kg.glb",
-    "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_PRESS_INCLINE_2x25kg.blend",
-    "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/press-incline-2x25kg.png"
-   }
-  },
-  {
-   "id": "press-flat",
-   "name_fa": "پرس سینه فلت",
-   "name_en": "PuttClub Flat Press",
-   "category": "پرس سینه",
-   "status": "ساخته‌شده",
-   "description_fa": "پرس سینه فلت سری PuttClub با هالتر PC-BAR-025 و صفحه PC-PLATE-2000؛ چرم لاکچری سبز جنگلی، لوگوی طلایی حک‌شده روی پد و یراق طلایی.",
-   "specs": {
-    "هالتر": "PC-BAR-025",
-    "صفحه": "PC-PLATE-2000 (20 kg)"
-   },
-   "measured_size_m": {
-    "x": 2.3401,
-    "y": 3.4534,
-    "z": 2.0782
-   },
-   "measured_note_fa": "ابعاد اندازه‌گیری‌شده از خود مدل سه‌بعدی (طول × عرض × ارتفاع، متر).",
-   "components": [
-    "فریم",
-    "نیمکت فلت چرمی",
-    "بازوهای متحرک",
-    "هالتر",
-    "صفحه ۲۰ کیلو"
-   ],
-   "materials": [
-    "PC_MAT__LEATHER",
-    "PC_MAT__LEATHER_DEBOSS",
-    "PC_MAT__GOLD_WORDMARK",
-    "PC_MAT__GOLD_PIPING",
-    "PC_MAT__GOLD_HARDWARE",
-    "PC_MAT__FOREST_METAL",
-    "PC_MAT__FRAME",
-    "PC_MAT__RUBBER",
-    "PC_MAT__STITCH",
-    "PC_MAT__LINING",
-    "PC_MAT__FASTENERS"
-   ],
-   "qa": "QA تاریخی v4: ۱۱۵۲ پوز، خطای بستار ≤ 5.8e-7 m، ۷ اینستنس صفحه در هر دستگاه — PASS",
-   "files": {
-    "glb": "public/models/press-flat.glb",
-    "preview": "public/previews/press-flat.png",
-    "blend_source": "assets/source/PUTT_CLUB_PRESS_FLAT_v1.blend",
-    "blend_scene": "PuttClub | Flat Press"
-   },
-   "downloads": {
-    "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/press-flat.glb",
-    "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_PRESS_FLAT_v1.blend",
-    "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/press-flat.png"
-   }
-  },
-  {
-   "id": "press-seated-flat",
-   "name_fa": "پرس سینه نشسته فلت",
-   "name_en": "Seated Chest Press — Flat",
-   "category": "پرس سینه",
-   "status": "ساخته‌شده",
-   "description_fa": "پرس سینه نشسته در حالت فلت از خانواده PC-MC؛ حرکت بازوها با مفصل واقعی و قفل ایمنی، صندلی چرمی با حک لوگوی PuttClub.",
-   "specs": {
-    "خانواده": "PC-MC-SEATED-FLAT"
-   },
-   "measured_size_m": {
-    "x": 2.92,
-    "y": 2.9794,
-    "z": 3.3866
-   },
-   "measured_note_fa": "ابعاد اندازه‌گیری‌شده از خود مدل سه‌بعدی (طول × عرض × ارتفاع، متر).",
-   "components": [
-    "فریم",
-    "صندلی چرمی",
-    "بازوهای متحرک دوطرفه",
-    "دستگیره‌ها",
-    "سیستم صفحه"
-   ],
-   "materials": [
-    "PC_MAT__LEATHER",
-    "PC_MAT__LEATHER_DEBOSS",
-    "PC_MAT__GOLD_WORDMARK",
-    "PC_MAT__GOLD_PIPING",
-    "PC_MAT__GOLD_HARDWARE",
-    "PC_MAT__FOREST_METAL",
-    "PC_MAT__FRAME",
-    "PC_MAT__RUBBER",
-    "PC_MAT__STITCH",
-    "PC_MAT__LINING",
-    "PC_MAT__FASTENERS"
-   ],
-   "qa": "QA تاریخی v4: ۱۱۵۲ پوز، خطای بستار ≤ 5.8e-7 m، ۷ اینستنس صفحه در هر دستگاه — PASS",
-   "files": {
-    "glb": "public/models/press-seated-flat.glb",
-    "preview": "public/previews/press-seated-flat.png",
-    "blend_source": "assets/source/PUTT_CLUB_PRESS_MACHINES_v2.blend",
-    "blend_scene": "01 | Seated Chest Press"
-   },
-   "downloads": {
-    "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/press-seated-flat.glb",
-    "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_PRESS_MACHINES_v2.blend",
-    "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/press-seated-flat.png"
-   }
-  },
-  {
-   "id": "press-seated-incline",
-   "name_fa": "پرس سینه نشسته شیب‌دار",
-   "name_en": "Seated Chest Press — Incline",
-   "category": "پرس سینه",
-   "status": "ساخته‌شده",
-   "description_fa": "پرس سینه نشسته شیب‌دار PC-MC-SEATED-INCLINE با همان سیستم متریال و لوگوی یکپارچه PuttClub.",
-   "specs": {
-    "خانواده": "PC-MC-SEATED-INCLINE"
-   },
-   "measured_size_m": {
-    "x": 2.92,
-    "y": 3.2172,
-    "z": 3.5016
-   },
-   "measured_note_fa": "ابعاد اندازه‌گیری‌شده از خود مدل سه‌بعدی (طول × عرض × ارتفاع، متر).",
-   "components": [
-    "فریم",
-    "صندلی چرمی",
-    "بازوهای متحرک",
-    "دستگیره‌ها",
-    "سیستم صفحه"
-   ],
-   "materials": [
-    "PC_MAT__LEATHER",
-    "PC_MAT__LEATHER_DEBOSS",
-    "PC_MAT__GOLD_WORDMARK",
-    "PC_MAT__GOLD_PIPING",
-    "PC_MAT__GOLD_HARDWARE",
-    "PC_MAT__FOREST_METAL",
-    "PC_MAT__FRAME",
-    "PC_MAT__RUBBER",
-    "PC_MAT__STITCH",
-    "PC_MAT__LINING",
-    "PC_MAT__FASTENERS"
-   ],
-   "qa": "QA تاریخی v4: ۱۱۵۲ پوز، خطای بستار ≤ 5.8e-7 m، ۷ اینستنس صفحه در هر دستگاه — PASS",
-   "files": {
-    "glb": "public/models/press-seated-incline.glb",
-    "preview": "public/previews/press-seated-incline.png",
-    "blend_source": "assets/source/PUTT_CLUB_PRESS_MACHINES_v2.blend",
-    "blend_scene": "02 | Seated Incline Press"
-   },
-   "downloads": {
-    "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/press-seated-incline.glb",
-    "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_PRESS_MACHINES_v2.blend",
-    "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/press-seated-incline.png"
-   }
-  },
-  {
-   "id": "press-seated-decline",
-   "name_fa": "پرس سینه نشسته دکلاین",
-   "name_en": "Seated Chest Press — Decline",
-   "category": "پرس سینه",
-   "status": "ساخته‌شده",
-   "description_fa": "پرس سینه نشسته دکلاین PC-MC-SEATED-DECLINE از خانواده دستگاه‌های پرس چندحالته PuttClub.",
-   "specs": {
-    "خانواده": "PC-MC-SEATED-DECLINE"
-   },
-   "measured_size_m": {
-    "x": 2.92,
-    "y": 2.9794,
-    "z": 3.3866
-   },
-   "measured_note_fa": "ابعاد اندازه‌گیری‌شده از خود مدل سه‌بعدی (طول × عرض × ارتفاع، متر).",
-   "components": [
-    "فریم",
-    "صندلی چرمی",
-    "بازوهای متحرک",
-    "دستگیره‌ها",
-    "سیستم صفحه"
-   ],
-   "materials": [
-    "PC_MAT__LEATHER",
-    "PC_MAT__LEATHER_DEBOSS",
-    "PC_MAT__GOLD_WORDMARK",
-    "PC_MAT__GOLD_PIPING",
-    "PC_MAT__GOLD_HARDWARE",
-    "PC_MAT__FOREST_METAL",
-    "PC_MAT__FRAME",
-    "PC_MAT__RUBBER",
-    "PC_MAT__STITCH",
-    "PC_MAT__LINING",
-    "PC_MAT__FASTENERS"
-   ],
-   "qa": "QA تاریخی v4: ۱۱۵۲ پوز، خطای بستار ≤ 5.8e-7 m، ۷ اینستنس صفحه در هر دستگاه — PASS",
-   "files": {
-    "glb": "public/models/press-seated-decline.glb",
-    "preview": "public/previews/press-seated-decline.png",
-    "blend_source": "assets/source/PUTT_CLUB_PRESS_MACHINES_v2.blend",
-    "blend_scene": "03 | Seated Decline Press"
-   },
-   "downloads": {
-    "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/press-seated-decline.glb",
-    "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_PRESS_MACHINES_v2.blend",
-    "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/press-seated-decline.png"
-   }
-  },
-  {
-   "id": "press-lying-flat",
-   "name_fa": "پرس سینه خوابیده فلت",
-   "name_en": "Lying Chest Press — Flat",
-   "category": "پرس سینه",
-   "status": "ساخته‌شده",
-   "description_fa": "پرس سینه خوابیده فلت PC-MC-LYING-FLAT؛ نیمکت چرمی کامل با حک لوگو و پایپینگ طلایی.",
-   "specs": {
-    "خانواده": "PC-MC-LYING-FLAT"
-   },
-   "measured_size_m": {
-    "x": 3.3165,
-    "y": 3.4534,
-    "z": 2.4505
-   },
-   "measured_note_fa": "ابعاد اندازه‌گیری‌شده از خود مدل سه‌بعدی (طول × عرض × ارتفاع، متر).",
-   "components": [
-    "فریم",
-    "نیمکت چرمی",
-    "بازوهای متحرک",
-    "دستگیره‌ها",
-    "سیستم صفحه"
-   ],
-   "materials": [
-    "PC_MAT__LEATHER",
-    "PC_MAT__LEATHER_DEBOSS",
-    "PC_MAT__GOLD_WORDMARK",
-    "PC_MAT__GOLD_PIPING",
-    "PC_MAT__GOLD_HARDWARE",
-    "PC_MAT__FOREST_METAL",
-    "PC_MAT__FRAME",
-    "PC_MAT__RUBBER",
-    "PC_MAT__STITCH",
-    "PC_MAT__LINING",
-    "PC_MAT__FASTENERS"
-   ],
-   "qa": "QA تاریخی v4: ۱۱۵۲ پوز، خطای بستار ≤ 5.8e-7 m، ۷ اینستنس صفحه در هر دستگاه — PASS",
-   "files": {
-    "glb": "public/models/press-lying-flat.glb",
-    "preview": "public/previews/press-lying-flat.png",
-    "blend_source": "assets/source/PUTT_CLUB_PRESS_MACHINES_v2.blend",
-    "blend_scene": "04 | Lying Chest Press"
-   },
-   "downloads": {
-    "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/press-lying-flat.glb",
-    "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_PRESS_MACHINES_v2.blend",
-    "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/press-lying-flat.png"
-   }
-  },
-  {
-   "id": "press-lying-incline",
-   "name_fa": "پرس سینه خوابیده شیب‌دار",
-   "name_en": "Lying Chest Press — Incline",
-   "category": "پرس سینه",
-   "status": "ساخته‌شده",
-   "description_fa": "پرس سینه خوابیده شیب‌دار PC-MC-LYING-INCLINE با زاویه شیب مهندسی‌شده و حرکت واقعی بازوها.",
-   "specs": {
-    "خانواده": "PC-MC-LYING-INCLINE"
-   },
-   "measured_size_m": {
-    "x": 3.5324,
-    "y": 3.8479,
-    "z": 3.4231
-   },
-   "measured_note_fa": "ابعاد اندازه‌گیری‌شده از خود مدل سه‌بعدی (طول × عرض × ارتفاع، متر).",
-   "components": [
-    "فریم",
-    "نیمکت شیب‌دار چرمی",
-    "بازوهای متحرک",
-    "دستگیره‌ها",
-    "سیستم صفحه"
-   ],
-   "materials": [
-    "PC_MAT__LEATHER",
-    "PC_MAT__LEATHER_DEBOSS",
-    "PC_MAT__GOLD_WORDMARK",
-    "PC_MAT__GOLD_PIPING",
-    "PC_MAT__GOLD_HARDWARE",
-    "PC_MAT__FOREST_METAL",
-    "PC_MAT__FRAME",
-    "PC_MAT__RUBBER",
-    "PC_MAT__STITCH",
-    "PC_MAT__LINING",
-    "PC_MAT__FASTENERS"
-   ],
-   "qa": "QA تاریخی v4: ۱۱۵۲ پوز، خطای بستار ≤ 5.8e-7 m، ۷ اینستنس صفحه در هر دستگاه — PASS",
-   "files": {
-    "glb": "public/models/press-lying-incline.glb",
-    "preview": "public/previews/press-lying-incline.png",
-    "blend_source": "assets/source/PUTT_CLUB_PRESS_MACHINES_v2.blend",
-    "blend_scene": "05 | Lying Incline Press"
-   },
-   "downloads": {
-    "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/press-lying-incline.glb",
-    "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_PRESS_MACHINES_v2.blend",
-    "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/press-lying-incline.png"
-   }
-  },
-  {
-   "id": "press-decline-power-smith",
-   "name_fa": "پرس دکلاین پاور اسمیت دوطرفه",
-   "name_en": "Decline Power Smith Dual",
-   "category": "پرس سینه",
-   "status": "ساخته‌شده",
-   "description_fa": "پرس دکلاین پاور اسمیت دوطرفه PuttClub (صحنه ۰۶ خانواده پرس) با ریل‌های راهنمای طلایی و سیستم ایمنی چندنقطه‌ای.",
-   "specs": {
-    "خانواده": "PC-MC-DECLINE-POWER-SMITH"
-   },
-   "measured_size_m": {
-    "x": 2.3401,
-    "y": 3.9172,
-    "z": 3.0386
-   },
-   "measured_note_fa": "ابعاد اندازه‌گیری‌شده از خود مدل سه‌بعدی (طول × عرض × ارتفاع، متر).",
-   "components": [
-    "فریم اسمیت",
-    "ریل راهنما",
-    "بازوهای دوطرفه",
-    "قفل‌های ایمنی",
-    "سیستم صفحه"
-   ],
-   "materials": [
-    "PC_MAT__LEATHER",
-    "PC_MAT__LEATHER_DEBOSS",
-    "PC_MAT__GOLD_WORDMARK",
-    "PC_MAT__GOLD_PIPING",
-    "PC_MAT__GOLD_HARDWARE",
-    "PC_MAT__FOREST_METAL",
-    "PC_MAT__FRAME",
-    "PC_MAT__RUBBER",
-    "PC_MAT__STITCH",
-    "PC_MAT__LINING",
-    "PC_MAT__FASTENERS"
-   ],
-   "qa": "QA تاریخی v4: ۱۱۵۲ پوز، خطای بستار ≤ 5.8e-7 m، ۷ اینستنس صفحه در هر دستگاه — PASS",
-   "files": {
-    "glb": "public/models/press-decline-power-smith.glb",
-    "preview": "public/previews/press-decline-power-smith.png",
-    "blend_source": "assets/source/PUTT_CLUB_PRESS_MACHINES_v2.blend",
-    "blend_scene": "06 | Decline Power Smith Dual"
-   },
-   "downloads": {
-    "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/press-decline-power-smith.glb",
-    "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_PRESS_MACHINES_v2.blend",
-    "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/press-decline-power-smith.png"
-   }
-  },
-  {
-   "id": "smith-001-with-bench",
-   "name_fa": "اسمیت PC-SMITH-001 + نیمکت PC-BENCH-001",
-   "name_en": "Smith PC-SMITH-001 + Bench PC-BENCH-001",
-   "category": "اسمیت و نیمکت",
-   "status": "ساخته‌شده",
-   "description_fa": "دستگاه اسمیت PC-SMITH-001 به‌همراه نیمکت قابل تنظیم PC-BENCH-001؛ پشتی و نشیمن چرم کانتور سبز جنگلی با دوخت و نوار طلایی و حک برجسته لوگوی PuttClub روی پشتی — نمونه کامل سیستم هویت یکپارچه برند.",
-   "specs": {
-    "اسمیت": "PC-SMITH-001",
-    "نیمکت": "PC-BENCH-001",
-    "چرم": "کانتور، سبز جنگلی، حک لوگو"
-   },
-   "measured_size_m": {
-    "x": 2.3401,
-    "y": 3.6043,
-    "z": 3.5908
-   },
-   "measured_note_fa": "ابعاد اندازه‌گیری‌شده از خود مدل سه‌بعدی (طول × عرض × ارتفاع، متر).",
-   "components": [
-    "فریم اسمیت",
-    "ریل و بلبرینگ خطی",
-    "قلاب‌های ایمنی چندارتفاعی",
-    "هالتر راهنما",
-    "نیمکت: پشتی و نشیمن چرمی کانتور",
-    "دوخت و پایپینگ طلایی",
-    "حک لوگو روی پشتی"
-   ],
-   "materials": [
-    "PC_MAT__LEATHER",
-    "PC_MAT__LEATHER_DEBOSS",
-    "PC_MAT__GOLD_WORDMARK",
-    "PC_MAT__GOLD_PIPING",
-    "PC_MAT__GOLD_HARDWARE",
-    "PC_MAT__FOREST_METAL",
-    "PC_MAT__FRAME",
-    "PC_MAT__RUBBER",
-    "PC_MAT__STITCH",
-    "PC_MAT__LINING",
-    "PC_MAT__FASTENERS"
-   ],
-   "qa": "ساخته‌شده در PUTT_CLUB_SMITH_v1.blend؛ نیمکت PC-BENCH-001 قابل استفاده مستقل در کتابخانه",
-   "files": {
-    "glb": "public/models/smith-001-with-bench.glb",
-    "preview": "public/previews/smith-001-with-bench.png",
-    "blend_source": "assets/source/PUTT_CLUB_SMITH_v1.blend",
-    "blend_scene": "PUTT CLUB • SMITH + REUSED BENCH"
-   },
-   "downloads": {
-    "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/smith-001-with-bench.glb",
-    "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_SMITH_v1.blend",
-    "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/smith-001-with-bench.png"
-   }
-  },
-  {
-   "id": "barbells-collection",
-   "name_fa": "مجموعه هالترهای PuttClub",
-   "name_en": "PuttClub Barbells Collection",
-   "category": "هالتر و صفحات",
-   "status": "ساخته‌شده",
-   "description_fa": "سه هالتر استاندارد PuttClub: PC-BAR-014، PC-BAR-015 و PC-BAR-025 با میل‌گرد کرم، نرلینگ واقعی و کالیفر/نوار طلایی حکاکی‌شده.",
-   "specs": {
-    "مدل‌ها": "PC-BAR-014 / PC-BAR-015 / PC-BAR-025",
-    "جنس میل": "کروم + نرلینگ"
-   },
-   "measured_size_m": {
-    "x": 2.2,
-    "y": 0.0744,
-    "z": 0.0744
-   },
-   "measured_note_fa": "ابعاد اندازه‌گیری‌شده از خود مدل سه‌بعدی (طول × عرض × ارتفاع، متر).",
-   "components": [
-    "هالتر ۱۴",
-    "هالتر ۱۵",
-    "هالتر ۲۵",
-    "کالیفرها با نوار طلایی",
-    "نرلینگ مرکزی و کناری"
-   ],
-   "materials": [
-    "PC_MAT__LEATHER",
-    "PC_MAT__LEATHER_DEBOSS",
-    "PC_MAT__GOLD_WORDMARK",
-    "PC_MAT__GOLD_PIPING",
-    "PC_MAT__GOLD_HARDWARE",
-    "PC_MAT__FOREST_METAL",
-    "PC_MAT__FRAME",
-    "PC_MAT__RUBBER",
-    "PC_MAT__STITCH",
-    "PC_MAT__LINING",
-    "PC_MAT__FASTENERS"
-   ],
-   "qa": "در PUTT_CLUB_BARBELLS_v1.blend؛ صحنه مستقل قابل آپند در Blender",
-   "files": {
-    "glb": "public/models/barbells-collection.glb",
-    "preview": "public/previews/barbells-collection.png",
-    "blend_source": "assets/source/PUTT_CLUB_BARBELLS_v1.blend",
-    "blend_scene": "PuttClub | Independent Barbells"
-   },
-   "downloads": {
-    "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/barbells-collection.glb",
-    "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_BARBELLS_v1.blend",
-    "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/barbells-collection.png"
-   }
-  },
-  {
-   "id": "plates-collection",
-   "name_fa": "مجموعه صفحات وزنه PuttClub",
-   "name_en": "PuttClub Weight Plates Collection",
-   "category": "هالتر و صفحات",
-   "status": "ساخته‌شده",
-   "description_fa": "کتابخانه کامل صفحات وزنه PuttClub از ۱٫۲۵ تا ۲۵ کیلوگرم (PC-PLATE-0125 تا PC-PLATE-2500) با حک لوگوی طلایی — مرجع واحد همه دستگاه‌های صفحه‌خور.",
-   "specs": {
-    "وزن‌ها (kg)": "1.25 / 2.5 / 5 / 10 / 15 / 20 / 25"
-   },
-   "measured_size_m": {
-    "x": 1.425,
-    "y": 0.6187,
-    "z": 0.68
-   },
-   "measured_note_fa": "ابعاد اندازه‌گیری‌شده از خود مدل سه‌بعدی (طول × عرض × ارتفاع، متر).",
-   "components": [
-    "PC-PLATE-0125",
-    "PC-PLATE-0250",
-    "PC-PLATE-0500",
-    "PC-PLATE-1000",
-    "PC-PLATE-1500",
-    "PC-PLATE-2000",
-    "PC-PLATE-2500"
-   ],
-   "materials": [
-    "PC_MAT__LEATHER",
-    "PC_MAT__LEATHER_DEBOSS",
-    "PC_MAT__GOLD_WORDMARK",
-    "PC_MAT__GOLD_PIPING",
-    "PC_MAT__GOLD_HARDWARE",
-    "PC_MAT__FOREST_METAL",
-    "PC_MAT__FRAME",
-    "PC_MAT__RUBBER",
-    "PC_MAT__STITCH",
-    "PC_MAT__LINING",
-    "PC_MAT__FASTENERS"
-   ],
-   "qa": "در PUTT_CLUB_PLATES_v2.blend؛ متریال اختصاصی هر وزن PC_MAT__PLATE_*_METAL",
-   "files": {
-    "glb": "public/models/plates-collection.glb",
-    "preview": "public/previews/plates-collection.png",
-    "blend_source": "assets/source/PUTT_CLUB_PLATES_v2.blend",
-    "blend_scene": "PUTT CLUB • PLATE COLLECTION"
-   },
-   "downloads": {
-    "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/plates-collection.glb",
-    "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_PLATES_v2.blend",
-    "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/plates-collection.png"
-   }
-  }
- ]
+  "brand_rules_fa": [
+    "هویت بصری PuttClub اولویت مطلق دارد؛ لوگو هرگز بازطراحی یا جایگزین نمی‌شود و دقیقاً روی چرم حک/برجسته (Deboss) می‌شود.",
+    "رنگ لوگو و تایپ‌فیس: طلایی لاکچری (PC_MAT__GOLD_WORDMARK). یراق و پایپینگ طلایی در همه دستگاه‌ها یکسان است.",
+    "چرم همه دستگاه‌ها از یک Master Material واحد (PC_MAT__LEATHER) با بافت/زبری/ضخامت/دوخت/بازتاب واقعی است.",
+    "هر دستگاه از قطعات مجزای واقعی ساخته می‌شود: فریم، پیچ‌ومهره، محور/بلبرینگ/مفصل، کابل/قرقره، دستگیره، وزنه، ریل و قفل ایمنی — با ابعاد و جنس سازگار.",
+    "قابلیت تنظیم باید واقعی باشد نه نمایشی؛ حرکت قطعات متحرک با Pivot دقیق و محدودیت مکانیکی واقعی.",
+    "ساختار فایل: کالکشن‌های GEOMETRY / HARDWARE / MECHANISM / MOVING_PARTS / CONTROLS / BRANDING برای هر Asset."
+  ],
+  "master_materials": [
+    {
+      "id": "PC_MAT__LEATHER",
+      "fa": "چرم لاکچری PuttClub",
+      "note": "بافت، زبری، ضخامت، دوخت، انعطاف و بازتاب واقعی"
+    },
+    {
+      "id": "PC_MAT__LEATHER_DEBOSS",
+      "fa": "حک برجسته لوگو روی چرم",
+      "note": "لوگو دقیقاً روی چرم حک/برجسته می‌شود؛ Master Material ثابت همه دستگاه‌ها"
+    },
+    {
+      "id": "PC_MAT__GOLD_WORDMARK",
+      "fa": "طلایی لاکچری لوگو",
+      "note": "رنگ طلایی رسمی لوگو و تایپ‌فیس بدنه"
+    },
+    {
+      "id": "PC_MAT__GOLD_PIPING",
+      "fa": "نوار طلایی دوخت و لبه",
+      "note": "پایپینگ طلایی دور پدها و صندلی"
+    },
+    {
+      "id": "PC_MAT__GOLD_HARDWARE",
+      "fa": "یراق طلایی",
+      "note": "دستگیره‌ها، بست‌ها و جزئیات فلزی طلایی"
+    },
+    {
+      "id": "PC_MAT__FOREST_METAL",
+      "fa": "فلز سبز جنگلی بدنه",
+      "note": "پوشش پودری سبز تیره برند"
+    },
+    {
+      "id": "PC_MAT__FRAME",
+      "fa": "فریم",
+      "note": "فولاد سازه‌ای"
+    },
+    {
+      "id": "PC_MAT__RUBBER",
+      "fa": "لاستیک",
+      "note": "پایه‌ها، دستگیره‌ها و کف‌پوش"
+    },
+    {
+      "id": "PC_MAT__STITCH",
+      "fa": "دوخت",
+      "note": "دوخت تزئینی روی چرم"
+    },
+    {
+      "id": "PC_MAT__LINING",
+      "fa": "آستر",
+      "note": ""
+    },
+    {
+      "id": "PC_MAT__FASTENERS",
+      "fa": "پیچ و مهره",
+      "note": "بست‌های واقعی مجزا"
+    }
+  ],
+  "equipment": [
+    {
+      "id": "leg-press-45",
+      "name_fa": "پرس پا ۴۵ درجه PuttClub",
+      "name_en": "PuttClub Leg Press 45° (PC-LEG45-001)",
+      "category": "پرس پا",
+      "status": "ساخته‌شده — v12: پشتی دقیقاً ۴۵° از افق، هورن بالایی جوش‌خورده به اسلد با براکت گونه+طبقه، مثلث‌های پای ستون متصل به ریل پایه؛ رفع نمایش در TEST BENCH (هاست‌های رها-شده زیر روت) و پچ رنگ متریال GLB (فریم گرافیتی/چرم سبز تیره)",
+      "description_fa": "بازسازی مهندسی پرس پای ۴۵ درجه PuttClub (PC-LEG45-001، نسخه v6) بر اساس ابعاد کلاس تجاری واقعی و عکس مرجع: ریل خطی ۴۵ درجه با دو راد کروم در هر سمت و هوزینگ بلبرینگ خطی متحرک روی اسلد، اسلد با انیمیشن واقعی در بلندر (کورس مفید ۰٫۵۰ متر، فریم ۱ تا ۹۰)، فوت‌پلیت بزرگ آج‌دار رو به صندلی با گراب‌بار، و — مهم‌تر از همه — پدهای چرمی واقعی BENCH از کتابخانه‌ی Master (کانتور، دوخت، پایپینگ طلایی و حک برجسته‌ی لوگو، دقیقاً مثل بقیه‌ی دستگاه‌های شرکت) به‌صورت reuse با transform صحیح، چرخ‌های حمل BENCH، هورن‌های لود و استوریج خالی، پلاکارد طلایی PuttClub. دستگاه بدون صفحه و آمادهٔ اتصال کاراکتر تحویل داده شده است.",
+      "specs": {
+        "زاویه sled": "45°",
+        "طول ریل (m)": 1.75,
+        "کورس حرکت مفید (m)": 0.5,
+        "ضریب نیرو (N/kg)": 3.1,
+        "بار شروع sled (kg)": 35,
+        "حداکثر بار صفحه (kg)": 480,
+        "ابعاد مرجع کلاس تجاری (m)": "~2.31–2.49 × 1.65–1.88 × 1.41–1.60",
+        "فوت‌پلیت (m)": "0.80 × 0.55",
+        "هورن لود (m)": 0.36
+      },
+      "measured_size_m": {
+        "x": 2.5986,
+        "y": 1.699,
+        "z": 1.61
+      },
+      "measured_note_fa": "ابعاد اندازه‌گیری‌شده از مدل v5 (بدون صفحات سوار)؛ طول شامل چرخ‌های حمل و هورن‌های خالی است.",
+      "components": [
+        "دو راد کروم خطی در هر سمت روی ریل ۴۵ درجه + هوزینگ بلبرینگ خطی (همراه اسلد حرکت می‌کند)",
+        "اسلد متحرک مجزا با انیمیشن واقعی بلندر (فریم ۱–۹۰، کورس ۰٫۵۰ متر، rest با زانوهای خم)",
+        "فوت‌پلیت بزرگ آج‌دار رو به صندلی + گراب‌بار",
+        "پد صندلی و تکیه‌گاه واقعی BENCH (reuse از Master): چرم کانتور، دوخت، پایپینگ طلایی، پیچ‌های کپتیو",
+        "حک برجسته‌ی لوگوی PuttClub روی چرم تکیه‌گاه (Deboss کاننیکال BENCH)",
+        "مکانیزم hinge واقعی BENCH برای تکیه‌گاه",
+        "هورن‌های لود خالی (0.36m) و استوریج خالی با کالر طلایی",
+        "استاپ‌های ایمنی روی ریل + اهرم شروع حرکت",
+        "چرخ‌های حمل واقعی BENCH (EPDM + هاب طلایی + بلبرینگ برنزی)",
+        "پلاکارد PuttClub طلایی روی آپ‌رایت عقب + وردمارک روی تیر جلو",
+        "پیچ‌ها، واشرها و بست‌های واقعی مجزا (سه‌تکه)"
+      ],
+      "materials": [
+        "PC_MAT__LEATHER",
+        "PC_MAT__LEATHER_DEBOSS",
+        "PC_MAT__GOLD_WORDMARK",
+        "PC_MAT__GOLD_PIPING",
+        "PC_MAT__GOLD_HARDWARE",
+        "PC_MAT__FOREST_METAL",
+        "PC_MAT__FRAME",
+        "PC_MAT__RUBBER",
+        "PC_MAT__STITCH",
+        "PC_MAT__LINING",
+        "PC_MAT__FASTENERS"
+      ],
+      "qa": {
+        "visual": "pass - v12: Mac Cycles renders + Chrome-headless TEST BENCH screenshot: graphite frame, dark-green leather, plates correct; backrest 45.0deg from horizontal; upper horn bracket-welded; triangular gussets",
+        "mechanical": "pass - all leg-press objects parented under PC_ROOT (5 loose objects incl. floor-plate hosts + column connectors reparented with world matrices preserved); 4 stray below-ground captive screws deleted; sled 0.500 m stroke; 31 mm f90 clearance",
+        "game_ready": "pass - GLB 6,881,360 B SHA256 40698bea...76d0; materials patched post-export (patch_leg_glb.py): PC_MAT__FRAME base [0.0212,0.0252,0.0262] rough 0.44, LEATHER dark-green flat (procedural noise/mix chains do not export to glTF); TEST BENCH verified framing bbox 3.43x1.50x1.92"
+      },
+      "files": {
+        "glb": "public/models/leg-press-45.glb",
+        "preview": "public/previews/leg-press-45.png",
+        "blend_source": "assets/source/PUTT_CLUB_LEG_PRESS_45_v7.blend",
+        "blend_scene": "PuttClub | Master Library"
+      },
+      "downloads": {
+        "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/leg-press-45.glb",
+        "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_LEG_PRESS_45_v7.blend",
+        "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/leg-press-45.png"
+      },
+      "bbox_size_m": [
+        2.5986,
+        1.699,
+        1.61
+      ],
+      "size_text": "2.60 × 1.70 × 1.61 m",
+      "construction_note": "v7 CHECKPOINT (before Mac migration): body material unified to canonical PC_MAT__FRAME (33 FOREST_METAL parts swapped; every other machine uses FRAME - charcoal body + green leather + gold, exactly like PRESS-FLAT/BENCH renders); logo fonts extrude 0.0004 canonical; PC_BACKREST_PIVOT created for backrest articulation; canonical PC-PLATE-2500 instances on loading horns (4/side, sled-parented, site-toggleable nodes PC_PLATE_LOAD_L/R1-4) + PC-PLATE-2000 on storage horns (PC_PLATE_STORE_*); BENCH pads/wheels reuse from v6. Site articulation controls + hero preview with plates: next step on Mac (Blender 5.2 GPU).",
+      "source_blend": "assets/source/PUTT_CLUB_LEG_PRESS_45_v7.blend"
+    },
+    {
+      "id": "press-incline-2x25kg",
+      "name_fa": "پرس سینه شیب‌دار نهایی (۲×۲۵ کیلو)",
+      "name_en": "PuttClub Incline Press — Final 2×25kg",
+      "category": "پرس سینه",
+      "status": "نسخه نهایی مجاز",
+      "description_fa": "نسخه نهایی و مجاز پرس شیب‌دار PuttClub: دقیقاً دو اینستنس از صفحه PC-PLATE-2500 روی هالتر PC-BAR-025. نسخه v1 قدیمی در آرشیو Foundation است و استفاده از آن ممنوع است.",
+      "specs": {
+        "صفحه‌ها": "2 × PC-PLATE-2500 (25 kg)",
+        "هالتر": "PC-BAR-025"
+      },
+      "measured_size_m": {
+        "x": 2.3401,
+        "y": 3.912,
+        "z": 3.4231
+      },
+      "measured_note_fa": "ابعاد اندازه‌گیری‌شده از خود مدل سه‌بعدی (طول × عرض × ارتفاع، متر).",
+      "components": [
+        "فریم پرس شیب‌دار",
+        "نیمکت شیب‌دار چرمی",
+        "بازوهای متحرک",
+        "هالتر PC-BAR-025",
+        "دو صفحه ۲۵ کیلو با حک لوگو",
+        "دوخت و پایپینگ طلایی"
+      ],
+      "materials": [
+        "PC_MAT__LEATHER",
+        "PC_MAT__LEATHER_DEBOSS",
+        "PC_MAT__GOLD_WORDMARK",
+        "PC_MAT__GOLD_PIPING",
+        "PC_MAT__GOLD_HARDWARE",
+        "PC_MAT__FOREST_METAL",
+        "PC_MAT__FRAME",
+        "PC_MAT__RUBBER",
+        "PC_MAT__STITCH",
+        "PC_MAT__LINING",
+        "PC_MAT__FASTENERS"
+      ],
+      "qa": "QA تاریخی v4: ۱۱۵۲ پوز، خطای بستار ≤ 5.8e-7 m، ۷ اینستنس صفحه در هر دستگاه — PASS",
+      "files": {
+        "glb": "public/models/press-incline-2x25kg.glb",
+        "preview": "public/previews/press-incline-2x25kg.png",
+        "blend_source": "assets/source/PUTT_CLUB_PRESS_INCLINE_2x25kg.blend",
+        "blend_scene": "PuttClub | Incline Press"
+      },
+      "downloads": {
+        "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/press-incline-2x25kg.glb",
+        "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_PRESS_INCLINE_2x25kg.blend",
+        "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/press-incline-2x25kg.png"
+      }
+    },
+    {
+      "id": "press-flat",
+      "name_fa": "پرس سینه فلت",
+      "name_en": "PuttClub Flat Press",
+      "category": "پرس سینه",
+      "status": "ساخته‌شده",
+      "description_fa": "پرس سینه فلت سری PuttClub با هالتر PC-BAR-025 و صفحه PC-PLATE-2000؛ چرم لاکچری سبز جنگلی، لوگوی طلایی حک‌شده روی پد و یراق طلایی.",
+      "specs": {
+        "هالتر": "PC-BAR-025",
+        "صفحه": "PC-PLATE-2000 (20 kg)"
+      },
+      "measured_size_m": {
+        "x": 2.3401,
+        "y": 3.4534,
+        "z": 2.0782
+      },
+      "measured_note_fa": "ابعاد اندازه‌گیری‌شده از خود مدل سه‌بعدی (طول × عرض × ارتفاع، متر).",
+      "components": [
+        "فریم",
+        "نیمکت فلت چرمی",
+        "بازوهای متحرک",
+        "هالتر",
+        "صفحه ۲۰ کیلو"
+      ],
+      "materials": [
+        "PC_MAT__LEATHER",
+        "PC_MAT__LEATHER_DEBOSS",
+        "PC_MAT__GOLD_WORDMARK",
+        "PC_MAT__GOLD_PIPING",
+        "PC_MAT__GOLD_HARDWARE",
+        "PC_MAT__FOREST_METAL",
+        "PC_MAT__FRAME",
+        "PC_MAT__RUBBER",
+        "PC_MAT__STITCH",
+        "PC_MAT__LINING",
+        "PC_MAT__FASTENERS"
+      ],
+      "qa": "QA تاریخی v4: ۱۱۵۲ پوز، خطای بستار ≤ 5.8e-7 m، ۷ اینستنس صفحه در هر دستگاه — PASS",
+      "files": {
+        "glb": "public/models/press-flat.glb",
+        "preview": "public/previews/press-flat.png",
+        "blend_source": "assets/source/PUTT_CLUB_PRESS_FLAT_v1.blend",
+        "blend_scene": "PuttClub | Flat Press"
+      },
+      "downloads": {
+        "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/press-flat.glb",
+        "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_PRESS_FLAT_v1.blend",
+        "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/press-flat.png"
+      }
+    },
+    {
+      "id": "press-seated-flat",
+      "name_fa": "پرس سینه نشسته فلت",
+      "name_en": "Seated Chest Press — Flat",
+      "category": "پرس سینه",
+      "status": "ساخته‌شده",
+      "description_fa": "پرس سینه نشسته در حالت فلت از خانواده PC-MC؛ حرکت بازوها با مفصل واقعی و قفل ایمنی، صندلی چرمی با حک لوگوی PuttClub.",
+      "specs": {
+        "خانواده": "PC-MC-SEATED-FLAT"
+      },
+      "measured_size_m": {
+        "x": 2.92,
+        "y": 2.9794,
+        "z": 3.3866
+      },
+      "measured_note_fa": "ابعاد اندازه‌گیری‌شده از خود مدل سه‌بعدی (طول × عرض × ارتفاع، متر).",
+      "components": [
+        "فریم",
+        "صندلی چرمی",
+        "بازوهای متحرک دوطرفه",
+        "دستگیره‌ها",
+        "سیستم صفحه"
+      ],
+      "materials": [
+        "PC_MAT__LEATHER",
+        "PC_MAT__LEATHER_DEBOSS",
+        "PC_MAT__GOLD_WORDMARK",
+        "PC_MAT__GOLD_PIPING",
+        "PC_MAT__GOLD_HARDWARE",
+        "PC_MAT__FOREST_METAL",
+        "PC_MAT__FRAME",
+        "PC_MAT__RUBBER",
+        "PC_MAT__STITCH",
+        "PC_MAT__LINING",
+        "PC_MAT__FASTENERS"
+      ],
+      "qa": "QA تاریخی v4: ۱۱۵۲ پوز، خطای بستار ≤ 5.8e-7 m، ۷ اینستنس صفحه در هر دستگاه — PASS",
+      "files": {
+        "glb": "public/models/press-seated-flat.glb",
+        "preview": "public/previews/press-seated-flat.png",
+        "blend_source": "assets/source/PUTT_CLUB_PRESS_MACHINES_v2.blend",
+        "blend_scene": "01 | Seated Chest Press"
+      },
+      "downloads": {
+        "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/press-seated-flat.glb",
+        "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_PRESS_MACHINES_v2.blend",
+        "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/press-seated-flat.png"
+      }
+    },
+    {
+      "id": "press-seated-incline",
+      "name_fa": "پرس سینه نشسته شیب‌دار",
+      "name_en": "Seated Chest Press — Incline",
+      "category": "پرس سینه",
+      "status": "ساخته‌شده",
+      "description_fa": "پرس سینه نشسته شیب‌دار PC-MC-SEATED-INCLINE با همان سیستم متریال و لوگوی یکپارچه PuttClub.",
+      "specs": {
+        "خانواده": "PC-MC-SEATED-INCLINE"
+      },
+      "measured_size_m": {
+        "x": 2.92,
+        "y": 3.2172,
+        "z": 3.5016
+      },
+      "measured_note_fa": "ابعاد اندازه‌گیری‌شده از خود مدل سه‌بعدی (طول × عرض × ارتفاع، متر).",
+      "components": [
+        "فریم",
+        "صندلی چرمی",
+        "بازوهای متحرک",
+        "دستگیره‌ها",
+        "سیستم صفحه"
+      ],
+      "materials": [
+        "PC_MAT__LEATHER",
+        "PC_MAT__LEATHER_DEBOSS",
+        "PC_MAT__GOLD_WORDMARK",
+        "PC_MAT__GOLD_PIPING",
+        "PC_MAT__GOLD_HARDWARE",
+        "PC_MAT__FOREST_METAL",
+        "PC_MAT__FRAME",
+        "PC_MAT__RUBBER",
+        "PC_MAT__STITCH",
+        "PC_MAT__LINING",
+        "PC_MAT__FASTENERS"
+      ],
+      "qa": "QA تاریخی v4: ۱۱۵۲ پوز، خطای بستار ≤ 5.8e-7 m، ۷ اینستنس صفحه در هر دستگاه — PASS",
+      "files": {
+        "glb": "public/models/press-seated-incline.glb",
+        "preview": "public/previews/press-seated-incline.png",
+        "blend_source": "assets/source/PUTT_CLUB_PRESS_MACHINES_v2.blend",
+        "blend_scene": "02 | Seated Incline Press"
+      },
+      "downloads": {
+        "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/press-seated-incline.glb",
+        "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_PRESS_MACHINES_v2.blend",
+        "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/press-seated-incline.png"
+      }
+    },
+    {
+      "id": "press-seated-decline",
+      "name_fa": "پرس سینه نشسته دکلاین",
+      "name_en": "Seated Chest Press — Decline",
+      "category": "پرس سینه",
+      "status": "ساخته‌شده",
+      "description_fa": "پرس سینه نشسته دکلاین PC-MC-SEATED-DECLINE از خانواده دستگاه‌های پرس چندحالته PuttClub.",
+      "specs": {
+        "خانواده": "PC-MC-SEATED-DECLINE"
+      },
+      "measured_size_m": {
+        "x": 2.92,
+        "y": 2.9794,
+        "z": 3.3866
+      },
+      "measured_note_fa": "ابعاد اندازه‌گیری‌شده از خود مدل سه‌بعدی (طول × عرض × ارتفاع، متر).",
+      "components": [
+        "فریم",
+        "صندلی چرمی",
+        "بازوهای متحرک",
+        "دستگیره‌ها",
+        "سیستم صفحه"
+      ],
+      "materials": [
+        "PC_MAT__LEATHER",
+        "PC_MAT__LEATHER_DEBOSS",
+        "PC_MAT__GOLD_WORDMARK",
+        "PC_MAT__GOLD_PIPING",
+        "PC_MAT__GOLD_HARDWARE",
+        "PC_MAT__FOREST_METAL",
+        "PC_MAT__FRAME",
+        "PC_MAT__RUBBER",
+        "PC_MAT__STITCH",
+        "PC_MAT__LINING",
+        "PC_MAT__FASTENERS"
+      ],
+      "qa": "QA تاریخی v4: ۱۱۵۲ پوز، خطای بستار ≤ 5.8e-7 m، ۷ اینستنس صفحه در هر دستگاه — PASS",
+      "files": {
+        "glb": "public/models/press-seated-decline.glb",
+        "preview": "public/previews/press-seated-decline.png",
+        "blend_source": "assets/source/PUTT_CLUB_PRESS_MACHINES_v2.blend",
+        "blend_scene": "03 | Seated Decline Press"
+      },
+      "downloads": {
+        "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/press-seated-decline.glb",
+        "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_PRESS_MACHINES_v2.blend",
+        "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/press-seated-decline.png"
+      }
+    },
+    {
+      "id": "press-lying-flat",
+      "name_fa": "پرس سینه خوابیده فلت",
+      "name_en": "Lying Chest Press — Flat",
+      "category": "پرس سینه",
+      "status": "ساخته‌شده",
+      "description_fa": "پرس سینه خوابیده فلت PC-MC-LYING-FLAT؛ نیمکت چرمی کامل با حک لوگو و پایپینگ طلایی.",
+      "specs": {
+        "خانواده": "PC-MC-LYING-FLAT"
+      },
+      "measured_size_m": {
+        "x": 3.3165,
+        "y": 3.4534,
+        "z": 2.4505
+      },
+      "measured_note_fa": "ابعاد اندازه‌گیری‌شده از خود مدل سه‌بعدی (طول × عرض × ارتفاع، متر).",
+      "components": [
+        "فریم",
+        "نیمکت چرمی",
+        "بازوهای متحرک",
+        "دستگیره‌ها",
+        "سیستم صفحه"
+      ],
+      "materials": [
+        "PC_MAT__LEATHER",
+        "PC_MAT__LEATHER_DEBOSS",
+        "PC_MAT__GOLD_WORDMARK",
+        "PC_MAT__GOLD_PIPING",
+        "PC_MAT__GOLD_HARDWARE",
+        "PC_MAT__FOREST_METAL",
+        "PC_MAT__FRAME",
+        "PC_MAT__RUBBER",
+        "PC_MAT__STITCH",
+        "PC_MAT__LINING",
+        "PC_MAT__FASTENERS"
+      ],
+      "qa": "QA تاریخی v4: ۱۱۵۲ پوز، خطای بستار ≤ 5.8e-7 m، ۷ اینستنس صفحه در هر دستگاه — PASS",
+      "files": {
+        "glb": "public/models/press-lying-flat.glb",
+        "preview": "public/previews/press-lying-flat.png",
+        "blend_source": "assets/source/PUTT_CLUB_PRESS_MACHINES_v2.blend",
+        "blend_scene": "04 | Lying Chest Press"
+      },
+      "downloads": {
+        "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/press-lying-flat.glb",
+        "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_PRESS_MACHINES_v2.blend",
+        "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/press-lying-flat.png"
+      }
+    },
+    {
+      "id": "press-lying-incline",
+      "name_fa": "پرس سینه خوابیده شیب‌دار",
+      "name_en": "Lying Chest Press — Incline",
+      "category": "پرس سینه",
+      "status": "ساخته‌شده",
+      "description_fa": "پرس سینه خوابیده شیب‌دار PC-MC-LYING-INCLINE با زاویه شیب مهندسی‌شده و حرکت واقعی بازوها.",
+      "specs": {
+        "خانواده": "PC-MC-LYING-INCLINE"
+      },
+      "measured_size_m": {
+        "x": 3.5324,
+        "y": 3.8479,
+        "z": 3.4231
+      },
+      "measured_note_fa": "ابعاد اندازه‌گیری‌شده از خود مدل سه‌بعدی (طول × عرض × ارتفاع، متر).",
+      "components": [
+        "فریم",
+        "نیمکت شیب‌دار چرمی",
+        "بازوهای متحرک",
+        "دستگیره‌ها",
+        "سیستم صفحه"
+      ],
+      "materials": [
+        "PC_MAT__LEATHER",
+        "PC_MAT__LEATHER_DEBOSS",
+        "PC_MAT__GOLD_WORDMARK",
+        "PC_MAT__GOLD_PIPING",
+        "PC_MAT__GOLD_HARDWARE",
+        "PC_MAT__FOREST_METAL",
+        "PC_MAT__FRAME",
+        "PC_MAT__RUBBER",
+        "PC_MAT__STITCH",
+        "PC_MAT__LINING",
+        "PC_MAT__FASTENERS"
+      ],
+      "qa": "QA تاریخی v4: ۱۱۵۲ پوز، خطای بستار ≤ 5.8e-7 m، ۷ اینستنس صفحه در هر دستگاه — PASS",
+      "files": {
+        "glb": "public/models/press-lying-incline.glb",
+        "preview": "public/previews/press-lying-incline.png",
+        "blend_source": "assets/source/PUTT_CLUB_PRESS_MACHINES_v2.blend",
+        "blend_scene": "05 | Lying Incline Press"
+      },
+      "downloads": {
+        "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/press-lying-incline.glb",
+        "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_PRESS_MACHINES_v2.blend",
+        "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/press-lying-incline.png"
+      }
+    },
+    {
+      "id": "press-decline-power-smith",
+      "name_fa": "پرس دکلاین پاور اسمیت دوطرفه",
+      "name_en": "Decline Power Smith Dual",
+      "category": "پرس سینه",
+      "status": "ساخته‌شده",
+      "description_fa": "پرس دکلاین پاور اسمیت دوطرفه PuttClub (صحنه ۰۶ خانواده پرس) با ریل‌های راهنمای طلایی و سیستم ایمنی چندنقطه‌ای.",
+      "specs": {
+        "خانواده": "PC-MC-DECLINE-POWER-SMITH"
+      },
+      "measured_size_m": {
+        "x": 2.3401,
+        "y": 3.9172,
+        "z": 3.0386
+      },
+      "measured_note_fa": "ابعاد اندازه‌گیری‌شده از خود مدل سه‌بعدی (طول × عرض × ارتفاع، متر).",
+      "components": [
+        "فریم اسمیت",
+        "ریل راهنما",
+        "بازوهای دوطرفه",
+        "قفل‌های ایمنی",
+        "سیستم صفحه"
+      ],
+      "materials": [
+        "PC_MAT__LEATHER",
+        "PC_MAT__LEATHER_DEBOSS",
+        "PC_MAT__GOLD_WORDMARK",
+        "PC_MAT__GOLD_PIPING",
+        "PC_MAT__GOLD_HARDWARE",
+        "PC_MAT__FOREST_METAL",
+        "PC_MAT__FRAME",
+        "PC_MAT__RUBBER",
+        "PC_MAT__STITCH",
+        "PC_MAT__LINING",
+        "PC_MAT__FASTENERS"
+      ],
+      "qa": "QA تاریخی v4: ۱۱۵۲ پوز، خطای بستار ≤ 5.8e-7 m، ۷ اینستنس صفحه در هر دستگاه — PASS",
+      "files": {
+        "glb": "public/models/press-decline-power-smith.glb",
+        "preview": "public/previews/press-decline-power-smith.png",
+        "blend_source": "assets/source/PUTT_CLUB_PRESS_MACHINES_v2.blend",
+        "blend_scene": "06 | Decline Power Smith Dual"
+      },
+      "downloads": {
+        "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/press-decline-power-smith.glb",
+        "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_PRESS_MACHINES_v2.blend",
+        "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/press-decline-power-smith.png"
+      }
+    },
+    {
+      "id": "smith-001-with-bench",
+      "name_fa": "اسمیت PC-SMITH-001 + نیمکت PC-BENCH-001",
+      "name_en": "Smith PC-SMITH-001 + Bench PC-BENCH-001",
+      "category": "اسمیت و نیمکت",
+      "status": "ساخته‌شده",
+      "description_fa": "دستگاه اسمیت PC-SMITH-001 به‌همراه نیمکت قابل تنظیم PC-BENCH-001؛ پشتی و نشیمن چرم کانتور سبز جنگلی با دوخت و نوار طلایی و حک برجسته لوگوی PuttClub روی پشتی — نمونه کامل سیستم هویت یکپارچه برند.",
+      "specs": {
+        "اسمیت": "PC-SMITH-001",
+        "نیمکت": "PC-BENCH-001",
+        "چرم": "کانتور، سبز جنگلی، حک لوگو"
+      },
+      "measured_size_m": {
+        "x": 2.3401,
+        "y": 3.6043,
+        "z": 3.5908
+      },
+      "measured_note_fa": "ابعاد اندازه‌گیری‌شده از خود مدل سه‌بعدی (طول × عرض × ارتفاع، متر).",
+      "components": [
+        "فریم اسمیت",
+        "ریل و بلبرینگ خطی",
+        "قلاب‌های ایمنی چندارتفاعی",
+        "هالتر راهنما",
+        "نیمکت: پشتی و نشیمن چرمی کانتور",
+        "دوخت و پایپینگ طلایی",
+        "حک لوگو روی پشتی"
+      ],
+      "materials": [
+        "PC_MAT__LEATHER",
+        "PC_MAT__LEATHER_DEBOSS",
+        "PC_MAT__GOLD_WORDMARK",
+        "PC_MAT__GOLD_PIPING",
+        "PC_MAT__GOLD_HARDWARE",
+        "PC_MAT__FOREST_METAL",
+        "PC_MAT__FRAME",
+        "PC_MAT__RUBBER",
+        "PC_MAT__STITCH",
+        "PC_MAT__LINING",
+        "PC_MAT__FASTENERS"
+      ],
+      "qa": "ساخته‌شده در PUTT_CLUB_SMITH_v1.blend؛ نیمکت PC-BENCH-001 قابل استفاده مستقل در کتابخانه",
+      "files": {
+        "glb": "public/models/smith-001-with-bench.glb",
+        "preview": "public/previews/smith-001-with-bench.png",
+        "blend_source": "assets/source/PUTT_CLUB_SMITH_v1.blend",
+        "blend_scene": "PUTT CLUB • SMITH + REUSED BENCH"
+      },
+      "downloads": {
+        "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/smith-001-with-bench.glb",
+        "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_SMITH_v1.blend",
+        "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/smith-001-with-bench.png"
+      }
+    },
+    {
+      "id": "barbells-collection",
+      "name_fa": "مجموعه هالترهای PuttClub",
+      "name_en": "PuttClub Barbells Collection",
+      "category": "هالتر و صفحات",
+      "status": "ساخته‌شده",
+      "description_fa": "سه هالتر استاندارد PuttClub: PC-BAR-014، PC-BAR-015 و PC-BAR-025 با میل‌گرد کرم، نرلینگ واقعی و کالیفر/نوار طلایی حکاکی‌شده.",
+      "specs": {
+        "مدل‌ها": "PC-BAR-014 / PC-BAR-015 / PC-BAR-025",
+        "جنس میل": "کروم + نرلینگ"
+      },
+      "measured_size_m": {
+        "x": 2.2,
+        "y": 0.0744,
+        "z": 0.0744
+      },
+      "measured_note_fa": "ابعاد اندازه‌گیری‌شده از خود مدل سه‌بعدی (طول × عرض × ارتفاع، متر).",
+      "components": [
+        "هالتر ۱۴",
+        "هالتر ۱۵",
+        "هالتر ۲۵",
+        "کالیفرها با نوار طلایی",
+        "نرلینگ مرکزی و کناری"
+      ],
+      "materials": [
+        "PC_MAT__LEATHER",
+        "PC_MAT__LEATHER_DEBOSS",
+        "PC_MAT__GOLD_WORDMARK",
+        "PC_MAT__GOLD_PIPING",
+        "PC_MAT__GOLD_HARDWARE",
+        "PC_MAT__FOREST_METAL",
+        "PC_MAT__FRAME",
+        "PC_MAT__RUBBER",
+        "PC_MAT__STITCH",
+        "PC_MAT__LINING",
+        "PC_MAT__FASTENERS"
+      ],
+      "qa": "در PUTT_CLUB_BARBELLS_v1.blend؛ صحنه مستقل قابل آپند در Blender",
+      "files": {
+        "glb": "public/models/barbells-collection.glb",
+        "preview": "public/previews/barbells-collection.png",
+        "blend_source": "assets/source/PUTT_CLUB_BARBELLS_v1.blend",
+        "blend_scene": "PuttClub | Independent Barbells"
+      },
+      "downloads": {
+        "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/barbells-collection.glb",
+        "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_BARBELLS_v1.blend",
+        "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/barbells-collection.png"
+      }
+    },
+    {
+      "id": "plates-collection",
+      "name_fa": "مجموعه صفحات وزنه PuttClub",
+      "name_en": "PuttClub Weight Plates Collection",
+      "category": "هالتر و صفحات",
+      "status": "ساخته‌شده",
+      "description_fa": "کتابخانه کامل صفحات وزنه PuttClub از ۱٫۲۵ تا ۲۵ کیلوگرم (PC-PLATE-0125 تا PC-PLATE-2500) با حک لوگوی طلایی — مرجع واحد همه دستگاه‌های صفحه‌خور.",
+      "specs": {
+        "وزن‌ها (kg)": "1.25 / 2.5 / 5 / 10 / 15 / 20 / 25"
+      },
+      "measured_size_m": {
+        "x": 1.425,
+        "y": 0.6187,
+        "z": 0.68
+      },
+      "measured_note_fa": "ابعاد اندازه‌گیری‌شده از خود مدل سه‌بعدی (طول × عرض × ارتفاع، متر).",
+      "components": [
+        "PC-PLATE-0125",
+        "PC-PLATE-0250",
+        "PC-PLATE-0500",
+        "PC-PLATE-1000",
+        "PC-PLATE-1500",
+        "PC-PLATE-2000",
+        "PC-PLATE-2500"
+      ],
+      "materials": [
+        "PC_MAT__LEATHER",
+        "PC_MAT__LEATHER_DEBOSS",
+        "PC_MAT__GOLD_WORDMARK",
+        "PC_MAT__GOLD_PIPING",
+        "PC_MAT__GOLD_HARDWARE",
+        "PC_MAT__FOREST_METAL",
+        "PC_MAT__FRAME",
+        "PC_MAT__RUBBER",
+        "PC_MAT__STITCH",
+        "PC_MAT__LINING",
+        "PC_MAT__FASTENERS"
+      ],
+      "qa": "در PUTT_CLUB_PLATES_v2.blend؛ متریال اختصاصی هر وزن PC_MAT__PLATE_*_METAL",
+      "files": {
+        "glb": "public/models/plates-collection.glb",
+        "preview": "public/previews/plates-collection.png",
+        "blend_source": "assets/source/PUTT_CLUB_PLATES_v2.blend",
+        "blend_scene": "PUTT CLUB • PLATE COLLECTION"
+      },
+      "downloads": {
+        "glb_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/models/plates-collection.glb",
+        "blend_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/assets/source/PUTT_CLUB_PLATES_v2.blend",
+        "preview_raw_url": "https://raw.githubusercontent.com/babakmoradvand-lab/puttclub-3d-library/main/public/previews/plates-collection.png"
+      }
+    }
+  ]
 }

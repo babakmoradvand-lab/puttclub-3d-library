@@ -24,7 +24,7 @@
   .devbtn.active{background:var(--gold);color:#14171c;border-color:var(--gold);font-weight:700}
   .devbtn:hover{border-color:var(--gold)}
   main{flex:1;display:flex;min-height:0}
-  #view{flex:1;position:relative;min-width:0}
+  #view{flex:1;position:relative;min-width:0;background:#1b212b}
   #view canvas{display:block}
   #loading{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
     background:rgba(10,12,16,.55);font-size:16px;color:var(--gold2);z-index:5}
@@ -59,7 +59,8 @@
   .note{font-size:11.5px;color:var(--mut);line-height:1.8}
   .note code{direction:ltr;color:var(--gold2);font-size:11px}
   footer{padding:7px 16px;background:var(--panel);border-top:1px solid var(--line);
-    color:var(--mut);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap}
+    color:var(--mut);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  #dbg{color:var(--gold2);direction:ltr;font-size:11px}
   @media (max-width:880px){ main{flex-direction:column} aside{width:auto;border-inline-start:none;
     border-top:1px solid var(--line);max-height:46%} }
 </style>
@@ -103,9 +104,9 @@
       </div>
       <div class="card">
         <h3>راهنمای اتصال کنترل‌ها</h3>
-        <p class="note">کنترل‌ها از روی نام نودهای مدل ساخته می‌شوند؛ دستگاه تازه‌ای که با قرارداد نام <
-          code&gt;PC_PLATE_LOAD_*&lt;/code&gt;، <code&gt;PC_PLATE_STORE_*&lt;/code&gt;،
-          <code&gt;SLED_PIVOT&lt;/code&gt;، <code&gt;PC_BACKREST_PIVOT&lt;/code&gt; خروجی گرفته شود
+        <p class="note">کنترل‌ها از روی نام نودهای مدل ساخته می‌شوند؛ دستگاه تازه‌ای که با قرارداد نام
+          <code>PC_PLATE_LOAD_*</code>، <code>PC_PLATE_STORE_*</code>،
+          <code>SLED_PIVOT</code>، <code>PC_BACKREST_PIVOT</code> خروجی گرفته شود
           خودکار اینجا تست‌پذیر است.</p>
         <p class="note">این صفحه باید از طریق سرور محلی اجرا شود (مثلاً
           <code&gt;python3 -m http.server&lt;/code&gt;)، نه با باز کردن مستقیم فایل.</p>
@@ -115,6 +116,7 @@
   <footer>
     <span>PuttClub TEST BENCH — محلی روی مک‌بوک</span>
     <span id="footDev">دستگاهی انتخاب نشده</span>
+    <span id="dbg"></span>
     <span id="footNodes" style="margin-inline-start:auto"></span>
   </footer>
 </div>
@@ -127,49 +129,54 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshoptimizer.module.js';
 
 const $ = s => document.querySelector(s);
-const faNum = n => Number(n).toLocaleString('fa-IR').replace(/٬/g,'٬');
-const viewEl = $('#view'), loadingEl = $('#loading'), errEl = $('#errbox');
+const faNum = n => Number(n).toLocaleString('fa-IR');
+const viewEl = $('#view'), loadingEl = $('#loading'), errEl = $('#errbox'), dbgEl = $('#dbg');
+
+addEventListener('error', e => {
+  if(e && e.message) showErr('خطای صفحه: ' + e.message);
+});
 
 const renderer = new THREE.WebGLRenderer({ antialias:true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+renderer.toneMappingExposure = 1.15;
 viewEl.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x14181f);
-scene.fog = new THREE.Fog(0x14181f, 18, 42);
+scene.background = new THREE.Color(0x1b212b);
+scene.fog = new THREE.Fog(0x1b212b, 25, 60);
 
-const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+try{
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  /* environmentIntensity: default 1.0 (same as main site viewer) */
+}catch(e){ console.warn('env failed', e); }
 
-const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 200);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 300);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = 0.08;
 
-const key = new THREE.DirectionalLight(0xffffff, 2.2);
-key.position.set(-4, 6, -3); scene.add(key);
-const rim = new THREE.DirectionalLight(0xbfd4ff, 1.0);
-rim.position.set(5, 3, 4); scene.add(rim);
-scene.add(new THREE.AmbientLight(0xffffff, 0.25));
+/* Lighting identical to the main site viewer: RoomEnvironment only (above). */
 
 const ground = new THREE.Mesh(
   new THREE.CircleGeometry(9, 48),
-  new THREE.MeshStandardMaterial({ color:0x191f28, roughness:0.95, metalness:0 }));
+  new THREE.MeshStandardMaterial({ color:0x252d38, roughness:0.95, metalness:0 }));
 ground.rotation.x = -Math.PI/2; ground.position.y = -0.001; scene.add(ground);
-const grid = new THREE.GridHelper(12, 24, 0x2c3542, 0x222933);
+const grid = new THREE.GridHelper(12, 24, 0x3a4656, 0x2b3442);
 grid.position.y = 0.001; scene.add(grid);
 
 const loader = new GLTFLoader();
 loader.setMeshoptDecoder(MeshoptDecoder);
+let meshoptReady = Promise.resolve();
+try{ if(MeshoptDecoder.ready) meshoptReady = MeshoptDecoder.ready; }catch(e){}
 
-let model = null;          // THREE.Group loaded
+let model = null;
 let sledNode = null, sledBase = new THREE.Vector3();
-const SLED_DIR = new THREE.Vector3(Math.SQRT1_2, Math.SQRT1_2, 0); // glTF: 45° rail
-const SLED_MAX = 0.5;      // m
+const SLED_DIR = new THREE.Vector3(Math.SQRT1_2, Math.SQRT1_2, 0);
+const SLED_MAX = 0.5;
 let backNode = null, backBaseQ = new THREE.Quaternion();
 const Z_AXIS = new THREE.Vector3(0,0,1);
-let plateGroups = [];      // {key,label,nodes[],count}
+let plateGroups = [];
 let autoSledOn = false;
 
 function showErr(msg){ errEl.textContent = msg; errEl.style.display = msg ? 'block' : 'none'; }
@@ -213,7 +220,6 @@ function detectPlateGroups(root){
       }
       return;
     }
-    // generic fallback: WORD_LOAD_n / WORD_STORE_n style names
     m = o.name.match(/^(.+?)_(LOAD|STORE)_(\d+)$/i);
     if(m) push('gen_' + m[1] + '_' + m[2].toLowerCase(), `${m[1]} ${m[2]}`, o, +m[3]);
   });
@@ -221,7 +227,6 @@ function detectPlateGroups(root){
     g.items.sort((a,b)=>a.order-b.order);
     return { key:g.key, label:g.label, nodes:g.items.map(i=>i.node), count:g.items.length };
   });
-  // stable display order: lower L/R, upper L/R, store, floor, generic
   const rank = k => k.startsWith('lower')?0 : k.startsWith('upper')?1 : k==='store'?2 : k==='floor'?3 : 4;
   out.sort((a,b)=> rank(a.key)-rank(b.key) || a.key.localeCompare(b.key));
   return out;
@@ -237,7 +242,6 @@ function el(html){ const d = document.createElement('div'); d.innerHTML = html; 
 function buildPanel(entry){
   const host = $('#controls'); host.innerHTML = '';
   plateGroups = []; sledNode = null; backNode = null;
-
   const cards = [];
   if(model){
     model.traverse(o=>{
@@ -247,7 +251,6 @@ function buildPanel(entry){
     });
     plateGroups = detectPlateGroups(model);
   }
-
   if(sledNode){
     sledBase.copy(sledNode.position);
     const card = el(`<div class="card"><h3>حرکت اسلد روی ریل ۴۵°</h3>
@@ -264,14 +267,13 @@ function buildPanel(entry){
     });
     cards.push({reset:()=>{ range.value = 0; range.dispatchEvent(new Event('input')); }});
   }
-
   if(backNode){
     backBaseQ.copy(backNode.quaternion);
     const card = el(`<div class="card"><h3>زاویه پشتی</h3>
       <div class="row"><label>تنظیم پشتی</label>
       <input type="range" id="backRange" min="-25" max="25" step="0.5" value="0">
       <span class="val" id="backVal">۰°</span></div>
-      <div class="note">محور واقعی پیوت پشتی؛ صفر = زاویه تحویلی دستگاه (~۴۷° از افق برای پرس پا).</div></div>`);
+      <div class="note">محور واقعی پیوت پشتی؛ صفر = زاویه تحویلی دستگاه (۴۵° از افق برای پرس پا).</div></div>`);
     host.appendChild(card);
     const range = card.querySelector('#backRange'), val = card.querySelector('#backVal');
     const qd = new THREE.Quaternion();
@@ -283,7 +285,6 @@ function buildPanel(entry){
     });
     cards.push({reset:()=>{ range.value = 0; range.dispatchEvent(new Event('input')); }});
   }
-
   if(plateGroups.length){
     const card = el(`<div class="card"><h3>وزنه‌ها — کم / زیاد کردن صفحات</h3></div>`);
     host.appendChild(card);
@@ -305,16 +306,12 @@ function buildPanel(entry){
     });
     cards.push({reset:()=>plateGroups.forEach(g=>{ g.count = g.nodes.length; g._sync && g._sync(); })});
   }
-
   if(!sledNode && !backNode && !plateGroups.length){
     host.appendChild(el(`<div class="card"><h3>کنترل عملکردی</h3>
       <p class="note">برای این مدل هنوز نودهای عملکردی با قرارداد نام TEST ثبت نشده است؛
       نمایش سه‌بعدی و چرخش دوربین فعال است. مدل‌های جدید (مثل پرس پا v9) خودکار کنترل‌دار می‌شوند.</p></div>`));
   }
-
   $('#resetDev').onclick = ()=> cards.forEach(c=>c.reset && c.reset());
-
-  // specs
   const specCard = $('#specCard'), specList = $('#specList');
   const specs = entry && entry.specs && typeof entry.specs === 'object' ? Object.entries(entry.specs) : [];
   if(specs.length){
@@ -323,16 +320,35 @@ function buildPanel(entry){
   } else specCard.style.display = 'none';
 }
 
-/* ---------- camera framing ---------- */
-let fitCenter = new THREE.Vector3(), fitDist = 4;
+/* ---------- camera framing (robust) ---------- */
+let fitCenter = new THREE.Vector3(0, 0.85, 0), fitDist = 5;
+function robustBox(){
+  const box = new THREE.Box3();
+  if(model){
+    const b = new THREE.Box3().setFromObject(model);
+    if(b && !b.isEmpty() && isFinite(b.min.x) && isFinite(b.max.x)){
+      box.copy(b);
+    } else {
+      // fallback: node world positions
+      model.updateWorldMatrix(true, true);
+      const v = new THREE.Vector3();
+      model.traverse(o=>{ if(o.isMesh){ o.getWorldPosition(v); box.expandByPoint(v); } });
+    }
+  }
+  if(box.isEmpty() || !isFinite(box.min.x)){
+    box.min.set(-1.2, 0, -0.9); box.max.set(1.2, 1.7, 0.9);
+  }
+  return box;
+}
 function frameModel(preset='hero'){
   if(!model) return;
-  const box = new THREE.Box3().setFromObject(model);
+  const box = robustBox();
   const size = box.getSize(new THREE.Vector3());
   fitCenter.copy(box.getCenter(new THREE.Vector3()));
-  const r = Math.max(size.x, size.y, size.z);
-  fitDist = Math.max(1.6, r * 2.1);
+  const r = Math.max(size.x, size.y, size.z, 0.5);
+  fitDist = Math.min(30, Math.max(1.8, r * 2.2));
   setView(preset);
+  dbgEl.textContent = `bbox ${size.x.toFixed(2)}x${size.y.toFixed(2)}x${size.z.toFixed(2)} center ${fitCenter.x.toFixed(2)},${fitCenter.y.toFixed(2)},${fitCenter.z.toFixed(2)} cam d=${fitDist.toFixed(2)} tris=${renderer.info.render.triangles}`;
 }
 function setView(p){
   const d = fitDist, c = fitCenter;
@@ -360,7 +376,7 @@ function disposeModel(){
   });
   scene.remove(model); model = null;
 }
-function loadDevice(entry, btn){
+async function loadDevice(entry, btn){
   document.querySelectorAll('.devbtn').forEach(b=>b.classList.remove('active'));
   if(btn) btn.classList.add('active');
   $('#devTitle').textContent = entry.name_fa || entry.id;
@@ -368,16 +384,18 @@ function loadDevice(entry, btn){
   $('#footDev').textContent = 'دستگاه جاری: ' + (entry.name_fa || entry.id);
   showErr(''); loadingEl.style.display = 'flex';
   disposeModel();
+  try{ await meshoptReady; }catch(e){}
   const url = '../' + (entry.files && entry.files.glb ? entry.files.glb : '');
   loader.load(url, gltf=>{
     model = gltf.scene;
     scene.add(model);
-    // recenter XZ around origin, keep ground y=0
-    const box = new THREE.Box3().setFromObject(model);
+    const box = robustBox();
     const c = box.getCenter(new THREE.Vector3());
     model.position.x -= c.x; model.position.z -= c.z; model.position.y -= box.min.y;
     loadingEl.style.display = 'none';
+    resize();
     frameModel('hero');
+    setTimeout(()=>{ resize(); frameModel('hero'); }, 700);
     buildPanel(entry);
     let n=0; model.traverse(()=>n++);
     $('#footNodes').textContent = `نودهای صحنه: ${faNum(n)}`;

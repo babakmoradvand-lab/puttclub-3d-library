@@ -324,3 +324,39 @@ Fixes (work36, saved):
   (double-click: starts local server on :8811 if needed, opens http://127.0.0.1:8811/test/).
   User wants a file in the Desktop project folder to open directly — keep this .command
   updated; the in-repo page remains test/index.html.
+
+## 2026-12-27 — v12: TEST BENCH black viewport fixed + GLB material patch (CRITICAL)
+
+User report (Safari, image-7): TEST BENCH page loaded, controls visible, viewport black,
+no machine. Root causes found via headless-Chrome screenshots on the Mac + debug footer:
+
+1. **Stray loose objects blew up the GLB bounding box (47.16 m).** Five leg-press objects
+   had `parent=None` with world-space locations (already-baked root offset 43.733):
+   `rear column connector L/R` (44.555,±0.39,1.36) and the three floor-plate hosts
+   `PC_PLATE_FLOOR_2500/2000/1500` (45.05,-0.395,...). glTF export emitted them at local
+   coords ~45 m from the machine → TEST framing used a ~47 m bbox → machine invisible
+   (also 4 stray `BACK | upholstery captive screw.019/.021/.022/.023` sat below ground
+   z=-0.28; deleted). FIX in Master (work42/work44, saved): parent all 5 under
+   `PC_ROOT__PC-LEG45-001` preserving world matrices; deleted the 4 screws. GLB bbox now
+   3.43×1.50×1.92 m. RULE: every PC-LEG45-001 object must be under the root (or a pivot/host
+   under it) — hosts created loose at world coords silently corrupt web framing.
+2. **Procedural materials export WHITE in glTF.** `PC_MAT__FRAME` base = MixRGB(MULTIPLY)
+   of palette "Frame graphite" × noise MapRange (0.96–1.04); roughness = MapRange
+   (0.405–0.465). Blender's glTF exporter cannot bake MixRGB/MapRange/Noise chains →
+   emits NO baseColorFactor (white) and NO roughnessFactor (1.0). `PC_MAT__LEATHER[_DEBOSS]`
+   base = dye-group mix × MapRange gray; exporter instead baked the pebble relief image as
+   baseColorTexture (mid-gray pads). Plate metals lost roughness the same way.
+   FIX: post-export patch of GLB material JSON — `tools/patch_leg_glb.py` (repo) sets
+   FRAME base [0.0212,0.0252,0.0262] rough 0.44; LEATHER/DEBOSS flat dark-green
+   [0.0055,0.031,0.017] rough 0.40 (textures stripped); plate metals rough 0.35; LINING 0.68.
+   Palette values live in node group `PC_PALETTE_MASTER` (RGB nodes). Other machines' GLBs
+   already carry base colors — only leg-press (Mac exports) was affected.
+   PIPELINE RULE: after quantize+meshopt on the Mac, ALWAYS run patch_leg_glb.py on the
+   exported GLB before serving/publishing. (Longer-term: rebuild FRAME/LEATHER nodes with
+   direct Principled defaults for native export — not done; Blender look preserved.)
+3. TEST BENCH page hardening (`test/index.html`): lighting = RoomEnvironment only (identical
+   to site viewer; extra directional/ambient lights blew out metals); robust bbox fallback;
+   model re-centered; delayed re-frame; debug footer (bbox/center/cam/tris). Verified with
+   headless Chrome on Mac (SwiftShader): machine renders framed, dark frame/green leather.
+4. GLB v12: 6,881,360 B, SHA256 40698bea79961688fe61a38e6f9baccfdac84b51d08f186349e266da408e76d0,
+   936 GLB nodes (940 minus the 4 deleted stray screws; pivots/hosts contract unchanged).
