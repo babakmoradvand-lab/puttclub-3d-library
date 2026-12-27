@@ -317,3 +317,10 @@ Fixes (work36, saved):
 - GLB re-exported on Mac (Blender 5.2 meshopt) + gltf-transform quantize/meshopt:
   6.9 MB, 940 nodes (`upper horn cheek/shelf`, new gussets present). Preview updated
   to leg45_v10_hero.png. Renders: renders/leg45_v10_{hero,upper,side90,back,gusset}.png
+
+- v11 (same day): backrest pad set to exactly **45.0deg** from horizontal (user spec;
+  PCA-verified 40.0 -> 45.0, work41). GLB re-exported accordingly (6.9 MB).
+- TEST BENCH launcher for the Mac: `~/Desktop/Gym Equipment at PuttClub/تست دستگاه‌ها.command`
+  (double-click: starts local server on :8811 if needed, opens http://127.0.0.1:8811/test/).
+  User wants a file in the Desktop project folder to open directly — keep this .command
+  updated; the in-repo page remains test/index.html.

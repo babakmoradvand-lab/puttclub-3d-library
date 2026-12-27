@@ -125,7 +125,7 @@
     "PC_MAT__FASTENERS"
    ],
    "qa": {
-    "visual": "pass - v10 Cycles renders on Mac vs IMG_0566 + user photos: upper horn welded to sled housing via cheek+shelf brackets, triangular foot gussets connect inclined columns to base rails, backrest measured 40.0deg from horizontal, no plate overlaps at frame 1 or 90",
+    "visual": "pass - v11 Cycles renders on Mac vs IMG_0566 + user photos: backrest measured exactly 45.0deg from horizontal; upper horn cheek+shelf bracket-welded to sled housing; triangular column-foot gussets; 31mm f90 plate clearance",
     "mechanical": "pass - sled translates 0.500 m along 45deg rail; upper horns+plates parented to SLED_PIVOT with 31 mm clearance to storage plates at full extension (frame 90 collision scan); column gussets are triangular prisms touching column faces and base rails, clear of sled sweep (y-separated from cheeks/housings)",
     "game_ready": "pass - GLB exported Blender 5.2 on Mac (meshopt+quantize, 6.9 MB, 940 nodes); pivot/host/gusset node names preserved for TEST BENCH"
    },
