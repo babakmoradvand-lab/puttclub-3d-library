@@ -153,3 +153,50 @@ Blender: 5.2.2 LTS در `/Applications/Blender.app` — Cycles روی **Metal GP
 - v6: اصلاح reuse — پدها و چرخ‌های واقعی BENCH، رفع باگ هوزینگ ثابت، کلاهک‌ها.
 - v7: یکسان‌سازی کامل هویت با دستگاه‌های قبلی — بدنه FRAME، لوگوی کاننیکال، صفحات استاندارد سوار، BACKREST_PIVOT.
 - مهاجرت زیرساخت به مک‌بوک پرو (Blender 5.2 + Metal GPU) + این سند.
+
+
+---
+
+## 2026-12-27 — Mac session update (CRITICAL fixes)
+
+### Bug 1: leg plate hosts never instanced (instance_type)
+The v7 sandbox fix created plate host empties via data API setting only
+`instance_collection`. Without `instance_type='COLLECTION'` the depsgraph
+never generates instances — leg plates were silently missing in viewport,
+renders and DG everywhere (MC/Smith hosts were created properly and worked).
+Fix on Mac: replaced all 12 leg hosts with copies of working MC hosts.
+
+### Bug 2: Object.copy() plate meshes are dropped by Cycles
+`obj.copy()` of plate MESH objects produces objects that Cycles silently
+does not render (instances too). Fonts/curves unaffected; originals fine.
+Fresh objects (`bpy.data.objects.new(name, shared_data)`) render correctly.
+RULE: never realize/copy plate meshes with `.copy()` for Cycles-visible
+results — use fresh objects + shared mesh data + copied modifiers.
+
+### Decision: leg plates realized in Mac Master
+All 12 leg hosts (LOAD_L1-L4/R1-R4 = 4x25kg/side, STORE_LT/LB/RT/RB = 20kg)
+realized permanently: fresh objects (shared canonical mesh data, modifiers
+copied) parented under the host empties; hosts now `instance_type='NONE'`,
+`instance_collection=None`, names unchanged (`PC_PLATE_LOAD_L1` etc.) so
+site GLB toggles keep working. Verified: hero/side/side-extended Cycles
+renders — sled + plates travel together on the 45-degree rails.
+MC/Smith/press plates remain instances: their Mac Cycles renders show
+fonts only (known issue); site GLBs are unaffected (export realizes them).
+
+### File state (source of truth moved to Mac)
+- CURRENT: `~/Desktop/Gym Equipment at PuttClub/PUTT_CLUB_MASTER_LIBRARY_v1.blend`
+  on Babak's MacBook (Blender 5.2, saved 2026-12-27).
+- Backup before realize: `PUTT_CLUB_MASTER_LIBRARY_v1_pre_realize_backup.blend`
+  (same folder). Repo/sandbox copies = checkpoint `4bfe426` (pre-fix).
+- Do NOT open the 5.2-saved Master in sandbox Blender 4.5 (downgrade risk).
+  Future GLB exports: Mac Blender 5.2 CLI headless.
+- Eevee render through the bridge crashed the GUI once (2026-12-27);
+  Blender relaunched cleanly from saved file. Use Cycles/Metal via bridge.
+
+### Pending (next)
+- Site viewer controls in `index.html`: plate-weight visibility
+  (`PC_PLATE_LOAD_*` / `PC_PLATE_STORE_*` nodes), sled travel
+  (`SLED_PIVOT`), backrest angle (`PC_BACKREST_PIVOT`). GLB nodes exist.
+- Minor cosmetic: pivot fastener heads `.002/.004` (near base bar,
+  y=-0.85, z=0.19) can look slightly detached in side view — verify seating.
+- Sync realized Mac Master to Drive when convenient.
