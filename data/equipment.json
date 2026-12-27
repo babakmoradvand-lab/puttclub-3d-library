@@ -79,7 +79,7 @@
       "name_fa": "پرس پا ۴۵ درجه PuttClub",
       "name_en": "PuttClub Leg Press 45° (PC-LEG45-001)",
       "category": "پرس پا",
-      "status": "ساخته‌شده — v12: پشتی دقیقاً ۴۵° از افق، هورن بالایی جوش‌خورده به اسلد با براکت گونه+طبقه، مثلث‌های پای ستون متصل به ریل پایه؛ رفع نمایش در TEST BENCH (هاست‌های رها-شده زیر روت) و پچ رنگ متریال GLB (فریم گرافیتی/چرم سبز تیره)",
+      "status": "ساخته‌شده — v13: پشتی ۴۵° به سمت عقب (اصلاح جهت برعکس)، پدهای لاستیکی چسبیده به ریل پایه، هوزینگ‌های اسلد کوتاه‌شده تا در انتهای کورس از فریم بیرون نزنند",
       "description_fa": "بازسازی مهندسی پرس پای ۴۵ درجه PuttClub (PC-LEG45-001، نسخه v6) بر اساس ابعاد کلاس تجاری واقعی و عکس مرجع: ریل خطی ۴۵ درجه با دو راد کروم در هر سمت و هوزینگ بلبرینگ خطی متحرک روی اسلد، اسلد با انیمیشن واقعی در بلندر (کورس مفید ۰٫۵۰ متر، فریم ۱ تا ۹۰)، فوت‌پلیت بزرگ آج‌دار رو به صندلی با گراب‌بار، و — مهم‌تر از همه — پدهای چرمی واقعی BENCH از کتابخانه‌ی Master (کانتور، دوخت، پایپینگ طلایی و حک برجسته‌ی لوگو، دقیقاً مثل بقیه‌ی دستگاه‌های شرکت) به‌صورت reuse با transform صحیح، چرخ‌های حمل BENCH، هورن‌های لود و استوریج خالی، پلاکارد طلایی PuttClub. دستگاه بدون صفحه و آمادهٔ اتصال کاراکتر تحویل داده شده است.",
       "specs": {
         "زاویه sled": "45°",
@@ -125,9 +125,9 @@
         "PC_MAT__FASTENERS"
       ],
       "qa": {
-        "visual": "pass - v12: Mac Cycles renders + Chrome-headless TEST BENCH screenshot: graphite frame, dark-green leather, plates correct; backrest 45.0deg from horizontal; upper horn bracket-welded; triangular gussets",
-        "mechanical": "pass - all leg-press objects parented under PC_ROOT (5 loose objects incl. floor-plate hosts + column connectors reparented with world matrices preserved); 4 stray below-ground captive screws deleted; sled 0.500 m stroke; 31 mm f90 clearance",
-        "game_ready": "pass - GLB 6,881,360 B SHA256 40698bea...76d0; materials patched post-export (patch_leg_glb.py): PC_MAT__FRAME base [0.0212,0.0252,0.0262] rough 0.44, LEATHER dark-green flat (procedural noise/mix chains do not export to glTF); TEST BENCH verified framing bbox 3.43x1.50x1.92"
+        "visual": "pass - v13 Mac Cycles renders (side f1/f90 + seat closeup) + headless TEST screenshots: backrest reclines backward 44.9deg from horizontal (signed axis -0.705,0,0.706), leather face toward footplate; feet contact rails; sled housings flush at full stroke",
+        "mechanical": "pass - rubber feet stretched z 0..0.04 -> 0..0.06 touching base-rail bottoms (was 20mm gap); rod housings (8-vert boxes) top verts clamped to rail-axis t=1.22 at rest -> t=1.73 at frame90 < rod end 1.772 (was protruding 0.56 m); backrest pivot rotated -90deg about world Y at hinge; TEST slider verified via ?back=+-20 screenshots (+20 = more upright/65deg, -20 = 25deg)",
+        "game_ready": "pass - GLB 6,871,540 B SHA256 3297f9c0...35ef0, materials patched (tools/patch_leg_glb.py); TEST deep-links ?sled=&back= supported"
       },
       "files": {
         "glb": "public/models/leg-press-45.glb",

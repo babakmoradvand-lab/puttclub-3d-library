@@ -360,3 +360,35 @@ no machine. Root causes found via headless-Chrome screenshots on the Mac + debug
    headless Chrome on Mac (SwiftShader): machine renders framed, dark frame/green leather.
 4. GLB v12: 6,881,360 B, SHA256 40698bea79961688fe61a38e6f9baccfdac84b51d08f186349e266da408e76d0,
    936 GLB nodes (940 minus the 4 deleted stray screws; pivots/hosts contract unchanged).
+
+## 2026-12-27 — v13: user photo QA round (feet detached / backrest reversed / rails protruding)
+
+User photos from TEST BENCH (image-8/9/10) reported three defects; all verified numerically
+on the Mac and fixed in Master (work45, saved), GLB re-exported + patched (6,871,540 B,
+SHA256 3297f9c0ee456e8290b66616a99036ffb27d4157591ee7e157d6856831235ef0):
+
+1. **Rubber feet detached (20 mm gap).** Feet pads z 0.000–0.040 sat below base rails
+   (bottom z=0.060) — visible floating pads under the rails. FIX: stretched the 6 pads in Z
+   (×1.5 about z=0) → z 0.000–0.060, touching rail bottoms and ground. NOTE: earlier PCA
+   "45.0° verified" checks only measured the pad plane's unsigned angle — lean DIRECTION
+   was never verified (see 2).
+2. **Backrest installed reversed.** The pad leaned FORWARD toward the footplate (signed
+   axis ≈ (+0.707,0,+0.707) from hinge), so the TEST angle slider also acted reversed.
+   FIX: rotated `PC_BACKREST_PIVOT` by −90° about world Y at the hinge (work45; same
+   matrix pattern as work41). Signed pad axis now (−0.705,−0.062,0.706) = leaning BACK
+   away from footplate, 44.9° from horizontal; leather/deboss face toward footplate
+   (verified in Cycles seat closeup). TEST slider sign verified with new deep-link params
+   (`?back=20` → 65° more upright; `?back=-20` → 25° flatter). RULE: after any pivot work,
+   verify SIGNED axis direction (toward/away from footplate), not just unsigned PCA angle.
+3. **Sled rod housings protruded 0.56 m at end of stroke.** `rod housing L/R` are simple
+   8-vert box beams parented to SLED_PIVOT spanning rail-axis t [0.06, 1.83] at rest
+   (t measured from rod bottom end along 45° axis; rods t [0, 1.772], static inclined
+   beams t [−0.06, 1.83]). At frame 90 they reached t=2.33 — sticking out past the rear
+   crossbar (user photo-10). FIX: clamped housing top verts to t=1.22 (just above the
+   upper-horn base plate t≤1.14, so no attachments lost) → f90 top t=1.73 < rod end 1.772.
+   Static beams/rods unchanged (their ends meet the rear connectors; rod tips end before
+   beam ends). RULE: any sled-parented part's frame-90 t-max must stay ≤ 1.772 (rod end);
+   bbox-corner t-projection overestimates rotated parts (cheeks/plates) — judge those by
+   world bbox vs uprights.
+4. TEST page: added `?sled=` / `?back=` deep-link params (also handy for the user).
+   Renders: renders/leg45_v13_{side_f1,side_f90,seat}.png on the Mac.

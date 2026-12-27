@@ -311,6 +311,12 @@ function buildPanel(entry){
       <p class="note">برای این مدل هنوز نودهای عملکردی با قرارداد نام TEST ثبت نشده است؛
       نمایش سه‌بعدی و چرخش دوربین فعال است. مدل‌های جدید (مثل پرس پا v9) خودکار کنترل‌دار می‌شوند.</p></div>`));
   }
+  /* URL params for deep-link testing: ?sled=0..100 & ?back=-25..25 */
+  const qp = new URLSearchParams(location.search);
+  const applyParam = (id, v)=>{ const r = document.getElementById(id);
+    if(r && v !== null && v !== ''){ r.value = v; r.dispatchEvent(new Event('input')); } };
+  applyParam('sledRange', qp.get('sled'));
+  applyParam('backRange', qp.get('back'));
   $('#resetDev').onclick = ()=> cards.forEach(c=>c.reset && c.reset());
   const specCard = $('#specCard'), specList = $('#specList');
   const specs = entry && entry.specs && typeof entry.specs === 'object' ? Object.entries(entry.specs) : [];
