@@ -106,8 +106,12 @@ Build new machines by duplicating LIB instances/copies under a new
 The same master file is archived in Google Drive (project folder
 `1wigRPLYKn_XvPzRz8hBit9bg-fyPPJG5`).
 
-**LEG PRESS 45° (PC-LEG45-001) v4** was rebuilt from the reference photo inside
-this master: wedge columns, 45° sled with ribbed footplate facing the seat,
-bench pad copies and bench wheels — UNLOADED (empty horns) and character-ready
-(CHAR_HIP/FOOT/HAND points, sled pivot on the rail axis, 0.50 m usable stroke).
-Earlier v2/v3 builds were deleted completely.
+**LEG PRESS 45° (PC-LEG45-001) v5** is an engineering reconstruction inside this
+master, dimensioned from commercial-class references (Signature Series / PL7318 /
+GC-5081) and built component-by-component: 45° twin chrome linear rails (1.75 m),
+sled with REAL keyframed travel in the blend (frames 1–90, 0.50 m usable stroke,
+verified 0.500 m), ribbed footplate facing the seat with grab bar, multi-position
+backrest (hole plate + gas strut) with debossed PuttClub logo on the leather,
+transport wheels, empty loading/storage horns, gold placard wordmark —
+UNLOADED and character-ready (CHAR_HIP/FOOT/HAND points; root props: 3.1 N/kg,
+35 kg sled tare, 480 kg max plate). Earlier v2/v3/v4 builds were deleted completely.
